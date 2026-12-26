@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Harita karolarını ve Google servislerini kullanmak için internet izni -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- İnternet geri gelince yarım kalan fotoğraflar kendiliğinden yüklensin (Glide) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- GPS ile hassas konum ve ağ tabanlı yaklaşık konum izinleri (çalışma anında da istenir) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -13,8 +16,10 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SehirRehberi">
+        android:theme="@style/Theme.SehirRehberi"
+        tools:targetApi="33">
 
         <!-- Google Maps API anahtarı: değer build.gradle.kts içinden local.properties'ten gelir -->
         <meta-data
@@ -36,6 +41,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+            Uygulama içi dil seçimi (Ayarlar > Dil): Android 12 ve altında seçilen dili
+            AppCompat'in kendisi saklasın diye. Android 13+ bunu sistem yapar.
+        -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 
 </manifest>

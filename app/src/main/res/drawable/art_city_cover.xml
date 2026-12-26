@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil ekranının kapağı: giriş kapağındaki şehrin geniş ve alçak hali (ortası avatar için boş) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp"
+    android:height="170dp"
+    android:viewportWidth="400"
+    android:viewportHeight="170">
+    <path android:pathData="M0,0h400v170h-400z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="0" android:endX="0" android:endY="170" android:startColor="#3AAFC3" android:endColor="#BFEFF5" android:type="linear" />
+        </aapt:attr>
+    </path>
+    <group android:translateX="60" android:translateY="-40">
+        <path android:fillColor="#40FFFFFF" android:pathData="M20,96a16,16 0,0 1,30 -8a22,22 0,0 1,42 4a13,13 0,0 1,4 25H32a11,11 0,0 1,-12 -21z" />
+    </group>
+    <group android:translateX="-90" android:translateY="-20">
+        <path android:fillColor="#33FFFFFF" android:pathData="M300,62a14,14 0,0 1,26 -6a19,19 0,0 1,36 4a11,11 0,0 1,3 21H310a10,10 0,0 1,-10 -19z" />
+    </group>
+    <group android:translateY="-190">
+        <!-- Arka plandaki kuleler -->
+        <path android:fillColor="#99E4F7FA" android:pathData="M96,400V206a17,17 0,0 1,34 0V400zM268,400V170a14,14 0,0 1,28 0V400z" />
+
+        <!-- Sol: kemerli yapı -->
+        <path android:pathData="M-10,400V190a42,42 0,0 1,84 0V400H48V200a16,16 0,0 0,-32 0V400z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="-10" android:startY="0" android:endX="74" android:endY="0" android:startColor="#FFFFFF" android:endColor="#CDE9EE" android:type="linear" />
+            </aapt:attr>
+        </path>
+
+        <!-- Sağ: yüksek kule ve blok -->
+        <path android:pathData="M312,400V128a10,10 0,0 1,10 -10h16a10,10 0,0 1,10 10V400z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="312" android:startY="0" android:endX="348" android:endY="0" android:startColor="#FFFFFF" android:endColor="#C6E4EA" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M340,400V238a22,22 0,0 1,22 -22H420V400z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="340" android:startY="0" android:endX="410" android:endY="0" android:startColor="#FFFFFF" android:endColor="#D3EDF1" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#8FD3DE" android:pathData="M362,400V278a14,14 0,0 1,28 0V400z" />
+
+        <!-- Küreler -->
+        <path android:fillColor="#FFFFFF" android:pathData="M64,318m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0" />
+        <path android:fillColor="#F0FAFC" android:pathData="M322,330m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+
+        <!-- Zemin -->
+        <path android:fillColor="#EAF8FA" android:pathData="M-10,346C60,318 130,338 200,334C270,330 340,318 410,342V400H-10z" />
+    </group>
+</vector>

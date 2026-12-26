@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Marvie kare simge kutusu (koyu kart rengi) -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/marvie_card" />
-    <corners android:radius="14dp" />
+<!-- Yuvarlak beyaz simge butonu -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/ui_card" />
 </shape>

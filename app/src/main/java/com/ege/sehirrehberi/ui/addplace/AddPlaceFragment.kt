@@ -19,9 +19,14 @@ import com.ege.sehirrehberi.SehirRehberiApp
 import com.ege.sehirrehberi.data.local.SeedData
 import com.ege.sehirrehberi.data.model.Category
 import com.ege.sehirrehberi.databinding.FragmentAddPlaceBinding
+import com.ege.sehirrehberi.databinding.ItemHoursBlockBinding
 import com.ege.sehirrehberi.ui.addplace.AddPlaceViewModel.Event
 import com.ege.sehirrehberi.ui.addplace.AddPlaceViewModel.Field
+import com.ege.sehirrehberi.ui.addplace.HoursForm.Mode
 import com.ege.sehirrehberi.util.MarkerIconFactory
+import com.ege.sehirrehberi.util.OpeningHours
+import com.ege.sehirrehberi.util.dayName
+import com.ege.sehirrehberi.util.formatClock
 import com.ege.sehirrehberi.util.formatEventDate
 import com.ege.sehirrehberi.util.isNightMode
 import com.ege.sehirrehberi.util.toast
@@ -50,8 +55,9 @@ import java.util.TimeZone
  * EKRAN 4: YENİ MEKAN / ETKİNLİK EKLEME (AddPlaceScreen) — aynı ekran düzenleme için de kullanılır.
  *
  *  - Haritaya dokunarak nokta seçme (pin sürüklenebilir) veya "Mevcut Konumumu Kullan"
- *  - Seçilen noktanın adresi otomatik bulunur (Geocoder)
- *  - Fotoğraf yükleme (Android Photo Picker), kategori (simgeli çipler), açıklama, saatler, telefon...
+ *  - Seçilen noktanın adresi otomatik bulunur (Geocoder); pin her taşındığında yenilenir
+ *  - Fotoğraf yükleme (Android Photo Picker), kategori (simgeli çipler), açıklama, telefon...
+ *  - Çalışma saatleri yazılmaz, seçilir: hazır seçenekler veya gün + saat (bkz. HoursForm)
  *  - Etkinlik kategorilerinde tarih + saat seçimi (MaterialDatePicker + MaterialTimePicker)
  */
 class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
@@ -92,6 +98,7 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         setupCategory()
         setupPhotos()
         setupEventTime()
+        setupHours()
 
         binding.btnUseMyLocation.setOnClickListener { useMyLocation() }
         binding.btnSave.setOnClickListener {
@@ -99,7 +106,6 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
                 name = binding.etName.text.toString(),
                 description = binding.etDescription.text.toString(),
                 address = binding.etAddress.text.toString(),
-                hours = binding.etHours.text.toString(),
                 phone = binding.etPhone.text.toString(),
                 website = binding.etWebsite.text.toString()
             )
@@ -112,7 +118,7 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
                 binding.etName.setText(p.name)
                 binding.etDescription.setText(p.description)
                 binding.etAddress.setText(p.address)
-                binding.etHours.setText(p.openingHours)
+                binding.tvHoursKeep.text = p.openingHours
                 binding.etPhone.setText(p.phone.orEmpty())
                 binding.etWebsite.setText(p.website.orEmpty())
             }
@@ -124,6 +130,9 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
                 getString(R.string.selected_coords, String.format(Locale.US, "%.5f, %.5f", it.latitude, it.longitude))
             } ?: getString(R.string.no_location_selected)
             updateMarker(latLng)
+        }
+        viewModel.findingAddress.observe(viewLifecycleOwner) { finding ->
+            if (finding) binding.tilAddress.helperText = getString(R.string.field_address_loading)
         }
         viewModel.eventTime.observe(viewLifecycleOwner) { t -> binding.etEventTime.setText(t?.formatEventDate().orEmpty()) }
         viewModel.saving.observe(viewLifecycleOwner) { saving ->
@@ -141,6 +150,9 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         mapFragment.getMapAsync { googleMap ->
             if (_binding == null) return@getMapAsync
             map = googleMap
+            googleMap.clear() // Önceki görünümden kalan pin olmasın (bkz. ExploreMapFragment.onMapReady)
+            marker = null
+            binding.addMapWheel.map = googleMap // Fare tekerleğiyle yakınlaştırma
             val styleRes = if (requireContext().isNightMode()) R.raw.map_style_dark else R.raw.map_style_light
             googleMap.setMapStyle(MapStyleOptions.loadRawResourceStyle(requireContext(), styleRes))
             googleMap.uiSettings.isMapToolbarEnabled = false
@@ -209,7 +221,7 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         Category.entries.forEach { category ->
             val chip = layoutInflater.inflate(R.layout.item_filter_chip, group, false) as Chip
             chip.id = CHIP_ID_BASE + category.ordinal
-            chip.text = category.label
+            chip.text = getString(category.labelRes)
             chip.setChipIconResource(category.iconRes)
             chip.chipBackgroundColor = ColorStateList(states, intArrayOf(category.color, surface))
             chip.setTextColor(ColorStateList(states, intArrayOf(Color.WHITE, ink)))
@@ -231,6 +243,7 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         viewModel.category.observe(viewLifecycleOwner) { c ->
             if (c != null && group.checkedChipId != CHIP_ID_BASE + c.ordinal) group.check(CHIP_ID_BASE + c.ordinal)
             binding.tilEventTime.visibleIf(c?.isEvent == true)
+            binding.groupHours.visibleIf(c?.hasHours != false)
             updateMarker(viewModel.location.value) // Pin rengini kategoriye göre güncelle
         }
     }
@@ -308,6 +321,97 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         }
     }
 
+    // ------------------------------------------------------------------ Çalışma saatleri
+
+    private val hoursChips by lazy {
+        mapOf(
+            R.id.chip_hours_unknown to Mode.UNKNOWN, R.id.chip_hours_custom to Mode.CUSTOM,
+            R.id.chip_hours_all_day to Mode.ALL_DAY, R.id.chip_hours_open_air to Mode.OPEN_AIR,
+            R.id.chip_hours_keep to Mode.KEEP
+        )
+    }
+
+    private fun setupHours() {
+        binding.chipGroupHours.setOnCheckedStateChangeListener { _, ids ->
+            val mode = ids.firstOrNull()?.let { hoursChips[it] } ?: return@setOnCheckedStateChangeListener
+            viewModel.updateHours { withMode(mode) }
+        }
+        binding.btnAddHours.setOnClickListener { viewModel.updateHours { addBlock() } }
+        (childFragmentManager.findFragmentByTag(TAG_HOURS) as? MaterialTimePicker)?.let { attachHoursListener(it) }
+        viewModel.hours.observe(viewLifecycleOwner) { renderHours(it) }
+    }
+
+    private fun renderHours(form: HoursForm) {
+        val chipId = hoursChips.entries.first { it.value == form.mode }.key
+        if (form.mode == Mode.KEEP) binding.chipHoursKeep.visibleIf(true) // Başka seçeneğe geçilse de geri dönülebilsin
+        if (binding.chipGroupHours.checkedChipId != chipId) binding.chipGroupHours.check(chipId)
+
+        val custom = form.mode == Mode.CUSTOM
+        binding.tvHoursError.visibleIf(false)
+        binding.tvHoursKeep.visibleIf(form.mode == Mode.KEEP)
+        binding.tvHoursHelp.setText(
+            when (form.mode) {
+                Mode.UNKNOWN -> R.string.hours_help_unknown
+                Mode.CUSTOM -> R.string.hours_help_custom
+                Mode.ALL_DAY -> R.string.hours_help_all_day
+                Mode.OPEN_AIR -> R.string.hours_help_open_air
+                Mode.KEEP -> R.string.hours_help_keep
+            }
+        )
+        binding.listHours.visibleIf(custom)
+        binding.btnAddHours.visibleIf(custom && form.blocks.size < HoursForm.MAX_BLOCKS)
+        if (!custom) return
+
+        // Satırlar yeniden kullanılır: dokunulan düğme ekranda kalır, liste zıplamaz
+        val list = binding.listHours
+        while (list.childCount > form.blocks.size) list.removeViewAt(list.childCount - 1)
+        while (list.childCount < form.blocks.size) ItemHoursBlockBinding.inflate(layoutInflater, list, true)
+        form.blocks.forEachIndexed { i, block ->
+            bindHoursBlock(ItemHoursBlockBinding.bind(list.getChildAt(i)), i, block, form.blocks.size > 1)
+        }
+    }
+
+    private fun bindHoursBlock(b: ItemHoursBlockBinding, index: Int, block: OpeningHours.Block, removable: Boolean) {
+        listOf(b.day1, b.day2, b.day3, b.day4, b.day5, b.day6, b.day7).forEachIndexed { i, view ->
+            val day = i + 1
+            view.text = dayName(day)
+            view.contentDescription = dayName(day, long = true)
+            view.isSelected = day in block.days
+            view.setOnClickListener { viewModel.updateHours { toggleDay(index, day) } }
+        }
+        b.tvOpens.text = block.open.formatClock()
+        b.tvCloses.text = block.close.formatClock()
+        b.btnOpens.setOnClickListener { showHoursPicker(index, opening = true, minutes = block.open) }
+        b.btnCloses.setOnClickListener { showHoursPicker(index, opening = false, minutes = block.close) }
+        b.tvNextDay.visibleIf(block.close in 1 until block.open)
+        b.btnRemove.visibleIf(removable)
+        b.btnRemove.setOnClickListener { viewModel.updateHours { removeBlock(index) } }
+    }
+
+    private fun showHoursPicker(index: Int, opening: Boolean, minutes: Int) {
+        if (childFragmentManager.findFragmentByTag(TAG_HOURS) != null) return
+        // Hangi satırın hangi saati seçiliyor? Ekran döndürülürse kaybolmasın diye argümanlarda durur
+        requireArguments().putInt(KEY_HOURS_BLOCK, index)
+        requireArguments().putBoolean(KEY_HOURS_OPENING, opening)
+        val picker = MaterialTimePicker.Builder()
+            .setTimeFormat(TimeFormat.CLOCK_24H)
+            .setInputMode(MaterialTimePicker.INPUT_MODE_CLOCK)
+            .setHour(minutes / 60)
+            .setMinute(minutes % 60)
+            .setTitleText(if (opening) R.string.hours_pick_open else R.string.hours_pick_close)
+            .build()
+        attachHoursListener(picker)
+        picker.show(childFragmentManager, TAG_HOURS)
+    }
+
+    private fun attachHoursListener(picker: MaterialTimePicker) {
+        picker.addOnPositiveButtonClickListener {
+            val index = requireArguments().getInt(KEY_HOURS_BLOCK)
+            val opening = requireArguments().getBoolean(KEY_HOURS_OPENING)
+            viewModel.updateHours { withTime(index, opening, picker.hour * 60 + picker.minute) }
+        }
+    }
+
     // ------------------------------------------------------------------ ViewModel olayları
 
     private fun collectEvents() {
@@ -315,12 +419,9 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.events.collect { event ->
                     when (event) {
-                        is Event.Error -> showError(event.field, event.message)
-                        is Event.AddressFound -> {
-                            // Kullanıcı adresi elle yazmadıysa otomatik doldur
-                            if (binding.etAddress.text.isNullOrBlank()) binding.etAddress.setText(event.address)
-                        }
-                        is Event.Message -> Snackbar.make(binding.root, event.text, Snackbar.LENGTH_SHORT).show()
+                        is Event.Error -> showError(event.field, getString(event.messageRes))
+                        is Event.AddressResult -> showAddress(event.address)
+                        is Event.Message -> Snackbar.make(binding.root, getString(event.messageRes, event.arg), Snackbar.LENGTH_SHORT).show()
                         is Event.Saved -> {
                             toast(getString(if (event.wasEdit) R.string.place_updated else R.string.place_added))
                             if (event.wasEdit) findNavController().navigateUp()
@@ -332,6 +433,19 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         }
     }
 
+    /** Pin taşındı: adres alanını yeni noktanın adresiyle değiştirir. */
+    private fun showAddress(address: String?) {
+        if (address != null) {
+            binding.etAddress.setText(address)
+        } else if (binding.etAddress.text.toString() == viewModel.lastAutoAddress) {
+            // Yeni noktanın adresi yok: önceki noktanınki yanlış kalmasın (elle yazılan metne dokunulmaz)
+            binding.etAddress.text = null
+        }
+        viewModel.lastAutoAddress = address
+        binding.tilAddress.helperText =
+            getString(if (address != null) R.string.field_address_help else R.string.field_address_not_found)
+    }
+
     private fun showError(field: Field, message: String) {
         when (field) {
             Field.NAME -> binding.tilName.error = message
@@ -341,6 +455,10 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
             }
             Field.DESCRIPTION -> binding.tilDescription.error = message
             Field.EVENT_TIME -> binding.tilEventTime.error = message
+            Field.HOURS -> {
+                binding.tvHoursError.text = message
+                binding.tvHoursError.visibleIf(true)
+            }
             Field.LOCATION -> {
                 binding.tilLocationError.text = message
                 binding.tilLocationError.visibleIf(true)
@@ -351,6 +469,7 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        _binding?.addMapWheel?.map = null
         map = null
         marker = null
         _binding = null
@@ -361,5 +480,8 @@ class AddPlaceFragment : Fragment(R.layout.fragment_add_place) {
         const val TAG_DATE = "date_picker"
         const val TAG_TIME = "time_picker"
         const val KEY_PENDING_DATE = "pending_date"
+        const val TAG_HOURS = "hours_picker"
+        const val KEY_HOURS_BLOCK = "hours_block"
+        const val KEY_HOURS_OPENING = "hours_opening"
     }
 }

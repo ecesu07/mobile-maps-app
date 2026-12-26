@@ -1,31 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Giriş/Kayıt formu. Hem dikey hem yatay düzende <include> ile kullanılır. -->
+<!--
+    Giriş/Kayıt formu. Hem dikey hem yatay düzende <include> ile kullanılır.
+    animateLayoutChanges: Kayıt moduna geçince "Ad Soyad" ve "Şifre tekrar" alanları yumuşakça açılır.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:animateLayoutChanges="true"
     android:orientation="vertical"
     android:paddingHorizontal="24dp"
-    android:paddingTop="28dp"
-    android:paddingBottom="24dp">
+    android:paddingTop="26dp"
+    android:paddingBottom="28dp">
 
     <TextView
         android:id="@+id/tv_form_title"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="@string/auth_title_login"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="@color/ui_text" />
 
     <TextView
         android:id="@+id/tv_form_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
         android:text="@string/auth_subtitle_login"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <!-- Giriş / Kayıt modu seçici: Marvie segment kontrolü -->
+    <!-- Giriş / Kayıt modu seçici: segment kontrolü -->
     <RadioGroup
         android:id="@+id/toggle_mode"
         android:layout_width="match_parent"
@@ -38,7 +46,7 @@
 
         <RadioButton
             android:id="@+id/btn_mode_login"
-            style="@style/Roam.Segment"
+            style="@style/SocialCity.Segment"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -46,7 +54,7 @@
 
         <RadioButton
             android:id="@+id/btn_mode_register"
-            style="@style/Roam.Segment"
+            style="@style/SocialCity.Segment"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -55,7 +63,7 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_name"
-        style="@style/Roam.FieldSpacing"
+        style="@style/SocialCity.FieldSpacing"
         android:layout_marginTop="18dp"
         android:hint="@string/auth_name"
         android:visibility="gone"
@@ -72,7 +80,7 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_username"
-        style="@style/Roam.FieldSpacing"
+        style="@style/SocialCity.FieldSpacing"
         android:layout_marginTop="18dp"
         android:hint="@string/auth_username"
         app:startIconDrawable="@drawable/ic_person">
@@ -88,7 +96,7 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_password"
-        style="@style/Roam.FieldSpacing"
+        style="@style/SocialCity.FieldSpacing"
         android:hint="@string/auth_password"
         app:endIconMode="password_toggle"
         app:startIconDrawable="@drawable/ic_lock">
@@ -104,7 +112,7 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_confirm"
-        style="@style/Roam.FieldSpacing"
+        style="@style/SocialCity.FieldSpacing"
         android:hint="@string/auth_confirm"
         android:visibility="gone"
         app:endIconMode="password_toggle"
@@ -137,16 +145,7 @@
             android:layout_gravity="center"
             android:indeterminate="true"
             android:visibility="gone"
-            app:indicatorColor="@color/white"
+            app:indicatorColor="@color/ui_text"
             app:indicatorSize="26dp" />
     </FrameLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_demo"
-        style="@style/Widget.Roam.Button.Text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:text="@string/auth_demo" />
 </LinearLayout>

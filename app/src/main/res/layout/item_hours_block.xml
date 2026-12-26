@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Çalışma saati bloğu: açık günler (dokununca seçilir), açılış ve kapanış saati (dokununca saat seçici açılır) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_hours_block"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/day_1"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Pzt" />
+
+        <TextView
+            android:id="@+id/day_2"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Sal" />
+
+        <TextView
+            android:id="@+id/day_3"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Çar" />
+
+        <TextView
+            android:id="@+id/day_4"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Per" />
+
+        <TextView
+            android:id="@+id/day_5"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Cum" />
+
+        <TextView
+            android:id="@+id/day_6"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Cmt" />
+
+        <TextView
+            android:id="@+id/day_7"
+            style="@style/SocialCity.DayToggle"
+            tools:text="Paz" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btn_opens"
+            style="@style/SocialCity.TimeBox">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hours_opens"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/ui_text_soft" />
+
+            <TextView
+                android:id="@+id/tv_opens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.SocialCity.Number"
+                android:textColor="@color/ui_text"
+                tools:text="09:00" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_closes"
+            style="@style/SocialCity.TimeBox"
+            android:layout_marginStart="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hours_closes"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/ui_text_soft" />
+
+            <TextView
+                android:id="@+id/tv_closes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.SocialCity.Number"
+                android:textColor="@color/ui_text"
+                tools:text="22:00" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_remove"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_icon_box_high"
+            android:contentDescription="@string/hours_remove_block"
+            android:src="@drawable/ic_close"
+            app:tint="@color/ui_text" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_next_day"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/hours_next_day"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/ui_text_soft" />
+</LinearLayout>

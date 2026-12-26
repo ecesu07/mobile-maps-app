@@ -1,8 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Galeri sayfası: tek fotoğraf (ViewPager2 öğeleri match_parent olmak zorundadır) -->
-<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/iv_photo"
+<!-- Galeri sayfası: köşeleri yuvarlak fotoğraf kartı + künye (ViewPager2 öğeleri match_parent olmak zorundadır) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:contentDescription="@string/photo"
-    android:scaleType="centerCrop" />
+    android:layout_height="match_parent">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/iv_photo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/photo"
+        android:scaleType="centerCrop"
+        app:shapeAppearance="@style/ShapeAppearance.SocialCity.PhotoCard" />
+
+    <!-- Fotoğrafı çeken kişi ve lisans; dokununca Wikimedia Commons sayfası açılır -->
+    <TextView
+        android:id="@+id/tv_credit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="84dp"
+        android:layout_marginBottom="44dp"
+        android:background="@drawable/bg_photo_credit"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="5dp"
+        android:textAppearance="@style/TextAppearance.SocialCity.BodySmall"
+        android:textColor="@android:color/white"
+        android:textSize="11sp"
+        android:visibility="gone"
+        tools:text="Foto: Dosseman · CC BY-SA 4.0"
+        tools:visibility="visible" />
+</FrameLayout>

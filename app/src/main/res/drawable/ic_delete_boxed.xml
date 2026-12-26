@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fotoğraf üzerindeki Marvie kare butonu: yarı saydam koyu kutu + beyaz simge -->
+<!-- Yuvarlak araç çubuğu butonu: koyu cam daire + beyaz simge -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp"
     android:height="40dp"
     android:viewportWidth="40"
     android:viewportHeight="40">
     <path
-        android:fillColor="#9922343C"
-        android:pathData="M12,0H28A12,12 0,0 1,40 12V28A12,12 0,0 1,28 40H12A12,12 0,0 1,0 28V12A12,12 0,0 1,12 0Z" />
+        android:fillColor="#73121314"
+        android:pathData="M20,0.5a19.5,19.5 0,1 0,0.01 0z"
+        android:strokeWidth="1"
+        android:strokeColor="#73FFFFFF" />
     <group android:scaleX="0.8" android:scaleY="0.8" android:translateX="10.4" android:translateY="10.4">
         <path
             android:fillColor="#FFFFFF"

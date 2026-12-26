@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Çip zemini: seçiliyken nane yeşili, değilken koyu kart (kod kategori rengini verir) -->
+<!-- Çip zemini: seçiliyken turkuaz, değilken beyaz hap (kod kategori rengini verir) -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true" android:color="@color/mint" />
-    <item android:color="@color/marvie_card" />
+    <item android:state_checked="true" android:color="@color/action" />
+    <item android:color="@color/ui_card" />
 </selector>

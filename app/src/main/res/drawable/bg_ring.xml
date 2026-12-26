@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Küçük yuvarlak resimlerin çevresindeki pembe–turkuaz halka -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <gradient android:angle="315" android:endColor="@color/grad_end" android:startColor="@color/grad_start" />
+        </shape>
+    </item>
+    <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/ui_card" />
+        </shape>
+    </item>
+</layer-list>

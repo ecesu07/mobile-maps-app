@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Çevrimdışı bilgi şeridi: sarı tonlu kutu -->
+<!-- Çevrimdışı bilgi şeridi -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/yellow_dark" />
-    <corners android:radius="16dp" />
+    <solid android:color="@color/ui_glass" />
+    <corners android:radius="20dp" />
 </shape>

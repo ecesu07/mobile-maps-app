@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tam ekran galerinin bir sayfası -->
+<com.ege.sehirrehberi.ui.common.ZoomImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/iv_full"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/photo" />

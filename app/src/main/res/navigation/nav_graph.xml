@@ -9,6 +9,15 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/authFragment">
 
+    <!-- Alt menünün ortasındaki "+" butonu: her sekmeden Mekan Ekle ekranını açar -->
+    <action
+        android:id="@+id/action_global_add"
+        app:destination="@id/addPlaceFragment"
+        app:enterAnim="@anim/slide_in_up"
+        app:exitAnim="@anim/fade_out"
+        app:popEnterAnim="@anim/fade_in"
+        app:popExitAnim="@anim/slide_out_down" />
+
     <!--
         Giriş ve çıkışta ekran geçişi yerine MainActivity.resetNavigation() ile
         grafik yeni başlangıç ekranıyla yeniden kurulur; böylece geri tuşu
@@ -44,11 +53,11 @@
             app:popExitAnim="@anim/slide_out_down" />
     </fragment>
 
-    <!-- Ek ekran: Yakınımdakiler listesi -->
+    <!-- Ek ekran: Mekanlar listesi -->
     <fragment
         android:id="@+id/nearbyListFragment"
         android:name="com.ege.sehirrehberi.ui.list.NearbyListFragment"
-        android:label="Yakınımdakiler"
+        android:label="Mekanlar"
         tools:layout="@layout/fragment_nearby_list">
         <action
             android:id="@+id/action_list_to_detail"
@@ -104,11 +113,11 @@
             app:popUpToInclusive="true" />
     </fragment>
 
-    <!-- 5. Kaydedilenler ve Profil -->
+    <!-- 5. Kaydedilenler -->
     <fragment
         android:id="@+id/savedPlacesFragment"
         android:name="com.ege.sehirrehberi.ui.saved.SavedPlacesFragment"
-        android:label="Profil"
+        android:label="Kaydedilenler"
         tools:layout="@layout/fragment_saved_places">
         <action
             android:id="@+id/action_saved_to_detail"
@@ -117,8 +126,23 @@
             app:exitAnim="@anim/fade_out"
             app:popEnterAnim="@anim/fade_in"
             app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- Ek ekran: Profil (hesap, ayarlar, eklenen mekanlar) -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.ege.sehirrehberi.ui.profile.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile">
         <action
-            android:id="@+id/action_saved_to_edit"
+            android:id="@+id/action_profile_to_detail"
+            app:destination="@id/placeDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_profile_to_edit"
             app:destination="@id/addPlaceFragment"
             app:enterAnim="@anim/slide_in_up"
             app:exitAnim="@anim/fade_out"

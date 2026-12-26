@@ -10,7 +10,7 @@ import androidx.room.PrimaryKey
 /*
  * ROOM VERİTABANI TABLOLARI (Entity)
  * -----------------------------------
- * Hoca "basit bir back-end veya ArrayList" demişti. ArrayList uygulama kapanınca silinir;
+ * Gereksinim 4 "basit bir back-end veya ArrayList" diyor. ArrayList uygulama kapanınca silinir;
  * Room ise SQLite üzerinde kalıcı saklar. Böylece:
  *   - Eklenen mekanlar/yorumlar uygulama kapansa da kaybolmaz
  *   - Favoriler internet olmadan (ÇEVRİMDIŞI) görüntülenebilir
@@ -46,9 +46,11 @@ data class Place(
     val longitude: Double,
     val address: String,
     val openingHours: String,
+    /** Programın okuduğu çalışma saatleri ("1-12|1-5|09:00-16:00"); bilinmiyorsa null. Bkz. OpeningHours. */
+    val schedule: String? = null,
     val phone: String? = null,
     val website: String? = null,
-    /** Fotoğraf adresleri: "file:///android_asset/..." (hazır veri) veya cihaz içi dosya yolu. */
+    /** Fotoğraf adresleri: "https://..." (hazır veri, bkz. SeedPhotos) veya cihaz içi dosya yolu. */
     val photos: List<String> = emptyList(),
     /** Etkinlikler için başlangıç zamanı (milisaniye). Mekanlarda null. */
     val eventTime: Long? = null,
@@ -99,12 +101,14 @@ data class Favorite(
  * SQL ile hesaplanan ek alanları (ortalama puan vb.) taşır.
  */
 
-/** Mekan + ortalama puan + yorum sayısı + (giriş yapan kullanıcı için) favori mi? */
+/** Mekan + ortalama puan + yorum sayısı + (giriş yapan kullanıcı için) favori mi? + ekleyenin adı */
 data class PlaceWithStats(
     @Embedded val place: Place,
     @ColumnInfo(name = "avgRating") val avgRating: Double,
     @ColumnInfo(name = "reviewCount") val reviewCount: Int,
-    @ColumnInfo(name = "isFavorite") val isFavorite: Boolean
+    @ColumnInfo(name = "isFavorite") val isFavorite: Boolean,
+    /** Mekanı ekleyen kullanıcının görünen adı (kullanıcı silindiyse null). */
+    @ColumnInfo(name = "ownerName") val ownerName: String?
 )
 
 /** Yorum + yorumu yazan kullanıcının görünen adı (JOIN sonucu). */

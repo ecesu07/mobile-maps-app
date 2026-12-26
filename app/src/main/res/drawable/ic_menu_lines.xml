@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kart menüsü: kısalan üç çizgi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8,7H16M5.5,12H18.5M8,17H16"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeColor="@android:color/white" />
+</vector>

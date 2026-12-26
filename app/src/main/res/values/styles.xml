@@ -1,185 +1,226 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- =================== YAZI ÖLÇEĞİ (Inter) ===================
-         Marvie: kalın ve büyük beyaz başlıklar, sade gri gövde metni. -->
-    <style name="TextAppearance.Roam.Display" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="fontFamily">@font/inter_bold</item>
-        <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="android:textSize">34sp</item>
-        <item name="android:letterSpacing">-0.02</item>
+    <!-- =================== YAZI ÖLÇEĞİ ===================
+         Yazı tipi: Figtree. Başlıklar semibold, düğme ve etiketler medium, metinler regular. -->
+    <style name="TextAppearance.SocialCity.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/figtree_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">38sp</item>
     </style>
 
-    <style name="TextAppearance.Roam.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="fontFamily">@font/inter_bold</item>
-        <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="android:textSize">30sp</item>
-        <item name="android:letterSpacing">-0.015</item>
+    <style name="TextAppearance.SocialCity.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/figtree_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">34sp</item>
     </style>
 
-    <style name="TextAppearance.Roam.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="fontFamily">@font/inter_bold</item>
-        <item name="android:fontFamily">@font/inter_bold</item>
+    <style name="TextAppearance.SocialCity.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/figtree_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
         <item name="android:textSize">24sp</item>
-        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">30sp</item>
     </style>
 
-    <style name="TextAppearance.Roam.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="fontFamily">@font/inter_bold</item>
-        <item name="android:fontFamily">@font/inter_bold</item>
-        <item name="android:textSize">19sp</item>
+    <style name="TextAppearance.SocialCity.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/figtree_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">26sp</item>
     </style>
 
-    <style name="TextAppearance.Roam.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+    <style name="TextAppearance.SocialCity.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:textSize">16sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+    <style name="TextAppearance.SocialCity.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:textSize">14sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
-        <item name="fontFamily">@font/inter_regular</item>
-        <item name="android:fontFamily">@font/inter_regular</item>
+    <style name="TextAppearance.SocialCity.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/figtree_regular</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
         <item name="android:textSize">15sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
-        <item name="fontFamily">@font/inter_regular</item>
-        <item name="android:fontFamily">@font/inter_regular</item>
+    <style name="TextAppearance.SocialCity.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/figtree_regular</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
         <item name="android:textSize">14sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.BodySmall" parent="TextAppearance.Material3.BodySmall">
-        <item name="fontFamily">@font/inter_regular</item>
-        <item name="android:fontFamily">@font/inter_regular</item>
+    <style name="TextAppearance.SocialCity.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/figtree_regular</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
         <item name="android:textSize">12.5sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+    <style name="TextAppearance.SocialCity.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:textSize">15sp</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="TextAppearance.Roam.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+    <style name="TextAppearance.SocialCity.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:textSize">12.5sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <style name="TextAppearance.Roam.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
-        <item name="fontFamily">@font/inter_semibold</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+    <style name="TextAppearance.SocialCity.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:textSize">11.5sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <!-- Kalın rakamlar (istatistik kutuları, puan) -->
-    <style name="TextAppearance.Roam.Number" parent="TextAppearance.Roam.TitleLarge">
-        <item name="android:textSize">24sp</item>
+    <!-- Rakamlar (istatistikler, puan) -->
+    <style name="TextAppearance.SocialCity.Number" parent="TextAppearance.SocialCity.TitleLarge">
+        <item name="fontFamily">@font/figtree_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
+        <item name="android:textSize">20sp</item>
     </style>
 
     <!-- =================== ŞEKİLLER ===================
-         Marvie: hap değil "squircle" — yumuşak köşeli kareler.
-         Buton/alan 14dp · simge kutusu 14dp · renkli kutu (tile) 22dp · kart 24dp · fotoğraf 18dp. -->
-    <style name="ShapeAppearance.Roam.Sign" parent="">
+         Butonlar, çipler ve simge butonları tam yuvarlak (hap / daire).
+         Metin alanı 26dp · bilgi kutusu 24dp · fotoğraf 24dp · kart 30dp · kapak alt köşeleri 36dp. -->
+    <style name="ShapeAppearance.SocialCity.Sign" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">50%</item>
     </style>
 
-    <style name="ShapeAppearance.Roam.Button" parent="">
+    <style name="ShapeAppearance.SocialCity.Button" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">14dp</item>
+        <item name="cornerSize">50%</item>
     </style>
 
-    <style name="ShapeAppearance.Roam.IconBox" parent="">
+    <style name="ShapeAppearance.SocialCity.IconBox" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">14dp</item>
+        <item name="cornerSize">50%</item>
     </style>
 
-    <style name="ShapeAppearance.Roam.Tile" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">22dp</item>
-    </style>
-
-    <style name="ShapeAppearance.Roam.Card" parent="">
+    <style name="ShapeAppearance.SocialCity.Tile" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
     </style>
 
-    <style name="ShapeAppearance.Roam.Photo" parent="">
+    <style name="ShapeAppearance.SocialCity.Card" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">18dp</item>
+        <item name="cornerSize">30dp</item>
     </style>
 
-    <style name="ShapeAppearance.Roam.PhotoTop" parent="ShapeAppearance.Roam.Photo" />
+    <style name="ShapeAppearance.SocialCity.Photo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
 
-    <style name="ShapeAppearance.Roam.Circle" parent="">
+    <!-- Detay ve profildeki büyük fotoğraf kartı: ekran kenarlarından boşluklu, dört köşesi yuvarlak -->
+    <style name="ShapeAppearance.SocialCity.PhotoCard" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">34dp</item>
+    </style>
+
+    <!-- Ekranın üstüne yapışık kapak ve fotoğraflar: yalnızca alt köşeler yuvarlak -->
+    <style name="ShapeAppearance.SocialCity.Cover" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+        <item name="cornerSizeBottomLeft">36dp</item>
+        <item name="cornerSizeBottomRight">36dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SocialCity.Snackbar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SocialCity.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
 
     <!-- =================== BİLEŞENLER =================== -->
 
-    <!-- Ana buton: nane yeşili, beyaz kalın yazı, yumuşak köşeli -->
-    <style name="Widget.Roam.Button" parent="Widget.Material3.Button">
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Button</item>
+    <!-- Ana buton: pembe → turkuaz geçişli hap (zemin kendi çizimimiz olduğu için backgroundTint kapalı) -->
+    <style name="Widget.SocialCity.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Button</item>
         <item name="android:minHeight">56dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:paddingStart">22dp</item>
         <item name="android:paddingEnd">22dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.LabelLarge</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelLarge</item>
         <item name="android:textColor">@color/button_text</item>
-        <item name="backgroundTint">@color/button_bg</item>
+        <item name="android:background">@drawable/bg_button_gradient</item>
+        <item name="backgroundTint">@null</item>
         <item name="iconTint">@color/button_text</item>
         <item name="elevation">0dp</item>
     </style>
 
-    <style name="Widget.Roam.Button.Accent" parent="Widget.Roam.Button">
-        <item name="backgroundTint">?attr/colorSecondary</item>
+    <!-- Kart içindeki küçük ana buton -->
+    <style name="Widget.SocialCity.Button.Small" parent="Widget.SocialCity.Button">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelMedium</item>
     </style>
 
-    <!-- İkincil buton: koyu kart zemini, beyaz yazı, nane simge -->
-    <style name="Widget.Roam.Button.Tonal" parent="Widget.Material3.Button">
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Button</item>
+    <!-- İkincil buton: ince kenarlı cam hap, koyu yazı ve simge -->
+    <style name="Widget.SocialCity.Button.Tonal" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Button</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">18dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.LabelLarge</item>
-        <item name="backgroundTint">@color/marvie_card</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="iconTint">@color/mint</item>
-        <item name="rippleColor">@color/white_12</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelLarge</item>
+        <item name="backgroundTint">@color/glass_fill</item>
+        <item name="strokeColor">@color/glass_line</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/ui_text</item>
+        <item name="iconTint">@color/ui_text</item>
+        <item name="rippleColor">@color/ripple</item>
         <item name="elevation">0dp</item>
     </style>
 
-    <style name="Widget.Roam.Button.Outlined" parent="Widget.Roam.Button.Tonal" />
+    <!-- Yan yana duran işlem hapları (Ara / Paylaş / Web, Ayarlar / Çıkış) -->
+    <style name="Widget.SocialCity.Button.Action" parent="Widget.SocialCity.Button.Tonal">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.TitleSmall</item>
+        <item name="iconSize">18dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
 
-    <style name="Widget.Roam.Button.Text" parent="Widget.Material3.Button.TextButton">
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Button</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.LabelLarge</item>
-        <item name="android:textColor">@color/mint</item>
+    <style name="Widget.SocialCity.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Button</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelLarge</item>
+        <item name="android:textColor">@color/ui_text</item>
     </style>
 
     <!-- Segment kontrol düğmesi (Giriş/Kayıt, sıralama): RadioGroup içindeki RadioButton.
-         Seçili olan, koyu kızağın içinde nane yeşili yumuşak köşeli kutu olur. -->
-    <style name="Roam.Segment" parent="">
+         Seçili olan, beyaz kızağın içinde turkuaz hap olur. -->
+    <style name="SocialCity.Segment" parent="">
         <item name="android:layout_weight">1</item>
         <item name="android:button">@null</item>
         <item name="buttonCompat">@null</item>
@@ -187,172 +228,147 @@
         <item name="android:gravity">center</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:paddingHorizontal">8dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.LabelLarge</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelLarge</item>
         <item name="android:textColor">@color/segment_text</item>
         <item name="useMaterialThemeColors">false</item>
     </style>
 
-    <!-- Detay ekranındaki kare işlem butonları (Ara / Paylaş / Web) -->
-    <style name="Widget.Roam.ActionIcon" parent="Widget.Material3.Button.IconButton.Filled">
-        <item name="iconSize">24dp</item>
-        <item name="android:minWidth">60dp</item>
-        <item name="android:minHeight">60dp</item>
-        <item name="android:insetTop">0dp</item>
-        <item name="android:insetBottom">0dp</item>
-        <item name="backgroundTint">@color/marvie_card</item>
-        <item name="iconTint">@color/mint</item>
-        <item name="rippleColor">@color/white_12</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Tile</item>
-    </style>
-
-    <!-- Metin alanı: çerçevesiz, koyu kart renginde dolgulu kutu -->
-    <style name="Widget.Roam.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
-        <item name="boxCornerRadiusTopStart">14dp</item>
-        <item name="boxCornerRadiusTopEnd">14dp</item>
-        <item name="boxCornerRadiusBottomStart">14dp</item>
-        <item name="boxCornerRadiusBottomEnd">14dp</item>
-        <item name="boxBackgroundColor">@color/marvie_card</item>
+    <!-- Metin alanı: çerçevesiz beyaz hap -->
+    <style name="Widget.SocialCity.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxCornerRadiusTopStart">26dp</item>
+        <item name="boxCornerRadiusTopEnd">26dp</item>
+        <item name="boxCornerRadiusBottomStart">26dp</item>
+        <item name="boxCornerRadiusBottomEnd">26dp</item>
+        <item name="boxBackgroundColor">@color/ui_card</item>
         <item name="boxStrokeWidth">0dp</item>
         <item name="boxStrokeWidthFocused">0dp</item>
         <item name="boxStrokeColor">@android:color/transparent</item>
-        <item name="hintTextColor">@color/mint</item>
-        <item name="android:textColorHint">@color/marvie_text_soft</item>
-        <item name="startIconTint">@color/marvie_text_soft</item>
-        <item name="endIconTint">@color/marvie_text_soft</item>
-        <item name="materialThemeOverlay">@style/ThemeOverlay.Roam.TextInput</item>
+        <item name="hintTextColor">@color/accent</item>
+        <item name="android:textColorHint">@color/ui_text_soft</item>
+        <item name="startIconTint">@color/ui_text_soft</item>
+        <item name="endIconTint">@color/ui_text_soft</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.SocialCity.TextInput</item>
     </style>
 
-    <style name="ThemeOverlay.Roam.TextInput" parent="ThemeOverlay.Material3.TextInputEditText.FilledBox">
-        <item name="colorControlActivated">@color/mint</item>
+    <style name="ThemeOverlay.SocialCity.TextInput" parent="ThemeOverlay.Material3.TextInputEditText.FilledBox">
+        <item name="colorControlActivated">@color/accent</item>
     </style>
 
-    <style name="Widget.Roam.TextInput.Dropdown" parent="Widget.Roam.TextInput" />
+    <style name="Widget.SocialCity.TextInput.Dropdown" parent="Widget.SocialCity.TextInput" />
 
-    <!-- Kart: düz koyu kutu, gölgesiz, büyük köşe -->
-    <style name="Widget.Roam.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/marvie_card</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Card</item>
+    <!-- Kart: düz beyaz kutu, gölgesiz, büyük köşe -->
+    <style name="Widget.SocialCity.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/ui_card</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Card</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
-        <item name="rippleColor">@color/white_12</item>
+        <item name="rippleColor">@color/ripple</item>
     </style>
 
-    <!-- Alt menü: yazısız simgeler, seçili simge nane yeşili dairenin içinde beyaz -->
-    <style name="Widget.Roam.BottomNav" parent="Widget.Material3.BottomNavigationView">
+    <!-- Alt menü: yüzen cam hap, yazısız simgeler; seçili simge dolu ve koyu. Adlar ekran okuyucuda ve uzun basınca görünür -->
+    <style name="Widget.SocialCity.BottomNav" parent="Widget.Material3.BottomNavigationView">
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:background">@android:color/transparent</item>
-        <item name="android:minHeight">68dp</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="itemBackground">@android:color/transparent</item>
         <item name="itemIconTint">@color/nav_item</item>
-        <item name="itemTextColor">@color/nav_item_text</item>
-        <item name="itemIconSize">24dp</item>
-        <item name="itemPaddingTop">10dp</item>
-        <item name="itemPaddingBottom">10dp</item>
+        <item name="itemIconSize">27dp</item>
         <item name="itemRippleColor">@android:color/transparent</item>
-        <item name="itemActiveIndicatorStyle">@style/Widget.Roam.BottomNav.Indicator</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
         <item name="labelVisibilityMode">unlabeled</item>
         <item name="elevation">0dp</item>
     </style>
 
-    <style name="Widget.Roam.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/mint</item>
-        <item name="android:width">48dp</item>
-        <item name="android:height">48dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Circle</item>
-    </style>
-
-    <style name="Widget.Roam.Toolbar" parent="Widget.Material3.Toolbar">
-        <item name="titleTextAppearance">@style/TextAppearance.Roam.TitleLarge</item>
-        <item name="titleTextColor">@color/white</item>
+    <style name="Widget.SocialCity.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.SocialCity.TitleLarge</item>
+        <item name="titleTextColor">@color/ui_text</item>
         <item name="android:background">@android:color/transparent</item>
     </style>
 
     <!-- Fotoğraf üzerindeki araç çubuğu: simgeler kendi kutularıyla gelir, renklendirilmez -->
-    <style name="Widget.Roam.Toolbar.Photo" parent="Widget.MaterialComponents.Toolbar">
-        <item name="titleTextAppearance">@style/TextAppearance.Roam.TitleLarge</item>
+    <style name="Widget.SocialCity.Toolbar.Photo" parent="Widget.MaterialComponents.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.SocialCity.TitleLarge</item>
         <item name="titleTextColor">@color/white</item>
         <item name="contentInsetStartWithNavigation">0dp</item>
     </style>
 
-    <style name="Widget.Roam.Snackbar" parent="Widget.Material3.Snackbar">
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Button</item>
-        <item name="backgroundTint">@color/marvie_card_high</item>
+    <style name="Widget.SocialCity.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Snackbar</item>
+        <item name="backgroundTint">@color/ink</item>
         <item name="android:layout_margin">16dp</item>
     </style>
 
-    <style name="Widget.Roam.SnackbarButton" parent="Widget.Material3.Button.TextButton.Snackbar">
-        <item name="android:textColor">@color/mint</item>
+    <style name="Widget.SocialCity.SnackbarText" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/on_ink</item>
     </style>
 
-    <style name="Widget.Roam.Slider" parent="Widget.MaterialComponents.Slider">
-        <item name="trackColorActive">@color/mint</item>
-        <item name="trackColorInactive">@color/marvie_card_high</item>
+    <style name="Widget.SocialCity.SnackbarButton" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/on_ink</item>
+    </style>
+
+    <style name="Widget.SocialCity.Slider" parent="Widget.MaterialComponents.Slider">
+        <item name="trackColorActive">@color/accent</item>
+        <item name="trackColorInactive">@color/ui_card_high</item>
         <item name="thumbColor">@color/white</item>
-        <item name="thumbStrokeColor">@color/mint</item>
+        <item name="thumbStrokeColor">@color/accent</item>
         <item name="thumbStrokeWidth">4dp</item>
         <item name="thumbRadius">11dp</item>
         <item name="trackHeight">6dp</item>
-        <item name="haloColor">@color/white_12</item>
+        <item name="haloColor">@color/ripple</item>
         <item name="tickVisible">false</item>
-        <item name="labelStyle">@style/Widget.Roam.Tooltip</item>
+        <item name="labelStyle">@style/Widget.SocialCity.Tooltip</item>
     </style>
 
-    <style name="Widget.Roam.Tooltip" parent="Widget.MaterialComponents.Tooltip">
-        <item name="backgroundTint">@color/mint</item>
-        <item name="android:textColor">@color/white</item>
+    <style name="Widget.SocialCity.Tooltip" parent="Widget.MaterialComponents.Tooltip">
+        <item name="backgroundTint">@color/ink</item>
+        <item name="android:textColor">@color/on_ink</item>
     </style>
 
-    <style name="Widget.Roam.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Roam.Tile</item>
-        <item name="backgroundTint">@color/coral</item>
-        <item name="tint">@color/white</item>
-        <item name="elevation">6dp</item>
+    <!-- Favori butonu: beyaz daire, mercan kalp -->
+    <style name="Widget.SocialCity.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SocialCity.Circle</item>
+        <item name="backgroundTint">@color/ui_card</item>
+        <item name="tint">@color/coral</item>
+        <item name="elevation">4dp</item>
     </style>
 
-    <style name="Widget.Roam.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Roam.Tile</item>
-        <item name="backgroundTint">@color/mint</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="iconTint">@color/white</item>
-        <item name="elevation">6dp</item>
-    </style>
-
-    <style name="Widget.Roam.RatingBar" parent="Widget.AppCompat.RatingBar">
+    <style name="Widget.SocialCity.RatingBar" parent="Widget.AppCompat.RatingBar">
         <item name="android:progressTint">@color/star</item>
-        <item name="android:progressBackgroundTint">@color/marvie_card_highest</item>
+        <item name="android:progressBackgroundTint">@color/ui_card_highest</item>
     </style>
 
-    <!-- Diyaloglar: koyu kart zemini, büyük köşe, nane yeşili butonlar -->
-    <style name="ThemeOverlay.Roam.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">@color/marvie_card</item>
-        <item name="colorSurfaceContainerHigh">@color/marvie_card</item>
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Roam.Card</item>
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.Roam.Button.Text</item>
-        <item name="buttonBarNegativeButtonStyle">@style/Widget.Roam.Button.Dim</item>
-        <item name="materialAlertDialogTitleTextStyle">@style/Roam.DialogTitle</item>
-        <item name="textInputStyle">@style/Widget.Roam.TextInput.OnCard</item>
+    <!-- Diyaloglar: kart zemini, büyük köşe -->
+    <style name="ThemeOverlay.SocialCity.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/ui_card</item>
+        <item name="colorSurfaceContainerHigh">@color/ui_card</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SocialCity.Card</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SocialCity.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SocialCity.Button.Dim</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/SocialCity.DialogTitle</item>
+        <item name="textInputStyle">@style/Widget.SocialCity.TextInput.OnCard</item>
     </style>
 
-    <style name="Widget.Roam.Button.Dim" parent="Widget.Roam.Button.Text">
-        <item name="android:textColor">@color/marvie_text_soft</item>
+    <style name="Widget.SocialCity.Button.Dim" parent="Widget.SocialCity.Button.Text">
+        <item name="android:textColor">@color/ui_text_soft</item>
     </style>
 
-    <style name="Roam.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
-        <item name="android:textAppearance">@style/TextAppearance.Roam.TitleLarge</item>
-        <item name="android:textColor">@color/white</item>
+    <style name="SocialCity.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.TitleLarge</item>
+        <item name="android:textColor">@color/ui_text</item>
     </style>
 
     <!-- Kart üzerindeki metin alanı (diyalog içi): bir ton açık -->
-    <style name="Widget.Roam.TextInput.OnCard" parent="Widget.Roam.TextInput">
-        <item name="boxBackgroundColor">@color/marvie_card_high</item>
+    <style name="Widget.SocialCity.TextInput.OnCard" parent="Widget.SocialCity.TextInput">
+        <item name="boxBackgroundColor">@color/ui_card_high</item>
     </style>
 
-    <style name="Widget.Roam.PopupMenu" parent="Widget.Material3.PopupMenu">
+    <style name="Widget.SocialCity.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/bg_popup</item>
     </style>
 
-    <!-- Kategori çipleri (harita filtresi ve mekan ekleme): yumuşak köşeli kutu -->
-    <style name="Widget.Roam.Chip" parent="Widget.Material3.Chip.Filter">
-        <item name="shapeAppearance">@style/ShapeAppearance.Roam.Sign</item>
+    <!-- Kategori çipleri (harita filtresi ve mekan ekleme): beyaz hap -->
+    <style name="Widget.SocialCity.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Sign</item>
         <item name="chipMinHeight">42dp</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
         <item name="android:textColor">@color/chip_text</item>
@@ -362,14 +378,14 @@
         <item name="checkedIconVisible">false</item>
         <item name="chipStartPadding">10dp</item>
         <item name="chipEndPadding">12dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.LabelLarge</item>
-        <item name="rippleColor">@color/white_12</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.LabelLarge</item>
+        <item name="rippleColor">@color/ripple</item>
     </style>
 
     <!-- =================== TEKRAR EDEN DÜZENLER =================== -->
 
     <!-- Kategori etiketi (renk ve simge koddan: bindCategoryTag) -->
-    <style name="Roam.CategoryTag" parent="">
+    <style name="SocialCity.CategoryTag" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/bg_sign</item>
@@ -384,7 +400,7 @@
     </style>
 
     <!-- Bölüm başlıkları -->
-    <style name="Roam.SectionTitle" parent="">
+    <style name="SocialCity.SectionTitle" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">30dp</item>
@@ -392,8 +408,60 @@
         <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
     </style>
 
-    <!-- Simgeli bilgi satırı (saatler, telefon): renkli simge kutusu + metin -->
-    <style name="Roam.InfoRow" parent="">
+    <!-- Mekanlar ekranındaki vitrin başlıkları -->
+    <!-- Vitrin başlığının sağındaki "Tümünü gör" -->
+    <style name="SocialCity.SeeAll" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:text">@string/see_all</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">@color/accent</item>
+    </style>
+
+    <!-- Çalışma saatleri: gün düğmesi ve saat kutusu -->
+    <style name="SocialCity.DayToggle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginHorizontal">2dp</item>
+        <item name="android:background">@drawable/bg_day_toggle</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textColor">@color/day_text</item>
+    </style>
+
+    <style name="SocialCity.TimeBox" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_time_box</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+
+    <style name="SocialCity.ShowcaseTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+
+    <!-- Simgeli bilgi satırı (saatler, telefon): yuvarlak simge + metin -->
+    <style name="SocialCity.InfoRow" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
@@ -401,36 +469,42 @@
         <item name="android:gravity">center_vertical</item>
     </style>
 
-    <style name="Roam.InfoIcon" parent="">
+    <style name="SocialCity.InfoIcon" parent="">
         <item name="android:layout_width">44dp</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:padding">11dp</item>
         <item name="android:background">@drawable/bg_icon_box</item>
-        <item name="tint">@color/mint</item>
+        <item name="tint">@color/accent</item>
     </style>
 
-    <style name="Roam.InfoText" parent="">
+    <style name="SocialCity.InfoText" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginStart">14dp</item>
         <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/ui_text</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
     </style>
 
-    <!-- Renkli Marvie kutuları (detay bilgi şeridi ve profil istatistikleri) -->
-    <style name="Roam.StatTile" parent="">
-        <item name="android:layout_width">0dp</item>
+    <!-- Yan yana istatistikler (detay ve profil): cam şerit içinde rakam ve etiket, aralarında ince çizgi -->
+    <style name="SocialCity.StatRow" parent="">
+        <item name="android:background">@drawable/bg_glass_bar</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:minHeight">96dp</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:gravity">bottom|start</item>
-        <item name="android:padding">14dp</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
     </style>
 
-    <style name="Roam.FactColumn" parent="">
+    <style name="SocialCity.StatDivider" parent="">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">38dp</item>
+        <item name="android:background">@color/ui_line</item>
+    </style>
+
+    <style name="SocialCity.FactColumn" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -439,37 +513,45 @@
         <item name="android:paddingVertical">4dp</item>
     </style>
 
-    <style name="Roam.FactValue" parent="">
+    <style name="SocialCity.FactValue" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.Number</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.Number</item>
+        <item name="android:textColor">@color/ui_text</item>
     </style>
 
-    <style name="Roam.FactLabel" parent="">
+    <style name="SocialCity.FactLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
-        <item name="android:textColor">#E6FFFFFF</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">@color/ui_text_soft</item>
     </style>
 
-    <style name="Roam.ActionLabel" parent="Roam.FactLabel">
-        <item name="android:layout_marginTop">8dp</item>
-        <item name="android:textColor">@color/marvie_text_soft</item>
+    <!-- Kart altındaki küçük beyaz haplar (puan, yorum sayısı, favori) -->
+    <style name="SocialCity.CountPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">38dp</item>
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
     </style>
 
-    <!-- Mekan ekleme adım başlığı: nane yeşili kare numara + başlık -->
-    <style name="Roam.StepNumber" parent="">
+    <!-- Mekan ekleme adım başlığı: turkuaz daire içinde numara + başlık -->
+    <style name="SocialCity.StepNumber" parent="">
         <item name="android:layout_width">32dp</item>
         <item name="android:layout_height">32dp</item>
         <item name="android:background">@drawable/bg_step_number</item>
         <item name="android:gravity">center</item>
         <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/on_action</item>
     </style>
 
-    <style name="Roam.StepTitle" parent="">
+    <style name="SocialCity.StepTitle" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -477,7 +559,7 @@
         <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
     </style>
 
-    <style name="Roam.StepHelp" parent="">
+    <style name="SocialCity.StepHelp" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">8dp</item>
@@ -485,27 +567,53 @@
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Roam.FieldSpacing" parent="">
+    <style name="SocialCity.FieldSpacing" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">12dp</item>
     </style>
 
-    <!-- Kare simge butonu (harita üstü, profil, kart menüsü) -->
-    <style name="Roam.IconButton" parent="">
+    <!-- Giriş kapağındaki cam efektli özellik rozeti -->
+    <style name="SocialCity.GlassPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_glass_pill</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="drawableTint">@color/white</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- Yorum panelindeki büyük yıldız (rengi koddan) -->
+    <style name="SocialCity.RateStar" parent="">
+        <item name="android:layout_width">58dp</item>
+        <item name="android:layout_height">58dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:src">@drawable/ic_star</item>
+    </style>
+
+    <!-- Yuvarlak simge butonu (harita üstü, kart menüsü) -->
+    <style name="SocialCity.IconButton" parent="">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
         <item name="android:background">@drawable/bg_icon_box</item>
         <item name="android:scaleType">center</item>
-        <item name="tint">@color/white</item>
+        <item name="tint">@color/ui_text</item>
     </style>
 
-    <!-- Harita arama kutusu: beyaz yazı, gri ipucu, nane imleç -->
-    <style name="ThemeOverlay.Roam.Search" parent="">
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorHint">@color/marvie_text_soft</item>
-        <item name="colorControlNormal">@color/marvie_text_soft</item>
-        <item name="colorControlActivated">@color/mint</item>
-        <item name="android:textAppearance">@style/TextAppearance.Roam.BodyLarge</item>
+    <!-- Harita arama kutusu: koyu yazı, gri ipucu, turkuaz imleç -->
+    <style name="ThemeOverlay.SocialCity.Search" parent="">
+        <item name="android:textColorPrimary">@color/ui_text</item>
+        <item name="android:textColorHint">@color/ui_text_soft</item>
+        <item name="colorControlNormal">@color/ui_text_soft</item>
+        <item name="colorControlActivated">@color/accent</item>
+        <item name="android:textAppearance">@style/TextAppearance.SocialCity.BodyLarge</item>
     </style>
 </resources>

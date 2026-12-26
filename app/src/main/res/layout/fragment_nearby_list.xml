@@ -1,160 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yakınımdakiler: Üstte büyük başlık ve filtreler (kaydırınca gizlenir), altında RecyclerView -->
+<!-- Mekanlar: başlık kaydırınca gizlenir; arama ve kategori çipleri üstte sabit kalır, altında RecyclerView -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="@drawable/bg_screen">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?android:attr/colorBackground"
+        android:background="@android:color/transparent"
         app:elevation="0dp"
         app:liftOnScroll="false">
 
+        <!-- Başlık + mekan sayısı | sıralama butonu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="20dp"
-            android:paddingTop="24dp"
-            android:paddingBottom="10dp"
-            app:layout_scrollFlags="scroll|enterAlways|snap">
+            android:paddingTop="22dp"
+            android:paddingBottom="4dp"
+            app:layout_scrollFlags="scroll">
 
-            <TextView
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:text="@string/tab_list"
+                    android:textAppearance="?attr/textAppearanceDisplaySmall"
+                    android:textColor="@color/ui_text"
+                    app:autoSizeMaxTextSize="32sp"
+                    app:autoSizeMinTextSize="16sp"
+                    app:autoSizeTextType="uniform" />
+
+                <TextView
+                    android:id="@+id/tv_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/ui_text_soft"
+                    tools:text="27 mekan" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sort"
+                style="@style/Widget.SocialCity.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/title_nearby"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+                android:layout_marginStart="12dp"
+                android:checkable="false"
+                app:chipIcon="@drawable/ic_menu_lines"
+                app:chipIconTint="@color/accent"
+                app:closeIcon="@drawable/ic_expand_more"
+                app:closeIconTint="@color/ui_text"
+                app:closeIconVisible="true"
+                app:ensureMinTouchTargetSize="false"
+                tools:text="En yakın" />
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/tv_count"
-                android:layout_width="wrap_content"
+        <!-- focusableInTouchMode: ekran açılınca arama kutusu odaklanıp klavyeyi açmasın -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:layout_marginHorizontal="16dp"
+                app:shapeAppearance="@style/ShapeAppearance.SocialCity.Button">
+
+                <androidx.appcompat.widget.SearchView
+                    android:id="@+id/search_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:paddingHorizontal="6dp"
+                    android:theme="@style/ThemeOverlay.SocialCity.Search"
+                    app:iconifiedByDefault="false"
+                    app:queryBackground="@android:color/transparent"
+                    app:queryHint="@string/list_search_hint"
+                    app:searchIcon="@drawable/ic_search" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <HorizontalScrollView
+                android:id="@+id/scroll_chips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="16dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- "Tümünü gör" ile açılan bölüm; dokununca kapanır -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_section"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:checkable="false"
+                        android:textColor="@color/on_action"
+                        android:visibility="gone"
+                        app:chipBackgroundColor="@color/action"
+                        app:chipIconVisible="false"
+                        app:closeIcon="@drawable/ic_close"
+                        app:closeIconTint="@color/on_action"
+                        app:closeIconVisible="true"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_open"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:checkable="true"
+                        android:text="@string/filter_open_now"
+                        app:chipIcon="@drawable/ic_schedule"
+                        app:chipIconTint="@color/chip_text"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <!-- Çipler koddan (NearbyListFragment.setupChips) eklenir -->
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chip_group"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:chipSpacingHorizontal="8dp"
+                        app:selectionRequired="true"
+                        app:singleLine="true"
+                        app:singleSelection="true" />
+                </LinearLayout>
+            </HorizontalScrollView>
 
             <!-- Konum yok uyarısı: mercan tonlu kutu -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_no_location"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/coral_dark"
-                app:shapeAppearance="@style/ShapeAppearance.Roam.Tile">
+                app:cardBackgroundColor="@color/coral_soft"
+                app:shapeAppearance="@style/ShapeAppearance.SocialCity.Tile">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawablePadding="12dp"
                     android:gravity="center_vertical"
-                    android:padding="16dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
                     android:text="@string/list_no_location"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     app:drawableStartCompat="@drawable/ic_my_location"
                     app:drawableTint="@color/coral" />
             </com.google.android.material.card.MaterialCardView>
-
-            <!-- Mesafe filtresi: koyu kutu içinde başlık, değer rozeti ve kaydırıcı -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                app:shapeAppearance="@style/ShapeAppearance.Roam.Tile">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="16dp"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="4dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_icon_box_high"
-                            android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@drawable/ic_near_me"
-                            app:tint="@color/mint" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:text="@string/radius_title"
-                            android:textAppearance="?attr/textAppearanceTitleMedium" />
-
-                        <TextView
-                            android:id="@+id/tv_radius"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill_mint"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:textAppearance="?attr/textAppearanceLabelLarge"
-                            android:textColor="@color/mint" />
-                    </LinearLayout>
-
-                    <com.google.android.material.slider.Slider
-                        android:id="@+id/slider_radius"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="-10dp"
-                        android:layout_marginTop="4dp"
-                        android:contentDescription="@string/radius_title"
-                        android:stepSize="1"
-                        android:valueFrom="1"
-                        android:valueTo="50" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Sıralama: Marvie segment kontrolü -->
-            <RadioGroup
-                android:id="@+id/toggle_sort"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_segment_track"
-                android:padding="4dp"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/btn_sort_distance"
-                    style="@style/Roam.Segment"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/sort_distance" />
-
-                <RadioButton
-                    android:id="@+id/btn_sort_rating"
-                    style="@style/Roam.Segment"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/sort_rating" />
-
-                <RadioButton
-                    android:id="@+id/btn_sort_name"
-                    style="@style/Roam.Segment"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/sort_name" />
-            </RadioGroup>
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -163,10 +185,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingTop="6dp"
-        android:paddingBottom="16dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="@dimen/nav_clearance"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:listitem="@layout/item_place_row" />
 
     <TextView
         android:id="@+id/tv_empty"
@@ -176,7 +199,7 @@
         android:drawablePadding="16dp"
         android:gravity="center"
         android:padding="32dp"
-        android:text="@string/list_empty"
+        android:text="@string/search_no_result"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:visibility="gone"

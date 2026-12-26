@@ -3,7 +3,7 @@
   "elementType": "geometry",
   "stylers": [
    {
-    "color": "#EEF2F5"
+    "color": "#F1F7F9"
    }
   ]
  },
@@ -45,7 +45,7 @@
   "elementType": "geometry",
   "stylers": [
    {
-    "color": "#E6ECF0"
+    "color": "#E9F1F4"
    }
   ]
  },
@@ -70,7 +70,7 @@
   "elementType": "geometry",
   "stylers": [
    {
-    "color": "#BDEBD6"
+    "color": "#CBEFDC"
    }
   ]
  },
@@ -150,7 +150,7 @@
   "elementType": "geometry",
   "stylers": [
    {
-    "color": "#A9D8DE"
+    "color": "#9FE3EE"
    }
   ]
  },
@@ -159,7 +159,7 @@
   "elementType": "labels.text.fill",
   "stylers": [
    {
-    "color": "#4F7F88"
+    "color": "#2F7F8D"
    }
   ]
  },

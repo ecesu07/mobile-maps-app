@@ -3,14 +3,23 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/exploreMapFragment"
-        android:icon="@drawable/ic_explore"
+        android:icon="@drawable/nav_explore"
         android:title="@string/tab_explore" />
     <item
         android:id="@+id/nearbyListFragment"
-        android:icon="@drawable/ic_near_me"
+        android:icon="@drawable/nav_place"
         android:title="@string/tab_list" />
+    <!-- Ortadaki "+" butonunun yeri (buton activity_main.xml'de bu boşluğun üstünde durur) -->
+    <item
+        android:id="@+id/nav_add_space"
+        android:enabled="false"
+        android:title="@string/add_place_short" />
     <item
         android:id="@+id/savedPlacesFragment"
-        android:icon="@drawable/ic_bookmark"
+        android:icon="@drawable/nav_bookmark"
+        android:title="@string/tab_saved" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/nav_person"
         android:title="@string/tab_profile" />
 </menu>

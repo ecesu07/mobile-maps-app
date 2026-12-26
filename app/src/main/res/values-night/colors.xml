@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    KOYU TEMA renkleri: aynı tasarım dilinin gece hali (derin turkuazdan kömüre inen zemin, beyaz ana buton).
+    Sadece temaya göre DEĞİŞEN renkler burada; ortak vurgu renkleri values/colors.xml'de.
+-->
+<resources>
+    <color name="ui_bg_top">#14424E</color>
+    <color name="ui_bg_mid">#122A33</color>
+    <color name="ui_bg">#0F1A1F</color>
+    <color name="ui_blob">#661C7C8E</color>
+    <color name="ui_blob_clear">#001C7C8E</color>
+    <color name="ui_blob_pink">#59A2408A</color>
+    <color name="ui_blob_pink_clear">#00A2408A</color>
+
+    <color name="ui_card">#1D2C33</color>
+    <color name="ui_card_high">#2A3C45</color>
+    <color name="ui_card_highest">#3A4F59</color>
+    <color name="ui_line">#3B515B</color>
+    <color name="ui_glass">#1FFFFFFF</color>
+
+    <color name="glass_bar">#1D2C33</color>
+    <color name="glass_fill">#24FFFFFF</color>
+    <color name="glass_line">#3DFFFFFF</color>
+
+    <color name="ui_text">#FFFFFF</color>
+    <color name="ui_text_soft">#A9BBC2</color>
+    <color name="ui_text_faint">#7D9199</color>
+
+    <color name="status_open">#63D9AC</color>
+    <color name="status_soon">#FFC766</color>
+
+    <color name="ink">#FFFFFF</color>
+    <color name="on_ink">#121314</color>
+
+    <color name="accent">#6FE3F0</color>
+    <color name="accent_soft">#1F4B55</color>
+    <color name="on_accent_container">#C6F6FC</color>
+
+    <color name="coral_soft">#4F2A32</color>
+    <color name="yellow_soft">#4A3E22</color>
+    <color name="on_coral_container">#FFD9DB</color>
+    <color name="on_yellow_container">#FFE9B0</color>
+
+    <color name="empty_box_bg">#1D2C33</color>
+    <color name="empty_box_line">#3A4F59</color>
+    <color name="splash_bg">#122A33</color>
+
+    <color name="error">#FF7B83</color>
+    <color name="ripple">#1FFFFFFF</color>
+</resources>

@@ -32,6 +32,7 @@ import com.google.android.gms.tasks.CancellationTokenSource
  *                                                   "Konumu aç" penceresi gösterilir
  *  3. Hemen GÜNCEL bir GPS konumu iste           -> requestFreshLocation() (getCurrentLocation)
  *  4. Uygulama ön plandayken sürekli güncelle    -> start() / stop() (MainActivity onStart/onStop)
+ *     Harita kapalıyken seyrek ve GPS'siz          -> setPrecise()
  *
  * Son konum LiveData olarak tüm ekranlara yayılır.
  */
@@ -50,9 +51,17 @@ class LocationTracker(private val context: Context) {
 
     private var listening = false
 
-    // 5 saniyede bir, en az 10 metre hareket edince güncelle (yüksek doğruluk = GPS)
-    private val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 5_000L)
+    /** Harita ekranı açık mı? (bkz. [setPrecise]) */
+    private var precise = true
+
+    // Harita açıkken: 5 saniyede bir, en az 10 metre hareket edince (yüksek doğruluk = GPS)
+    private val preciseRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 5_000L)
         .setMinUpdateDistanceMeters(10f)
+        .build()
+
+    // Diğer ekranlarda yalnızca "350 m" gibi uzaklıklar yazar: dakikada bir, en az 50 metre, GPS'siz (Wi-Fi / baz istasyonu)
+    private val relaxedRequest = LocationRequest.Builder(Priority.PRIORITY_BALANCED_POWER_ACCURACY, 60_000L)
+        .setMinUpdateDistanceMeters(50f)
         .build()
 
     private val callback = object : LocationCallback() {
@@ -86,7 +95,7 @@ class LocationTracker(private val context: Context) {
      */
     fun checkLocationSettings(onReady: () -> Unit, onNeedsResolution: (ResolvableApiException) -> Unit) {
         val settingsRequest = LocationSettingsRequest.Builder()
-            .addLocationRequest(request)
+            .addLocationRequest(preciseRequest)
             .setAlwaysShow(true)
             .build()
         settingsClient.checkLocationSettings(settingsRequest)
@@ -127,7 +136,20 @@ class LocationTracker(private val context: Context) {
         if (listening || !hasPermission()) return
         listening = true
         requestFreshLocation()
-        client.requestLocationUpdates(request, callback, Looper.getMainLooper())
+        listen()
+    }
+
+    /** Aynı dinleyiciyle yeniden çağrılınca önceki istek bunun yerini alır. */
+    @SuppressLint("MissingPermission")
+    private fun listen() {
+        client.requestLocationUpdates(if (precise) preciseRequest else relaxedRequest, callback, Looper.getMainLooper())
+    }
+
+    /** Pil tasarrufu: harita görünürken hassas GPS, diğer ekranlarda seyrek ve yaklaşık konum. */
+    fun setPrecise(on: Boolean) {
+        if (precise == on) return
+        precise = on
+        if (listening && hasPermission()) listen()
     }
 
     fun stop() {

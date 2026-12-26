@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Uygulama simgesi ön planı: nane yeşili harita pini -->
+<!-- Uygulama simgesi ön planı: beyaz harita pini ve altında hafif gölge (güvenli alan: ortadaki 66dp) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#3DD59A" android:pathData="M54,26c-11.6,0 -21,9.4 -21,21c0,15.75 21,39 21,39s21,-23.25 21,-39c0,-11.6 -9.4,-21 -21,-21zM54,54.5c-4.14,0 -7.5,-3.36 -7.5,-7.5s3.36,-7.5 7.5,-7.5 7.5,3.36 7.5,7.5 -3.36,7.5 -7.5,7.5z" />
+    <path android:fillColor="#26000000" android:pathData="M46,76a8,2.2 0,1 0,16 0a8,2.2 0,1 0,-16 0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,32c-8.3,0 -15,6.7 -15,15c0,11.25 15,27 15,27s15,-15.75 15,-27c0,-8.3 -6.7,-15 -15,-15zM54,52.4c-2.96,0 -5.36,-2.4 -5.36,-5.36s2.4,-5.36 5.36,-5.36 5.36,2.4 5.36,5.36 -2.4,5.36 -5.36,5.36z" />
 </vector>

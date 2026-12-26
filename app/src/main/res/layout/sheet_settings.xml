@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ayarlar paneli (alttan açılan BottomSheet): Tema ve dil seçimi.
+    Segment kontrolleri, giriş ekranındaki Giriş / Kayıt seçicisiyle aynı stili kullanır.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="?attr/colorOnSurface" />
+
+    <!-- Tema -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:text="@string/settings_theme"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        app:drawableStartCompat="@drawable/ic_dark_mode"
+        app:drawableTint="@color/ui_text_soft" />
+
+    <RadioGroup
+        android:id="@+id/group_theme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_segment_track_high"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <RadioButton
+            android:id="@+id/btn_theme_dark"
+            style="@style/SocialCity.Segment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_dark" />
+
+        <RadioButton
+            android:id="@+id/btn_theme_light"
+            style="@style/SocialCity.Segment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_light" />
+    </RadioGroup>
+
+    <!-- Dil -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:text="@string/settings_language"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        app:drawableStartCompat="@drawable/ic_public"
+        app:drawableTint="@color/ui_text_soft" />
+
+    <RadioGroup
+        android:id="@+id/group_language"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_segment_track_high"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <RadioButton
+            android:id="@+id/btn_lang_tr"
+            style="@style/SocialCity.Segment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/lang_tr" />
+
+        <RadioButton
+            android:id="@+id/btn_lang_en"
+            style="@style/SocialCity.Segment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/lang_en" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_language_note"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>

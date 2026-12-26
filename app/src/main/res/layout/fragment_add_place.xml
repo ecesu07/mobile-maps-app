@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Yeni mekan ekleme / düzenleme ekranı (Marvie koyu tema).
+    Yeni mekan ekleme / düzenleme ekranı.
     Harita sabit (kaydırma çakışması olmasın diye ScrollView DIŞINDA), form altta kaydırılabilir.
     Form üç sıralı adımdan oluşur: 1 Konum, 2 Bilgiler, 3 Fotoğraflar.
 -->
@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@drawable/bg_screen"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -16,22 +16,29 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         app:navigationContentDescription="@string/back"
-        app:navigationIcon="@drawable/ic_close"
-        app:navigationIconTint="@color/white"
-        app:title="@string/add_place" />
+        app:navigationIcon="@drawable/ic_close_boxed"
+        app:title="@string/add_place"
+        app:titleCentered="true" />
 
     <!-- Konum seçme haritası: yuvarlak köşeli kutu içinde -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="@dimen/add_map_height"
         android:layout_marginHorizontal="16dp"
-        app:shapeAppearance="@style/ShapeAppearance.Roam.Card">
+        app:shapeAppearance="@style/ShapeAppearance.SocialCity.Card">
 
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/add_map"
-            android:name="com.google.android.gms.maps.SupportMapFragment"
+        <!-- WheelZoomLayout: fare tekerleğiyle yakınlaştırma -->
+        <com.ege.sehirrehberi.ui.common.WheelZoomLayout
+            android:id="@+id/add_map_wheel"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent">
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/add_map"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.ege.sehirrehberi.ui.common.WheelZoomLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -45,9 +52,9 @@
             android:paddingVertical="7dp"
             android:text="@string/map_pick_hint"
             android:textAppearance="?attr/textAppearanceLabelMedium"
-            android:textColor="@color/white"
+            android:textColor="@color/ui_text"
             app:drawableStartCompat="@drawable/ic_place"
-            app:drawableTint="@color/mint" />
+            app:drawableTint="@color/coral" />
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.core.widget.NestedScrollView
@@ -71,17 +78,17 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/Roam.StepNumber"
+                    style="@style/SocialCity.StepNumber"
                     android:text="1" />
 
                 <TextView
-                    style="@style/Roam.StepTitle"
+                    style="@style/SocialCity.StepTitle"
                     android:text="@string/step_location" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_coords"
-                style="@style/Roam.StepHelp" />
+                style="@style/SocialCity.StepHelp" />
 
             <TextView
                 android:id="@+id/til_location_error"
@@ -94,7 +101,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_use_my_location"
-                style="@style/Widget.Roam.Button.Tonal"
+                style="@style/Widget.SocialCity.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -110,19 +117,17 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/Roam.StepNumber"
-                    android:background="@drawable/bg_tile_small"
-                    android:backgroundTint="@color/coral"
+                    style="@style/SocialCity.StepNumber"
                     android:text="2" />
 
                 <TextView
-                    style="@style/Roam.StepTitle"
+                    style="@style/SocialCity.StepTitle"
                     android:text="@string/step_details" />
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_name"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:layout_marginTop="16dp"
                 android:hint="@string/field_name">
 
@@ -164,12 +169,12 @@
             <!-- Etkinlik tarihi (sadece Concert / Exhibition seçilince görünür) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_event_time"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:hint="@string/event_date"
                 android:visibility="gone"
                 app:endIconDrawable="@drawable/ic_event"
                 app:endIconMode="custom"
-                app:endIconTint="@color/purple">
+                app:endIconTint="@color/accent">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_event_time"
@@ -182,7 +187,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_description"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:hint="@string/field_description"
                 app:counterEnabled="true"
                 app:counterMaxLength="500">
@@ -199,7 +204,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_address"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:layout_marginTop="4dp"
                 android:hint="@string/field_address"
                 app:helperText="@string/field_address_help"
@@ -212,23 +217,126 @@
                     android:inputType="textPostalAddress|textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_hours"
-                style="@style/Roam.FieldSpacing"
-                android:hint="@string/field_hours"
-                app:placeholderText="@string/field_hours_placeholder"
-                app:startIconDrawable="@drawable/ic_schedule">
+            <!-- Çalışma saatleri: yazılmaz, seçilir (konserde gizlenir; bkz. HoursForm) -->
+            <LinearLayout
+                android:id="@+id/group_hours"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="6dp"
+                android:orientation="vertical">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_hours"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/field_hours"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_hours"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_hours_unknown"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hours_mode_unknown"
+                        app:chipIconVisible="false"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_hours_custom"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hours_mode_custom"
+                        app:chipIconVisible="false"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_hours_all_day"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hours_mode_all_day"
+                        app:chipIconVisible="false"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_hours_open_air"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hours_mode_open_air"
+                        app:chipIconVisible="false"
+                        app:ensureMinTouchTargetSize="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_hours_keep"
+                        style="@style/Widget.SocialCity.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hours_mode_keep"
+                        android:visibility="gone"
+                        app:chipIconVisible="false"
+                        app:ensureMinTouchTargetSize="false" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    android:id="@+id/tv_hours_help"
+                    style="@style/SocialCity.StepHelp" />
+
+                <!-- Düzenlemede: seçeneklerle gösterilemeyen hazır saat bilgisi -->
+                <TextView
+                    android:id="@+id/tv_hours_keep"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_review_card"
+                    android:padding="16dp"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/ui_text"
+                    android:visibility="gone" />
+
+                <!-- Gün + saat blokları koddan eklenir (item_hours_block) -->
+                <LinearLayout
+                    android:id="@+id/list_hours"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tv_hours_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorError"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_hours"
+                    style="@style/Widget.SocialCity.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/hours_add_block"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_add" />
+            </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_phone"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:hint="@string/field_phone"
                 app:startIconDrawable="@drawable/ic_phone">
 
@@ -242,7 +350,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_website"
-                style="@style/Roam.FieldSpacing"
+                style="@style/SocialCity.FieldSpacing"
                 android:hint="@string/field_website"
                 app:startIconDrawable="@drawable/ic_public">
 
@@ -263,19 +371,17 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/Roam.StepNumber"
-                    android:background="@drawable/bg_tile_small"
-                    android:backgroundTint="@color/yellow"
+                    style="@style/SocialCity.StepNumber"
                     android:text="3" />
 
                 <TextView
-                    style="@style/Roam.StepTitle"
+                    style="@style/SocialCity.StepTitle"
                     android:text="@string/step_photos" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_photo_count"
-                style="@style/Roam.StepHelp" />
+                style="@style/SocialCity.StepHelp" />
 
             <!-- Seçilen fotoğrafların önizlemeleri -->
             <androidx.recyclerview.widget.RecyclerView
@@ -287,7 +393,7 @@
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-            <!-- Marvie "Add new item" kutusu: kesikli çerçeve, ortada nane yeşili + dairesi -->
+            <!-- Fotoğraf ekleme kutusu: kesikli çerçeve, ortada turkuaz + dairesi -->
             <LinearLayout
                 android:id="@+id/btn_add_photo"
                 android:layout_width="match_parent"
@@ -303,11 +409,11 @@
                 <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:background="@drawable/bg_circle_mint"
+                    android:background="@drawable/bg_circle_action"
                     android:contentDescription="@null"
                     android:padding="10dp"
                     android:src="@drawable/ic_add"
-                    app:tint="@color/white" />
+                    app:tint="@color/on_action" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -315,7 +421,7 @@
                     android:layout_marginTop="10dp"
                     android:text="@string/add_photo"
                     android:textAppearance="?attr/textAppearanceLabelLarge"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/ui_text" />
             </LinearLayout>
 
             <!-- Kaydet -->
@@ -337,7 +443,7 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="@color/white"
+                    app:indicatorColor="@color/ui_text"
                     app:indicatorSize="26dp" />
             </FrameLayout>
         </LinearLayout>
