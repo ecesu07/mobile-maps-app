@@ -19,14 +19,6 @@ Kullanıcının konumuna göre yakınındaki mekanları ve etkinlikleri harita �
    - *File → Sync Project with Gradle Files* ile senkronize edin.
 4. Emülatörde veya telefonda çalıştırın (▶).
 
-### API anahtarı nerede?
-- https://console.cloud.google.com → anahtarı oluşturduğunuz projeyi seçin
-- **APIs & Services → Credentials** (*API'ler ve Hizmetler → Kimlik Bilgileri*). Anahtar **API Keys** bölümünde listelenir.
-- **APIs & Services → Library** bölümünde **"Maps SDK for Android"** etkin olmalı. Etkin değilse harita gri görünür.
-- Anahtarda **Android uygulaması kısıtlaması** varsa şunları ekleyin:
-  - Paket adı: `com.ege.sehirrehberi`
-  - SHA-1 parmak izi: Android Studio'da sağdaki **Gradle** paneli → *app → Tasks → android → signingReport* çalıştırılarak alınır. Alternatif olarak terminalde `./gradlew signingReport` komutu kullanılabilir.
-
 ### Java sürümü
 Gradle 8.9, Java 25 ile çalışmaz. *Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK* ayarını **Java 21** (ör. jbr-21 / temurin-21) yapın.
 
@@ -203,12 +195,3 @@ Kullanıcı adı "tuz" olarak eklenir, SHA-256 özeti alınır ve sadece bu öze
 
 **S: ViewModel neden döndürmede yok olmaz?**
 ViewModel, Activity/Fragment'ın `ViewModelStore`'unda tutulur. Döndürme gibi yapılandırma değişikliklerinde bu depo korunur. Sadece ekran gerçekten kapanınca (`onCleared`) silinir.
-
----
-
-## 8. Teslim
-
-- Proje klasörü ve rapor zip'lenir. Dosya adı numaraların alt çizgiyle birleşimidir, örnek: `05180000650_05180000888.zip`
-- EgeDers'e yüklenir.
-- Zip'lemeden önce `build` ve `.gradle` klasörlerini silin. Dosya küçülür.
-- **`local.properties` dosyasını zip'e koymayın.** API anahtarınız içinde.
