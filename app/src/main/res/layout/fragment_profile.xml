@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil ekranı: üstte kapak + ortada avatar, altında istatistikler, işlemler ve kullanıcının eklediği mekanlar -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
+
+        <!-- Profil bölümü kaydırınca gizlenir -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll">
+
+            <!-- Kapak ve kapağın alt ortasına binen avatar -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/profile_cover_total">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/profile_cover_height"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="14dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/art_city_cover"
+                    app:shapeAppearance="@style/ShapeAppearance.SocialCity.PhotoCard" />
+
+                <TextView
+                    android:id="@+id/tv_avatar"
+                    android:layout_width="108dp"
+                    android:layout_height="108dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:background="@drawable/bg_avatar_ring"
+                    android:gravity="center"
+                    android:textAppearance="?attr/textAppearanceDisplaySmall"
+                    android:textColor="@color/white"
+                    android:textSize="42sp"
+                    tools:text="D" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_display_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="@color/ui_text"
+                tools:text="Elif Demir" />
+
+            <TextView
+                android:id="@+id/tv_username"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="\@elif" />
+
+            <!-- İstatistikler: favori | eklenen | yorum -->
+            <LinearLayout
+                style="@style/SocialCity.StatRow"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout style="@style/SocialCity.FactColumn">
+
+                    <TextView
+                        android:id="@+id/tv_stat_favorites"
+                        style="@style/SocialCity.FactValue"
+                        tools:text="4" />
+
+                    <TextView
+                        style="@style/SocialCity.FactLabel"
+                        android:text="@string/stat_favorites" />
+                </LinearLayout>
+
+                <View style="@style/SocialCity.StatDivider" />
+
+                <LinearLayout style="@style/SocialCity.FactColumn">
+
+                    <TextView
+                        android:id="@+id/tv_stat_added"
+                        style="@style/SocialCity.FactValue"
+                        tools:text="5" />
+
+                    <TextView
+                        style="@style/SocialCity.FactLabel"
+                        android:text="@string/stat_added" />
+                </LinearLayout>
+
+                <View style="@style/SocialCity.StatDivider" />
+
+                <LinearLayout style="@style/SocialCity.FactColumn">
+
+                    <TextView
+                        android:id="@+id/tv_stat_reviews"
+                        style="@style/SocialCity.FactValue"
+                        tools:text="11" />
+
+                    <TextView
+                        style="@style/SocialCity.FactLabel"
+                        android:text="@string/stat_reviews" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Ayarlar (tema ve dil) ve çıkış -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="14dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_settings"
+                    style="@style/Widget.SocialCity.Button.Action"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings"
+                    app:icon="@drawable/ic_settings" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_logout"
+                    style="@style/Widget.SocialCity.Button.Action"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/logout"
+                    app:icon="@drawable/ic_logout" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Liste başlığı: kaydırınca üstte sabit kalır -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="22dp"
+            android:paddingBottom="8dp"
+            android:text="@string/tab_mine"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:textColor="@color/ui_text" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/nav_clearance"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_place_row" />
+
+        <TextView
+            android:id="@+id/tv_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingHorizontal="32dp"
+            android:paddingTop="24dp"
+            android:text="@string/empty_mine"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

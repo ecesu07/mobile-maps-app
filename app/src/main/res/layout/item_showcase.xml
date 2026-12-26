@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mekanlar listesinin üstündeki vitrin: yana kayan iki kart sırası (ShowcaseAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/row_events"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_events_title"
+            style="@style/SocialCity.ShowcaseTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/showcase_events" />
+
+        <TextView
+            android:id="@+id/btn_events_all"
+            style="@style/SocialCity.SeeAll" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_events"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="11dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_showcase_card" />
+
+    <LinearLayout
+        android:id="@+id/row_places"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_places_title"
+            style="@style/SocialCity.ShowcaseTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/showcase_nearest" />
+
+        <TextView
+            android:id="@+id/btn_places_all"
+            style="@style/SocialCity.SeeAll" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_places"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="11dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_showcase_card" />
+
+    <TextView
+        style="@style/SocialCity.ShowcaseTitle"
+        android:text="@string/showcase_all" />
+</LinearLayout>

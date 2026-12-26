@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giriş kapağı: sağ üstte pembe ışık + yazıların okunması için altta koyu turkuaz geçiş -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="1.0"
+                android:centerY="0.05"
+                android:endColor="#00E773C6"
+                android:gradientRadius="90%p"
+                android:startColor="#D9E773C6"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#1A053C46"
+                android:endColor="#E6053C46"
+                android:startColor="#00053C46" />
+        </shape>
+    </item>
+</layer-list>

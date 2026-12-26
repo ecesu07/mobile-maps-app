@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arayüz metinleri — TÜRKÇE. Cihaz dili Türkçe olduğunda otomatik kullanılır. -->
+<resources>
+    <string name="app_name">Social City</string>
+
+    <!-- Alt menü -->
+    <string name="tab_explore">Keşfet</string>
+    <string name="tab_list">Mekanlar</string>
+    <string name="tab_saved">Kaydedilenler</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- Giriş / Kayıt -->
+    <string name="auth_tagline">Şehrini keşfet, paylaş, kaydet.</string>
+    <string name="auth_title_login">Tekrar hoş geldin</string>
+    <string name="auth_subtitle_login">Yakınındakileri görmek ve favori mekanlarını saklamak için giriş yap.</string>
+    <string name="auth_title_register">Social City\'ye katıl</string>
+    <string name="auth_subtitle_register">Mekan eklemek ve yorum yazmak için hesap oluştur.</string>
+    <string name="auth_login">Giriş yap</string>
+    <string name="auth_register">Kayıt ol</string>
+    <string name="auth_submit_register">Hesap oluştur</string>
+    <string name="auth_name">Ad Soyad</string>
+    <string name="auth_username">Kullanıcı adı</string>
+    <string name="auth_password">Şifre</string>
+    <string name="auth_confirm">Şifre tekrar</string>
+    <string name="auth_feature_nearby">Yakındaki mekanlar</string>
+    <string name="auth_feature_reviews">Yorumlar ve puanlar</string>
+    <string name="auth_feature_events">Etkinlikler</string>
+
+    <!-- Harita -->
+    <string name="search_hint">Mekan, etkinlik veya sokak ara</string>
+    <string name="search_no_result">Aramanla eşleşen bir şey yok. Başka bir kelime veya kategori dene.</string>
+    <string name="filter_all">Tümü</string>
+    <string name="my_location">Konumuma git</string>
+    <string name="add_place_short">Mekan ekle</string>
+    <string name="location_denied">Konum izni olmadan harita Ege Üniversitesi\'nde açılır. Yakınındakileri görmek için Ayarlar\'dan izin ver.</string>
+    <string name="location_service_off">Telefonunun konumu kapalı, bu yüzden yakınındakileri gösteremiyoruz.</string>
+    <string name="turn_on">Aç</string>
+    <string name="location_waiting">Konumun bulunuyor…</string>
+    <string name="distance_away">%s uzakta</string>
+    <string name="close">Kapat</string>
+    <string name="favorite">Favorilere eklendi</string>
+    <string name="more">Diğer seçenekler</string>
+    <string name="share_my_location">Konumumu paylaş</string>
+    <string name="share_my_location_text">Buradayım: %s</string>
+
+    <!-- Kategoriler -->
+    <string name="cat_historic">Tarihî yer</string>
+    <string name="cat_museum">Müze</string>
+    <string name="cat_cafe">Kafe</string>
+    <string name="cat_workspace">Çalışma Alanı</string>
+    <string name="cat_restaurant">Restoran</string>
+    <string name="cat_park">Park ve sahil</string>
+    <string name="cat_concert">Konser</string>
+    <string name="cat_exhibition">Sergi</string>
+
+    <!-- Giriş / kayıt hataları -->
+    <string name="err_no_account">Bu kullanıcı adıyla bir hesap yok. Yazımı kontrol et veya hesap oluştur.</string>
+    <string name="err_wrong_password">Şifre yanlış.</string>
+    <string name="err_username_taken">Bu kullanıcı adı alınmış. Başka bir tane dene.</string>
+    <string name="err_name_required">Adını gir</string>
+    <string name="err_username_short">En az 3 karakter kullan</string>
+    <string name="err_username_chars">Sadece harf, rakam, nokta ve alt çizgi kullan</string>
+    <string name="err_password_short">En az 6 karakter kullan</string>
+    <string name="err_password_mismatch">Şifreler eşleşmiyor</string>
+
+    <!-- Liste -->
+    <string name="list_search_hint">Mekan veya semt ara</string>
+    <string name="radius_all">Mesafe sınırı yok</string>
+    <string name="radius_chip">Mesafe · %s</string>
+    <string name="radius_unlimited">Sınırsız</string>
+    <string name="radius_needs_location">Mesafe sınırı, konumun bulununca uygulanır.</string>
+    <string name="sort_distance">En yakın</string>
+    <string name="sort_rating">En iyi</string>
+    <string name="sort_name">A–Z</string>
+    <string name="list_no_location">Henüz nerede olduğunu bilmiyoruz. Mesafeleri görmek için konumu aç.</string>
+
+    <string name="showcase_events">Yaklaşan etkinlikler</string>
+    <string name="showcase_nearest">Sana en yakın</string>
+    <string name="showcase_top">En beğenilenler</string>
+    <string name="showcase_all">Tüm mekanlar</string>
+    <string name="filter_open_now">Şu an açık</string>
+    <string name="status_open">Açık</string>
+    <string name="status_closed">Kapalı</string>
+    <string name="status_closing_soon">Birazdan kapanıyor</string>
+    <string name="status_open_air">Açık alan</string>
+    <string name="status_closes_at">Kapanış %s</string>
+    <string name="status_opens_at">Açılış %s</string>
+    <string name="status_opens_tomorrow">Yarın %s</string>
+
+    <!-- Detay -->
+    <string name="back">Geri</string>
+    <string name="get_directions">Yol Tarifi Al</string>
+    <string name="call">Ara</string>
+    <string name="share">Paylaş</string>
+    <string name="website">Web sitesi</string>
+    <string name="fact_rating">puan</string>
+    <string name="fact_distance">uzaklık</string>
+    <string name="section_about">Bu mekan hakkında</string>
+    <string name="section_hours">Saatler ve iletişim</string>
+    <string name="section_reviews">Yorumlar</string>
+    <string name="hours">Çalışma saatleri</string>
+    <string name="phone">Telefon</string>
+    <string name="not_specified">Belirtilmemiş</string>
+    <string name="event_date">Etkinlik tarihi ve saati</string>
+    <string name="event_time">Başlangıç saati</string>
+    <string name="event_starts">Başlangıç</string>
+    <string name="add_to_calendar">Takvime ekle</string>
+    <string name="no_reviews">Henüz yorum yok. İlk yorumu sen yaz.</string>
+    <string name="review_write">Yorum yaz</string>
+    <string name="review_edit">Yorumunu düzenle</string>
+    <string name="review_hint">Deneyimini anlat (isteğe bağlı)</string>
+    <string name="review_question">Nasıldı?</string>
+    <string name="review_delete">Yorumumu sil</string>
+    <string name="rate_star">5 üzerinden %d yıldız</string>
+    <string name="review_tap_stars">Puan vermek için bir yıldıza dokun</string>
+    <string name="review_need_rating">Yorumunu göndermek için 1 ile 5 arasında yıldız seç</string>
+    <string name="favorite_add">Favorilere ekle</string>
+    <string name="favorite_remove">Favorilerden çıkar</string>
+    <string name="favorite_removed">Favorilerden çıkarıldı</string>
+    <string name="undo">Geri al</string>
+    <string name="you">Sen</string>
+    <string name="photo">Fotoğraf</string>
+    <string name="photo_counter">%1$d / %2$d</string>
+    <string name="photo_credit">Foto: %1$s · %2$s</string>
+    <string name="added_by">%s ekledi</string>
+    <string name="added_by_you">Sen ekledin</string>
+    <string name="share_place">Mekanı paylaş</string>
+    <string name="share_place_footer">Social City\'de buldum: %s</string>
+    <string name="no_app_found">Bu telefonda bunu açabilecek bir uygulama yok.</string>
+    <string name="event_ended_format">Sona erdi · %s</string>
+    <string name="review_posted">Yorumun paylaşıldı</string>
+    <string name="review_updated">Yorumun güncellendi</string>
+    <string name="review_deleted">Yorumun silindi</string>
+    <string name="review_delete_title">Yorumun silinsin mi?</string>
+    <string name="review_delete_message">Puanın ve yorumun kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="rating_1">Çok kötü</string>
+    <string name="rating_2">Kötü</string>
+    <string name="rating_3">İdare eder</string>
+    <string name="rating_4">İyi</string>
+    <string name="rating_5">Mükemmel</string>
+
+    <plurals name="review_count">
+        <item quantity="one">%d yorum</item>
+        <item quantity="other">%d yorum</item>
+    </plurals>
+    <plurals name="review_word">
+        <item quantity="one">yorum</item>
+        <item quantity="other">yorum</item>
+    </plurals>
+    <plurals name="place_count">
+        <item quantity="one">%d mekan</item>
+        <item quantity="other">%d mekan</item>
+    </plurals>
+
+    <!-- Ekle / Düzenle -->
+    <string name="new_place">Yeni mekan</string>
+    <string name="add_place">Mekanı ekle</string>
+    <string name="edit_place">Mekanı düzenle</string>
+    <string name="save_changes">Değişiklikleri kaydet</string>
+    <string name="map_pick_hint">Pin bırakmak için haritaya dokun</string>
+    <string name="step_location">Yeri seç</string>
+    <string name="step_details">Bilgileri gir</string>
+    <string name="step_photos">Fotoğraf ekle</string>
+    <string name="use_my_location">Mevcut Konumumu Kullan</string>
+    <string name="selected_coords">Pin %s noktasına bırakıldı. Ayarlamak için sürükle.</string>
+    <string name="no_location_selected">Haritaya dokun veya mevcut konumunu kullan.</string>
+    <string name="field_name">Ad</string>
+    <string name="field_category">Kategori</string>
+    <string name="field_description">Açıklama</string>
+    <string name="field_address">Adres</string>
+    <string name="field_address_loading">Adres bulunuyor…</string>
+    <string name="field_address_not_found">Bu noktanın adresi bulunamadı, elle yazabilirsin.</string>
+    <string name="field_address_help">Pine göre dolduruldu, düzenleyebilirsin.</string>
+    <string name="field_hours">Çalışma saatleri</string>
+    <string name="see_all">Tümünü gör</string>
+    <string name="see_all_close">Tüm listeye dön</string>
+    <string name="hours_mode_unknown">Bilmiyorum</string>
+    <string name="hours_mode_custom">Saat seç</string>
+    <string name="hours_mode_all_day">7/24 açık</string>
+    <string name="hours_mode_open_air">Açık alan</string>
+    <string name="hours_mode_keep">Mevcut bilgi</string>
+    <string name="hours_help_unknown">Saatleri sonra mekanı düzenleyerek ekleyebilirsin.</string>
+    <string name="hours_help_custom">Kapalı olduğu günleri kaldır. Değiştirmek için saate dokun.</string>
+    <string name="hours_help_all_day">Her zaman açık görünür.</string>
+    <string name="hours_help_open_air">Park ve meydan gibi kapısı olmayan yerler için.</string>
+    <string name="hours_help_keep">Başka bir seçenek seçmezsen bu bilgi aynen kalır.</string>
+    <string name="hours_opens">Açılış</string>
+    <string name="hours_closes">Kapanış</string>
+    <string name="hours_pick_open">Açılış saati</string>
+    <string name="hours_pick_close">Kapanış saati</string>
+    <string name="hours_next_day">Ertesi gün kapanır</string>
+    <string name="hours_add_block">Farklı saatli gün ekle</string>
+    <string name="hours_remove_block">Bu saatleri kaldır</string>
+    <string name="hours_every_day">Her gün</string>
+    <string name="hours_text_open_air">Açık alan, her zaman gezilebilir</string>
+    <string name="hours_text_all_day">Her gün 24 saat açık</string>
+    <string name="hours_text_closed">Kapalı: %s</string>
+    <string name="err_hours_days">Her saat aralığı için en az bir gün seç</string>
+    <string name="err_hours_same">Açılış ve kapanış saati aynı olamaz. Hiç kapanmıyorsa “7/24 açık” seç.</string>
+    <string name="field_phone">Telefon (isteğe bağlı)</string>
+    <string name="field_website">Web sitesi (isteğe bağlı)</string>
+    <string name="add_photo">Fotoğraf seç</string>
+    <string name="remove_photo">Fotoğrafı kaldır</string>
+    <string name="photo_count">%1$d / %2$d fotoğraf eklendi</string>
+    <string name="place_added">Mekan eklendi</string>
+    <string name="err_not_owner">Bu mekanı sadece ekleyen kişi düzenleyebilir veya silebilir.</string>
+    <string name="place_updated">Değişiklikler kaydedildi</string>
+    <string name="err_place_name">Bir ad gir</string>
+    <string name="err_place_category">Bir kategori seç</string>
+    <string name="err_place_description">En az 10 karakter yaz</string>
+    <string name="err_place_location">Yer seçmek için haritaya dokun veya konumunu kullan</string>
+    <string name="err_place_event_time">Etkinliğin ne zaman başladığını seç</string>
+    <string name="err_photo_limit">En fazla %d fotoğraf ekleyebilirsin</string>
+
+    <!-- Profil -->
+    <string name="username_format">\@%s</string>
+    <string name="stat_favorites">Favori</string>
+    <string name="stat_added">Eklenen</string>
+    <string name="stat_reviews">Yorum</string>
+    <string name="tab_mine">Eklediklerim</string>
+    <string name="offline_hint">Favoriler bu telefonda saklanır, internet olmadan da açılır.</string>
+    <string name="empty_favorites">Henüz favorin yok.\nBir mekandaki kalbe dokunarak buraya ekle.</string>
+    <string name="empty_mine">Henüz mekan eklemedin.\nAlttaki + butonuyla bir yer paylaşabilirsin.</string>
+    <string name="logout">Çıkış yap</string>
+    <string name="logout_confirm">Tekrar giriş yapmak için kullanıcı adın ve şifren gerekecek.</string>
+
+    <!-- Ayarlar -->
+    <string name="settings">Ayarlar</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_note">Hazır mekanlar ve yorumlar da seçilen dile çevrilir.</string>
+
+    <!-- Ortak -->
+    <string name="save">Gönder</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="delete">Sil</string>
+    <string name="edit">Düzenle</string>
+    <string name="delete_place_title">Bu mekan silinsin mi?</string>
+    <string name="delete_place_message">Mekan ve tüm yorumları herkes için kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="delete_place_named">\"%s\" ve tüm yorumları herkes için kaldırılacak. Bu işlem geri alınamaz.</string>
+</resources>

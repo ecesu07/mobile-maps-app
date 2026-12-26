@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TÜM EKRANLARIN ZEMİNİ: üstte turkuaz, aşağıda beyaz (koyu temada kömür) geçiş
+    + sağ ortada pembe, sol altta turkuaz yumuşak ışık lekeleri.
+    En üst rengi durum çubuğuyla (ui_bg_top) aynıdır; ikisi tek parça görünür.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/ui_bg_mid"
+                android:endColor="@color/ui_bg"
+                android:startColor="@color/ui_bg_top"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="1.0"
+                android:centerY="0.42"
+                android:endColor="@color/ui_blob_pink_clear"
+                android:gradientRadius="75%p"
+                android:startColor="@color/ui_blob_pink"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.0"
+                android:centerY="0.82"
+                android:endColor="@color/ui_blob_clear"
+                android:gradientRadius="55%p"
+                android:startColor="@color/ui_blob"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
