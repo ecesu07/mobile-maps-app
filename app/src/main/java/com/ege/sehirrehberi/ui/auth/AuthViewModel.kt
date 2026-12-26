@@ -1,6 +1,8 @@
 package com.ege.sehirrehberi.ui.auth
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.LiveData
+import com.ege.sehirrehberi.R
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -25,7 +27,7 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
         data object Idle : State()
         data object Loading : State()
         data object Success : State()
-        data class Error(val message: String, val field: Field? = null) : State()
+        data class Error(@StringRes val messageRes: Int, val field: Field? = null) : State()
     }
 
     private val _mode = MutableLiveData(Mode.LOGIN)
@@ -46,12 +48,12 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
 
         // ---- Form doğrulama ----
         val error = when {
-            isRegister && name.isBlank() -> State.Error("Enter your name", Field.NAME)
-            username.trim().length < 3 -> State.Error("Use at least 3 characters", Field.USERNAME)
+            isRegister && name.isBlank() -> State.Error(R.string.err_name_required, Field.NAME)
+            username.trim().length < 3 -> State.Error(R.string.err_username_short, Field.USERNAME)
             !username.trim().matches(Regex("^[A-Za-z0-9_.]+$")) ->
-                State.Error("Use only letters, numbers, dots and underscores", Field.USERNAME)
-            password.length < 6 -> State.Error("Use at least 6 characters", Field.PASSWORD)
-            isRegister && password != confirm -> State.Error("Passwords don't match", Field.CONFIRM)
+                State.Error(R.string.err_username_chars, Field.USERNAME)
+            password.length < 6 -> State.Error(R.string.err_password_short, Field.PASSWORD)
+            isRegister && password != confirm -> State.Error(R.string.err_password_mismatch, Field.CONFIRM)
             else -> null
         }
         if (error != null) {
@@ -65,7 +67,7 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
             val result = if (isRegister) repo.register(username, name, password) else repo.login(username, password)
             _state.value = when (result) {
                 is AuthRepository.Result.Success -> State.Success
-                is AuthRepository.Result.Error -> State.Error(result.message)
+                is AuthRepository.Result.Error -> State.Error(result.messageRes)
             }
         }
     }

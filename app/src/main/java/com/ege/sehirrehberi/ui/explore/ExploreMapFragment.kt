@@ -1,45 +1,62 @@
 package com.ege.sehirrehberi.ui.explore
 
 import android.Manifest
-import android.app.Activity
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.res.ColorStateList
-import android.graphics.Color
+import android.location.Location
 import android.os.Bundle
 import android.view.View
+import android.widget.PopupMenu
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.SearchView
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.navGraphViewModels
+import com.ege.sehirrehberi.MainActivity
 import com.ege.sehirrehberi.R
 import com.ege.sehirrehberi.SehirRehberiApp
 import com.ege.sehirrehberi.data.local.SeedData
 import com.ege.sehirrehberi.data.model.Category
 import com.ege.sehirrehberi.data.model.PlaceWithStats
 import com.ege.sehirrehberi.databinding.FragmentExploreMapBinding
+import com.ege.sehirrehberi.ui.common.RadiusOptions
+import com.ege.sehirrehberi.util.IntentUtils
+import com.ege.sehirrehberi.util.MapCluster
 import com.ege.sehirrehberi.util.MarkerIconFactory
+import com.ege.sehirrehberi.util.OpeningHours
 import com.ege.sehirrehberi.util.bindCategoryTag
+import com.ege.sehirrehberi.util.bindFilter
+import com.ege.sehirrehberi.util.clusterByScreenDistance
 import com.ege.sehirrehberi.util.distanceTo
 import com.ege.sehirrehberi.util.formatDistance
 import com.ege.sehirrehberi.util.formatEventDate
+import com.ege.sehirrehberi.util.formatEventShort
 import com.ege.sehirrehberi.util.formatRating
-import com.ege.sehirrehberi.util.isNightMode
+import com.ege.sehirrehberi.util.isPastEvent
 import com.ege.sehirrehberi.util.loadPhoto
+import com.ege.sehirrehberi.util.shortLabel
 import com.ege.sehirrehberi.util.visibleIf
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.Circle
+import com.google.android.gms.maps.model.CircleOptions
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
-import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.chip.Chip
-import com.google.android.material.color.MaterialColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import kotlin.math.cos
+import kotlinx.coroutines.launch
 
 /**
  * EKRAN 2: KEŞFET - HARİTA (ExploreMapScreen) — Uygulamanın ana ekranı
@@ -50,20 +67,33 @@ import com.google.android.material.snackbar.Snackbar
  *  - Mekanlar kategoriye göre farklı renk/simgeli "tabela" pinlerle gösterilir;
  *    seçilen pin mekanın adını yazan geniş bir tabelaya dönüşür
  *  - Üstte arama çubuğu (SearchView) + kategori filtre çipleri (ChipGroup)
+ *  - Yakın pinler sayılı kümelerde toplanır; yakınlaşınca dağılır
  *  - Pine dokununca altta özet bilgi kartı, karta dokununca detay ekranı
- *  - "Add place" butonu: yeni mekan ekleme; haritaya UZUN basmak: o noktaya mekan ekleme (ek özellik)
+ *  - Haritaya UZUN basmak: o noktaya mekan ekleme (ek özellik)
  */
 class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
 
     private var _binding: FragmentExploreMapBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: ExploreViewModel by viewModels { ExploreViewModel.Factory }
+    /** Oturum boyunca yaşar: sekme değiştirince arama, filtre ve kamera konumu kaybolmaz; çıkış yapınca sıfırlanır. */
+    private val viewModel: ExploreViewModel by navGraphViewModels(R.id.nav_graph, factoryProducer = { ExploreViewModel.Factory })
+    private val retainedMap get() = (requireActivity() as MainActivity).exploreMap
     private val app get() = requireActivity().application as SehirRehberiApp
 
     private var map: GoogleMap? = null
     private lateinit var iconFactory: MarkerIconFactory
-    /** Ekrandaki pinler: mekan id -> Marker (yeniden çizmeden güncelleyebilmek için) */
-    private val markers = mutableMapOf<Long, Marker>()
+    /** Ekrandaki pinler ve kümeler; anahtar içindeki mekanların id'leridir (yeniden çizmeden güncellemek için). */
+    private var clusters: Map<String, MapCluster<PlaceWithStats>> = emptyMap()
+    private val markers = mutableMapOf<String, Marker>()
+    /** Her pinin son çizilen görünümü. */
+    private val markerLooks = mutableMapOf<String, String>()
+    /** Pinlerin altında mekan adları gösteriliyor mu? (Yakınlık seviyesine göre) */
+    private var showNames = false
+    /** Kümelerin en son hesaplandığı yakınlık. */
+    private var clusteredZoom = Float.NaN
+
+    /** Mesafe sınırı dairesi (sınır yoksa null). */
+    private var radiusCircle: Circle? = null
 
     /** 1) Çalışma anında konum izni isteme (Android 6+ zorunlu). */
     private val permissionLauncher = registerForActivityResult(
@@ -97,13 +127,17 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         _binding = FragmentExploreMapBinding.bind(view)
         iconFactory = MarkerIconFactory(requireContext())
 
+        // Kategori adlarını ekranın dilinde ViewModel'e ver (arama bunları da tarar)
+        viewModel.setCategoryLabels(Category.entries.associateWith { getString(it.labelRes) })
+
         setupChips()
+        setupRadiusChip()
+        setupOpenNowChip()
         setupSearch()
         setupButtons()
 
-        // Harita asenkron yüklenir; hazır olunca onMapReady çağrılır
-        val mapFragment = childFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
-        mapFragment.getMapAsync { googleMap -> onMapReady(googleMap) }
+        // Harita ilk seferde asenkron yüklenir, sekmeden dönünce hazırdır (bkz. RetainedMap)
+        retainedMap.attach(binding.mapWheel, viewLifecycleOwner) { googleMap -> onMapReady(googleMap) }
 
         // UYGULAMA AÇILIR AÇILMAZ kullanıcının gerçek GPS konumunu al:
         // izin yoksa iste, izin varsa GPS'in açık olduğundan emin ol.
@@ -152,19 +186,20 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         if (_binding == null) return
         map = googleMap
 
-        // Uygulamanın paletine uygun harita stili (açık / koyu tema)
-        val styleRes = if (requireContext().isNightMode()) R.raw.map_style_dark else R.raw.map_style_light
-        googleMap.setMapStyle(MapStyleOptions.loadRawResourceStyle(requireContext(), styleRes))
+        // Sekme değiştirip geri gelince aynı harita kullanılır (bkz. RetainedMap); üzerinde
+        // önceki pinler ve daire durur. Elimizdeki referanslar sıfırlandığı için bunlar "sahipsiz" kalır
+        // ve yenileri üstüne çizilirdi (çift daire / çift pin). Önce haritayı temizleyip baştan çiziyoruz.
+        googleMap.clear()
+        markers.clear()
+        markerLooks.clear()
+        clusters = emptyMap()
+        radiusCircle = null
+        binding.mapWheel.map = googleMap // Fare tekerleğiyle yakınlaştırma
 
-        googleMap.uiSettings.apply {
-            isZoomControlsEnabled = false
-            isMyLocationButtonEnabled = false // Kendi butonumuzu kullanıyoruz
-            isMapToolbarEnabled = false
-            isCompassEnabled = true
-        }
         // Üstteki arama alanı pusulayı kapatmasın
         binding.topBar.post {
-            _binding?.let { googleMap.setPadding(0, it.topBar.height, 0, 0) }
+            // Alt boşluk: Google logosu ve sığdırılan alan yüzen alt menünün altında kalmasın
+            _binding?.let { googleMap.setPadding(0, it.topBar.height, 0, resources.getDimensionPixelSize(R.dimen.nav_clearance)) }
         }
         enableMyLocationLayer()
 
@@ -180,23 +215,33 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
             }
             else -> googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(SeedData.DEFAULT_LAT, SeedData.DEFAULT_LNG), 14f))
         }
-        googleMap.setOnCameraIdleListener { viewModel.cameraPosition = googleMap.cameraPosition }
+        googleMap.setOnCameraIdleListener {
+            viewModel.cameraPosition = googleMap.cameraPosition
+            // Harita yalnızca kaydırıldıysa kümeler değişmez, yeniden hesaplanmaz
+            if (googleMap.cameraPosition.zoom == clusteredZoom) return@setOnCameraIdleListener
+            renderMarkers() // Yakınlık değişince kümeler dağılır veya birleşir
+        }
 
         googleMap.setOnMarkerClickListener { marker ->
-            val id = marker.tag as? Long ?: return@setOnMarkerClickListener false
-            viewModel.select(id)
-            googleMap.animateCamera(CameraUpdateFactory.newLatLng(marker.position))
+            val cluster = clusters[marker.tag as? String] ?: return@setOnMarkerClickListener false
+            if (cluster.items.size > 1) openCluster(cluster)
+            else {
+                viewModel.select(cluster.items.first().place.id)
+                googleMap.animateCamera(CameraUpdateFactory.newLatLng(marker.position))
+            }
             true // true: varsayılan bilgi balonu açılmasın, kendi kartımızı gösteriyoruz
         }
         googleMap.setOnMapClickListener { viewModel.select(null) }
         googleMap.setOnMapLongClickListener { latLng -> openAddPlace(latLng) }
 
         // Veriler ve konum harita hazır olduktan sonra dinlenir
-        viewModel.places.observe(viewLifecycleOwner) { renderMarkers(it) }
-        viewModel.selectedId.observe(viewLifecycleOwner) { refreshMarkerIcons() }
+        viewModel.places.observe(viewLifecycleOwner) { renderMarkers() }
+        viewModel.selectedId.observe(viewLifecycleOwner) { renderMarkers() }
+        viewModel.radiusCircle.observe(viewLifecycleOwner) { renderRadiusCircle(it) }
         app.locationTracker.location.observe(viewLifecycleOwner) { loc ->
             // İlk GPS konumu geldiğinde haritayı BİR KEZ kullanıcının üzerine getir
-            if (loc != null && !viewModel.centeredOnUser) {
+            // (Mesafe sınırı seçiliyse bunu daireyi sığdırma işi yapar, bkz. renderRadiusCircle)
+            if (loc != null && !viewModel.centeredOnUser && RadiusOptions.isNoLimit(viewModel.radiusKm.value)) {
                 googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(loc.latitude, loc.longitude), 15f))
             }
             if (loc != null) _binding?.layoutLocating?.visibleIf(false)
@@ -205,82 +250,228 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         }
     }
 
+    /**
+     * "Çevre" dairesi: Mesafe butonundan bir sınır seçildiyse, kullanıcının etrafına
+     * o yarıçapta yarı saydam bir daire çizilir; dışındaki mekanlar haritada gizlenir.
+     */
+    private fun renderRadiusCircle(circle: Pair<Location, Double>?) {
+        val googleMap = map ?: return
+        if (circle == null) {
+            radiusCircle?.remove(); radiusCircle = null
+            viewModel.fittedRadiusKm = null
+            return
+        }
+        val (center, meters) = circle
+        val latLng = LatLng(center.latitude, center.longitude)
+
+        // Mesafe DEĞİŞTİYSE kamerayı dairenin tamamı görünecek şekilde ayarla
+        // (konum her 5 sn güncellendiğinde veya ekran döndüğünde tekrar ayarlanmaz)
+        val km = (meters / 1000).toFloat()
+        if (viewModel.fittedRadiusKm != km) {
+            viewModel.fittedRadiusKm = km
+            fitCameraToCircle(latLng, meters)
+        }
+        val existing = radiusCircle
+        if (existing == null) {
+            val accent = ContextCompat.getColor(requireContext(), R.color.accent)
+            radiusCircle = googleMap.addCircle(
+                CircleOptions().center(latLng).radius(meters)
+                    .strokeWidth(2f * resources.displayMetrics.density)
+                    .strokeColor(accent)
+                    .fillColor(ColorUtils.setAlphaComponent(accent, 0x1F))
+            )
+        } else {
+            existing.center = latLng
+            existing.radius = meters
+        }
+    }
+
+    /** Kamerayı, [center] merkezli [meters] yarıçaplı dairenin tamamını gösterecek şekilde kaydırır. */
+    private fun fitCameraToCircle(center: LatLng, meters: Double) {
+        val dLat = Math.toDegrees(meters / EARTH_RADIUS_M)
+        val dLng = dLat / cos(Math.toRadians(center.latitude))
+        val bounds = LatLngBounds(
+            LatLng(center.latitude - dLat, center.longitude - dLng),
+            LatLng(center.latitude + dLat, center.longitude + dLng)
+        )
+        val padding = (40 * resources.displayMetrics.density).toInt()
+        // Harita henüz ölçülmediyse (ilk açılış) çizim sonrasına ertele
+        binding.root.post {
+            val m = map ?: return@post
+            if (_binding == null || binding.root.width == 0) return@post
+            m.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds, padding))
+        }
+    }
+
+    // ------------------------------------------------------------------ Mesafe butonu
+
+    /** Üstteki "Mesafe · 1 km" butonu: dokununca seçenek menüsü açılır. */
+    private fun setupRadiusChip() {
+        binding.chipRadius.setOnClickListener { showRadiusMenu(it) }
+        binding.chipRadius.setOnCloseIconClickListener { showRadiusMenu(it) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.radiusKm.collect { renderRadiusChip(it) }
+            }
+        }
+    }
+
+    /** "Şu an açık" filtresi */
+    private fun setupOpenNowChip() {
+        binding.chipOpen.isChecked = viewModel.openNow
+        binding.chipOpen.setOnCheckedChangeListener { _, checked ->
+            if (checked != viewModel.openNow) {
+                viewModel.setOpenNow(checked)
+                viewModel.select(null)
+            }
+        }
+    }
+
+    /** Sınır seçiliyse buton turkuaz olur, değilse sade kalır. */
+    private fun renderRadiusChip(km: Float) {
+        val chip = _binding?.chipRadius ?: return
+        val limited = !RadiusOptions.isNoLimit(km)
+        val value = if (limited) RadiusOptions.label(requireContext(), km) else getString(R.string.radius_unlimited)
+        chip.text = getString(R.string.radius_chip, value)
+
+        fun color(id: Int) = ContextCompat.getColor(requireContext(), id)
+        val accent = color(R.color.action)
+        val surface = color(R.color.ui_card)
+        val ink = color(R.color.ui_text)
+        val onAccent = color(R.color.on_action)
+        chip.chipBackgroundColor = ColorStateList.valueOf(if (limited) accent else surface)
+        chip.setTextColor(if (limited) onAccent else ink)
+        chip.chipIconTint = ColorStateList.valueOf(if (limited) onAccent else accent)
+        chip.closeIconTint = ColorStateList.valueOf(if (limited) onAccent else ink)
+    }
+
+    private fun showRadiusMenu(anchor: View) {
+        val current = RadiusOptions.indexOf(viewModel.radiusKm.value)
+        PopupMenu(requireContext(), anchor).apply {
+            RadiusOptions.VALUES_KM.forEachIndexed { i, km ->
+                menu.add(0, i, i, RadiusOptions.label(requireContext(), km))
+            }
+            menu.setGroupCheckable(0, true, true) // Tek seçimli: seçili mesafenin yanında işaret
+            menu.findItem(current)?.isChecked = true
+            setOnMenuItemClickListener { item ->
+                val km = RadiusOptions.VALUES_KM[item.itemId]
+                viewModel.setRadius(km)
+                if (!RadiusOptions.isNoLimit(km) && app.locationTracker.location.value == null) {
+                    // Konum bilinmeden daire çizilemez: kullanıcıyı bilgilendir
+                    Snackbar.make(binding.root, R.string.radius_needs_location, Snackbar.LENGTH_LONG).show()
+                }
+                true
+            }
+        }.show()
+    }
+
     /** Haritada mavi "buradasınız" noktasını gösterir (izin varsa). */
     @SuppressLint("MissingPermission")
     private fun enableMyLocationLayer() {
         if (app.locationTracker.hasPermission()) map?.isMyLocationEnabled = true
     }
 
-    /** Pinleri veriyle eşitler: yeni olanları ekler, silinenleri kaldırır. */
-    private fun renderMarkers(places: List<PlaceWithStats>) {
+    /**
+     * Pinleri veriyle ve yakınlıkla eşitler: birbirine çok yakın düşen mekanlar, üstünde sayı yazan tek
+     * bir küme dairesinde toplanır (bkz. clusterByScreenDistance). Seçili mekan hep kendi pinini alır.
+     */
+    private fun renderMarkers() {
         val googleMap = map ?: return
-        val ids = places.map { it.place.id }.toSet()
+        val selected = viewModel.selectedId.value
+        clusteredZoom = googleMap.cameraPosition.zoom
+        // Yakınlaşınca pinlerin altında mekan adları görünür, uzaklaşınca kalabalık olmasın diye gizlenir
+        showNames = clusteredZoom >= NAME_LABEL_ZOOM
+        val (alone, rest) = viewModel.places.value.orEmpty().partition { it.place.id == selected }
+        val groups = clusterPlaces(rest, googleMap.cameraPosition.zoom) + clusterPlaces(alone, MAX_CLUSTER_ZOOM)
+        clusters = groups.associateBy { g -> g.items.joinToString("-") { it.place.id.toString() } }
 
-        // Artık listede olmayan pinleri kaldır
-        markers.keys.filter { it !in ids }.forEach { markers.remove(it)?.remove() }
-
-        // Yeni pinleri ekle, var olanların konumunu güncelle
-        places.forEach { p ->
-            val pos = LatLng(p.place.latitude, p.place.longitude)
-            val existing = markers[p.place.id]
-            if (existing == null) {
-                googleMap.addMarker(MarkerOptions().position(pos).title(p.place.name))?.let { marker ->
-                    marker.tag = p.place.id
-                    markers[p.place.id] = marker
-                }
-            } else {
-                existing.position = pos
-                existing.title = p.place.name
-            }
+        // Artık olmayan pinleri kaldır
+        markers.keys.filter { it !in clusters }.forEach { key ->
+            markers.remove(key)?.remove()
+            markerLooks.remove(key)
         }
-        refreshMarkerIcons()
+        clusters.forEach { (key, cluster) ->
+            val pos = LatLng(cluster.lat, cluster.lng)
+            val marker = markers[key]?.also { if (it.position != pos) it.position = pos }
+                ?: googleMap.addMarker(MarkerOptions().position(pos))?.also { it.tag = key; markers[key] = it }
+                ?: return@forEach
+            renderMarkerLook(key, marker, cluster, selected)
+        }
     }
 
-    /** Seçili pini isimli geniş tabela, diğerlerini küçük kare tabela olarak çizer. */
-    private fun refreshMarkerIcons() {
-        val selected = viewModel.selectedId.value
-        viewModel.places.value?.forEach { p ->
-            val marker = markers[p.place.id] ?: return@forEach
-            if (p.place.id == selected) {
-                marker.setIcon(iconFactory.getSelected(p.place.category, p.place.name))
-                marker.setAnchor(iconFactory.anchorX(p.place.name), iconFactory.anchorY())
-                marker.zIndex = 1f
-            } else {
-                marker.setIcon(iconFactory.get(p.place.category))
+    private fun clusterPlaces(places: List<PlaceWithStats>, zoom: Float) =
+        clusterByScreenDistance(places, zoom) { it.place.latitude to it.place.longitude }
+
+    /**
+     * Küme: sayılı daire. Seçili pin: isimli geniş tabela. Diğerleri: yakınken (zoom ≥ 15) altında adı
+     * yazan, uzaktayken sade pin. Görünüm değişmediyse simge yeniden çizilmez (titreme olmasın).
+     */
+    private fun renderMarkerLook(key: String, marker: Marker, cluster: MapCluster<PlaceWithStats>, selected: Long?) {
+        val place = cluster.items.first().place
+        val kind = when {
+            cluster.items.size > 1 -> "cluster"
+            place.id == selected -> "selected"
+            showNames -> "named"
+            else -> "plain"
+        }
+        val look = "$kind|${place.category}|${place.name}"
+        if (markerLooks.put(key, look) == look) return
+
+        marker.title = if (kind == "cluster") resources.getQuantityString(R.plurals.place_count, cluster.items.size, cluster.items.size)
+        else place.name
+        marker.zIndex = when (kind) { "selected" -> 2f; "cluster" -> 1f; else -> 0f }
+        when (kind) {
+            "cluster" -> {
+                marker.setIcon(iconFactory.getCluster(cluster.items.size))
+                marker.setAnchor(0.5f, 0.5f)
+            }
+            "selected" -> {
+                marker.setIcon(iconFactory.getSelected(place.category, place.name))
+                marker.setAnchor(iconFactory.anchorX(place.name), iconFactory.anchorY())
+            }
+            "named" -> {
+                marker.setIcon(iconFactory.getCaptioned(place.category, place.name))
+                marker.setAnchor(iconFactory.captionedAnchorX(place.name), iconFactory.captionedAnchorY(place.name))
+            }
+            else -> {
+                marker.setIcon(iconFactory.get(place.category))
                 marker.setAnchor(iconFactory.anchorX(null), iconFactory.anchorY())
-                marker.zIndex = 0f
             }
         }
+    }
+
+    /**
+     * Kümeye dokunuldu: dağılacağı yakınlığa kadar yaklaşılır. Mekanlar aynı noktadaysa (ör. aynı salondaki
+     * konserler) yaklaşmak işe yaramaz; o zaman liste açılır.
+     */
+    private fun openCluster(cluster: MapCluster<PlaceWithStats>) {
+        val googleMap = map ?: return
+        var zoom = googleMap.cameraPosition.zoom
+        while (zoom < MAX_CLUSTER_ZOOM && clusterPlaces(cluster.items, zoom).size == 1) zoom += 0.5f
+        if (clusterPlaces(cluster.items, zoom).size > 1) {
+            googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(cluster.lat, cluster.lng), zoom + 0.3f))
+            return
+        }
+        val items = cluster.items.sortedBy { it.place.eventTime ?: 0L }
+        val names = items.map { p ->
+            listOfNotNull(p.place.eventTime?.formatEventShort(), p.place.name).joinToString(" · ")
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(resources.getQuantityString(R.plurals.place_count, items.size, items.size))
+            .setItems(names.toTypedArray()) { _, i -> viewModel.select(items[i].place.id) }
+            .show()
     }
 
     // ------------------------------------------------------------------ Üst kısım: Çipler ve arama
 
     private fun setupChips() {
         val group = binding.chipGroup
-        // Tema renkleri (açık/koyu temada doğru renkleri almak için MaterialColors)
-        val primary = MaterialColors.getColor(group, androidx.appcompat.R.attr.colorPrimary)
-        val onPrimary = MaterialColors.getColor(group, com.google.android.material.R.attr.colorOnPrimary)
-        val surface = MaterialColors.getColor(group, com.google.android.material.R.attr.colorSurfaceContainerLowest)
-        val ink = MaterialColors.getColor(group, com.google.android.material.R.attr.colorOnSurface)
-        val line = MaterialColors.getColor(group, com.google.android.material.R.attr.colorOutlineVariant)
-        val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-
         // "All" + her kategori için bir çip. Sabit id'ler döndürmede seçimin korunmasını kolaylaştırır.
         val options: List<Category?> = listOf(null) + Category.entries
         options.forEachIndexed { index, category ->
             val chip = layoutInflater.inflate(R.layout.item_filter_chip, group, false) as Chip
             chip.id = CHIP_ID_BASE + index
-            chip.text = category?.label ?: getString(R.string.filter_all)
-            chip.setChipIconResource(category?.iconRes ?: R.drawable.ic_all)
-
-            // Seçili çip kategori rengine boyanır (tabela gibi), seçili olmayan beyaz kalır
-            val accent = category?.color ?: primary
-            chip.chipBackgroundColor = ColorStateList(states, intArrayOf(accent, surface))
-            // "All" çipi nane yeşili olduğu için üstündeki yazı koyu, kategori çiplerinde beyaz
-            val onAccent = if (category == null) onPrimary else Color.WHITE
-            chip.setTextColor(ColorStateList(states, intArrayOf(onAccent, ink)))
-            chip.chipIconTint = ColorStateList(states, intArrayOf(onAccent, accent))
-            chip.chipStrokeColor = ColorStateList(states, intArrayOf(accent, line))
+            chip.bindFilter(category)
             chip.tag = category
             group.addView(chip)
         }
@@ -333,21 +524,15 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
     // ------------------------------------------------------------------ Butonlar ve özet kart
 
     private fun setupButtons() {
-        binding.fabAdd.setOnClickListener { openAddPlace(null) }
-
         binding.btnMyLocation.setOnClickListener {
-            val loc = app.locationTracker.location.value
-            when {
-                loc != null -> map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(loc.latitude, loc.longitude), 15f))
-                !app.locationTracker.hasPermission() -> permissionLauncher.launch(
-                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
-                )
-                !app.locationTracker.isLocationServiceOn() -> ensureLocationServiceOn(force = true)
-                else -> {
-                    app.locationTracker.requestFreshLocation()
-                    Snackbar.make(binding.root, R.string.location_waiting, Snackbar.LENGTH_SHORT).show()
-                }
+            withLocation { loc ->
+                map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(loc.latitude, loc.longitude), 15f))
             }
+        }
+
+        // Konumumu paylaş (örtülü intent): GPS konumu Google Maps linki olarak gönderilir
+        binding.btnShareLocation.setOnClickListener {
+            withLocation { loc -> IntentUtils.shareMyLocation(requireContext(), loc.latitude, loc.longitude) }
         }
 
         binding.btnCloseCard.setOnClickListener { viewModel.select(null) }
@@ -358,10 +543,28 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         }
     }
 
-    private fun openAddPlace(latLng: LatLng?) {
-        val args = if (latLng != null) {
-            bundleOf("lat" to latLng.latitude.toFloat(), "lng" to latLng.longitude.toFloat())
-        } else null
+    /**
+     * Konum biliniyorsa işlemi hemen yapar; bilinmiyorsa eksik olanı ister
+     * (önce izin, sonra GPS'i açma, en son taze konum).
+     */
+    private fun withLocation(action: (Location) -> Unit) {
+        val loc = app.locationTracker.location.value
+        when {
+            loc != null -> action(loc)
+            !app.locationTracker.hasPermission() -> permissionLauncher.launch(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            )
+            !app.locationTracker.isLocationServiceOn() -> ensureLocationServiceOn(force = true)
+            else -> {
+                app.locationTracker.requestFreshLocation()
+                Snackbar.make(binding.root, R.string.location_waiting, Snackbar.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    /** Haritaya uzun basılan noktaya mekan ekleme ("+" butonu MainActivity'dedir). */
+    private fun openAddPlace(latLng: LatLng) {
+        val args = bundleOf("lat" to latLng.latitude.toFloat(), "lng" to latLng.longitude.toFloat())
         findNavController().navigate(R.id.action_explore_to_add, args)
     }
 
@@ -372,7 +575,7 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         if (p == null) return
         val place = p.place
 
-        b.ivCardPhoto.loadPhoto(place.photos.firstOrNull())
+        b.ivCardPhoto.loadPhoto(place.photos.firstOrNull(), small = true)
         b.tvCardCategory.bindCategoryTag(place.category)
         b.tvCardName.text = place.name
         b.tvCardRating.text = if (p.reviewCount > 0) p.avgRating.formatRating() else "–"
@@ -380,22 +583,48 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
 
         // Etkinlikse tarih, değilse mesafe (konum biliniyorsa) veya adres
         val loc = app.locationTracker.location.value
-        b.tvCardInfo.text = when {
-            place.eventTime != null -> place.eventTime.formatEventDate()
+        val info = when {
+            place.eventTime != null ->
+                if (place.eventTime.isPastEvent()) getString(R.string.event_ended_format, place.eventTime.formatEventDate())
+                else place.eventTime.formatEventDate()
             loc != null -> getString(R.string.distance_away, loc.distanceTo(place).formatDistance())
             else -> place.address
         }
+        // Saatleri biliniyorsa başına durumu: "Açık · 350 m uzakta"
+        val status = OpeningHours.status(place.schedule)?.shortLabel(requireContext())
+        b.tvCardInfo.text = listOfNotNull(status, info).joinToString(" · ")
         b.ivCardFavorite.visibleIf(p.isFavorite)
+
+        // Mekanı kim ekledi?
+        b.tvCardOwner.visibleIf(p.ownerName != null)
+        b.tvCardOwner.text = if (place.ownerId == app.session.currentUserId) getString(R.string.added_by_you)
+        else getString(R.string.added_by, p.ownerName.orEmpty())
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         markers.clear()
+        markerLooks.clear()
+        clusters = emptyMap()
+        radiusCircle = null
+        // Bekleyen harita bu ekranı bellekte tutmasın
+        map?.apply {
+            setOnCameraIdleListener(null)
+            setOnMarkerClickListener(null)
+            setOnMapClickListener(null)
+            setOnMapLongClickListener(null)
+        }
+        _binding?.mapWheel?.let { it.map = null; retainedMap.detach(it) }
         map = null
         _binding = null
     }
 
     private companion object {
         const val CHIP_ID_BASE = 1000
+        const val EARTH_RADIUS_M = 6_371_000.0
+        /** Bu yakınlıktan itibaren pinlerin altında adlar yazar (15 ≈ mahalle ölçeği). */
+        const val NAME_LABEL_ZOOM = 15f
+        /** Kümeler en çok bu yakınlığa kadar dağıtılmaya çalışılır. */
+        const val MAX_CLUSTER_ZOOM = 20f
     }
 }

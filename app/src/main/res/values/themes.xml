@@ -1,77 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!--
-        Uygulama teması: Marvie iOS UI Kit (Dark theme) + Material 3 + Inter.
-        Kit yalnızca koyu temadır; bu yüzden tek tema vardır ve uygulama her zaman koyu modda açılır.
+        Uygulama teması: "Aqua" tasarım dili + Material 3 (Figtree).
+        DayNight tabanlıdır: Renkler values/colors.xml (açık) ve values-night/colors.xml (koyu) arasında
+        aynı isimlerle değişir. Kullanıcı Ayarlar'dan Koyu / Açık seçer (SessionManager.applyTheme).
         values-v35/ Android 15 kenardan kenara ayarını ekler.
     -->
-    <style name="Base.Theme.SehirRehberi" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/mint</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/mint_dark</item>
-        <item name="colorOnPrimaryContainer">#C9F7E4</item>
+    <style name="Base.Theme.SehirRehberi" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ink</item>
+        <item name="colorOnPrimary">@color/on_ink</item>
+        <item name="colorPrimaryContainer">@color/accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_container</item>
         <item name="colorSecondary">@color/coral</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/coral_dark</item>
-        <item name="colorOnSecondaryContainer">#FFD9DB</item>
+        <item name="colorSecondaryContainer">@color/coral_soft</item>
+        <item name="colorOnSecondaryContainer">@color/on_coral_container</item>
         <item name="colorTertiary">@color/yellow</item>
-        <item name="colorOnTertiary">@color/marvie_bg</item>
-        <item name="colorTertiaryContainer">@color/yellow_dark</item>
-        <item name="colorOnTertiaryContainer">#FFE9B0</item>
-        <item name="android:colorBackground">@color/marvie_bg</item>
-        <item name="colorSurface">@color/marvie_bg</item>
-        <item name="colorOnSurface">@color/marvie_text</item>
-        <item name="colorOnSurfaceVariant">@color/marvie_text_soft</item>
-        <item name="colorSurfaceContainerLowest">@color/marvie_card</item>
-        <item name="colorSurfaceContainerLow">@color/marvie_card</item>
-        <item name="colorSurfaceContainer">@color/marvie_card</item>
-        <item name="colorSurfaceContainerHigh">@color/marvie_card_high</item>
-        <item name="colorSurfaceContainerHighest">@color/marvie_card_highest</item>
-        <item name="colorSurfaceVariant">@color/marvie_card</item>
-        <item name="colorOutline">@color/marvie_text_faint</item>
-        <item name="colorOutlineVariant">@color/marvie_line</item>
+        <item name="colorOnTertiary">@color/black</item>
+        <item name="colorTertiaryContainer">@color/yellow_soft</item>
+        <item name="colorOnTertiaryContainer">@color/on_yellow_container</item>
+        <item name="android:colorBackground">@color/ui_bg</item>
+        <item name="colorSurface">@color/ui_bg</item>
+        <item name="colorOnSurface">@color/ui_text</item>
+        <item name="colorOnSurfaceVariant">@color/ui_text_soft</item>
+        <item name="colorSurfaceContainerLowest">@color/ui_card</item>
+        <item name="colorSurfaceContainerLow">@color/ui_card</item>
+        <item name="colorSurfaceContainer">@color/ui_card</item>
+        <item name="colorSurfaceContainerHigh">@color/ui_card_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ui_card_highest</item>
+        <item name="colorSurfaceVariant">@color/ui_card</item>
+        <item name="colorOutline">@color/ui_text_faint</item>
+        <item name="colorOutlineVariant">@color/ui_line</item>
         <item name="colorError">@color/error</item>
-        <item name="colorControlNormal">@color/marvie_text_soft</item>
-        <item name="android:textColorPrimary">@color/marvie_text</item>
-        <item name="android:textColorSecondary">@color/marvie_text_soft</item>
-        <item name="android:textColorHint">@color/marvie_text_soft</item>
+        <item name="colorControlNormal">@color/ui_text_soft</item>
+        <item name="android:textColorPrimary">@color/ui_text</item>
+        <item name="android:textColorSecondary">@color/ui_text_soft</item>
+        <item name="android:textColorHint">@color/ui_text_soft</item>
 
-        <item name="android:statusBarColor">@color/marvie_bg</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/marvie_bg</item>
-        <item name="android:windowBackground">@color/marvie_bg</item>
+        <item name="android:statusBarColor">@color/ui_bg_top</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+        <item name="android:navigationBarColor">@color/ui_bg</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
 
-        <!-- Yazı tipi: tüm Material 3 metin rolleri Inter kullanır (fontFamily temada DEĞİL, metin stillerinde: temadaki değer kalın başlıkları ezerdi) -->
-        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Roam.Display</item>
-        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Roam.HeadlineMedium</item>
-        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Roam.HeadlineSmall</item>
-        <item name="textAppearanceTitleLarge">@style/TextAppearance.Roam.TitleLarge</item>
-        <item name="textAppearanceTitleMedium">@style/TextAppearance.Roam.TitleMedium</item>
-        <item name="textAppearanceTitleSmall">@style/TextAppearance.Roam.TitleSmall</item>
-        <item name="textAppearanceBodyLarge">@style/TextAppearance.Roam.BodyLarge</item>
-        <item name="textAppearanceBodyMedium">@style/TextAppearance.Roam.BodyMedium</item>
-        <item name="textAppearanceBodySmall">@style/TextAppearance.Roam.BodySmall</item>
-        <item name="textAppearanceLabelLarge">@style/TextAppearance.Roam.LabelLarge</item>
-        <item name="textAppearanceLabelMedium">@style/TextAppearance.Roam.LabelMedium</item>
-        <item name="textAppearanceLabelSmall">@style/TextAppearance.Roam.LabelSmall</item>
+        <!-- Yazı tipi: hepsi Figtree (fontFamily temada DEĞİL, metin stillerinde: temadaki değer kalın başlıkları ezerdi) -->
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.SocialCity.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.SocialCity.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.SocialCity.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.SocialCity.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.SocialCity.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.SocialCity.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.SocialCity.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.SocialCity.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.SocialCity.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.SocialCity.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.SocialCity.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.SocialCity.LabelSmall</item>
 
         <!-- Bileşen stilleri -->
-        <item name="materialButtonStyle">@style/Widget.Roam.Button</item>
-        <item name="textInputStyle">@style/Widget.Roam.TextInput</item>
-        <item name="bottomNavigationStyle">@style/Widget.Roam.BottomNav</item>
-        <item name="materialCardViewStyle">@style/Widget.Roam.Card</item>
-        <item name="toolbarStyle">@style/Widget.Roam.Toolbar</item>
-        <item name="snackbarStyle">@style/Widget.Roam.Snackbar</item>
-        <item name="snackbarButtonStyle">@style/Widget.Roam.SnackbarButton</item>
-        <item name="sliderStyle">@style/Widget.Roam.Slider</item>
-        <item name="floatingActionButtonStyle">@style/Widget.Roam.Fab</item>
-        <item name="extendedFloatingActionButtonStyle">@style/Widget.Roam.ExtendedFab</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Roam.Dialog</item>
-        <item name="popupMenuStyle">@style/Widget.Roam.PopupMenu</item>
-        <item name="ratingBarStyle">@style/Widget.Roam.RatingBar</item>
+        <item name="materialButtonStyle">@style/Widget.SocialCity.Button</item>
+        <item name="textInputStyle">@style/Widget.SocialCity.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.SocialCity.BottomNav</item>
+        <item name="materialCardViewStyle">@style/Widget.SocialCity.Card</item>
+        <item name="toolbarStyle">@style/Widget.SocialCity.Toolbar</item>
+        <item name="snackbarStyle">@style/Widget.SocialCity.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.SocialCity.SnackbarText</item>
+        <item name="snackbarButtonStyle">@style/Widget.SocialCity.SnackbarButton</item>
+        <item name="sliderStyle">@style/Widget.SocialCity.Slider</item>
+        <item name="floatingActionButtonStyle">@style/Widget.SocialCity.Fab</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SocialCity.Dialog</item>
+        <item name="popupMenuStyle">@style/Widget.SocialCity.PopupMenu</item>
+        <item name="ratingBarStyle">@style/Widget.SocialCity.RatingBar</item>
     </style>
 
     <style name="Theme.SehirRehberi" parent="Base.Theme.SehirRehberi" />
+
+    <!-- Tam ekran fotoğraf: siyah zemin ve siyah sistem çubukları -->
+    <style name="Theme.SehirRehberi.PhotoViewer" parent="Theme.SehirRehberi">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
 
     <!-- Açılış (splash) ekranı teması: core-splashscreen kütüphanesi -->
     <style name="Theme.SehirRehberi.Starting" parent="Theme.SplashScreen">

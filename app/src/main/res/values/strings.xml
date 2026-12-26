@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Arayüz metinleri (İngilizce). Cümle düzeninde, sade ve eylem odaklı yazıldı. -->
+<!--
+    Arayüz metinleri — VARSAYILAN (İngilizce).
+    Cihaz dili Türkçe ise values-tr/strings.xml kullanılır.
+-->
 <resources>
-    <string name="app_name">Roam</string>
+    <string name="app_name">Social City</string>
 
     <!-- Alt menü -->
     <string name="tab_explore">Explore</string>
-    <string name="tab_list">Nearby</string>
-    <string name="tab_profile">Saved</string>
+    <string name="tab_list">Places</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_profile">Profile</string>
 
     <!-- Giriş / Kayıt -->
-    <string name="auth_tagline">Places and events around you, picked by people who live here.</string>
+    <string name="auth_tagline">Discover, share and save your city.</string>
     <string name="auth_title_login">Welcome back</string>
     <string name="auth_subtitle_login">Sign in to see what\'s near you and keep your favorite spots.</string>
-    <string name="auth_title_register">Join Roam</string>
+    <string name="auth_title_register">Join Social City</string>
     <string name="auth_subtitle_register">Create an account to add places and write reviews.</string>
     <string name="auth_login">Sign in</string>
     <string name="auth_register">Create account</string>
@@ -21,7 +25,9 @@
     <string name="auth_username">Username</string>
     <string name="auth_password">Password</string>
     <string name="auth_confirm">Repeat password</string>
-    <string name="auth_demo">Use the demo account</string>
+    <string name="auth_feature_nearby">Places near you</string>
+    <string name="auth_feature_reviews">Reviews &amp; ratings</string>
+    <string name="auth_feature_events">Events</string>
 
     <!-- Harita -->
     <string name="search_hint">Search places, events or streets</string>
@@ -37,17 +43,52 @@
     <string name="close">Close</string>
     <string name="favorite">Saved to favorites</string>
     <string name="more">More options</string>
+    <string name="share_my_location">Share my location</string>
+    <string name="share_my_location_text">I\'m here: %s</string>
+
+    <!-- Kategoriler -->
+    <string name="cat_historic">Historic site</string>
+    <string name="cat_museum">Museum</string>
+    <string name="cat_cafe">Café</string>
+    <string name="cat_workspace">Study space</string>
+    <string name="cat_restaurant">Restaurant</string>
+    <string name="cat_park">Park &amp; seaside</string>
+    <string name="cat_concert">Concert</string>
+    <string name="cat_exhibition">Exhibition</string>
+
+    <!-- Giriş / kayıt hataları -->
+    <string name="err_no_account">No account uses this username. Check the spelling or create an account.</string>
+    <string name="err_wrong_password">That password is incorrect.</string>
+    <string name="err_username_taken">This username is taken. Try another one.</string>
+    <string name="err_name_required">Enter your name</string>
+    <string name="err_username_short">Use at least 3 characters</string>
+    <string name="err_username_chars">Use only letters, numbers, dots and underscores</string>
+    <string name="err_password_short">Use at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords don\'t match</string>
 
     <!-- Liste -->
-    <string name="title_nearby">Nearby</string>
-    <string name="radius_title">Distance</string>
-    <string name="radius_value">Within %d km</string>
+    <string name="list_search_hint">Search places or districts</string>
     <string name="radius_all">Any distance</string>
+    <string name="radius_chip">Distance · %s</string>
+    <string name="radius_unlimited">Any</string>
+    <string name="radius_needs_location">The distance limit applies once we find your location.</string>
     <string name="sort_distance">Closest</string>
     <string name="sort_rating">Top rated</string>
     <string name="sort_name">A–Z</string>
-    <string name="list_empty">No places this close.\nDrag the distance slider to look further.</string>
     <string name="list_no_location">We don\'t know where you are yet. Turn on location to see distances.</string>
+
+    <string name="showcase_events">Coming up</string>
+    <string name="showcase_nearest">Closest to you</string>
+    <string name="showcase_top">Top rated</string>
+    <string name="showcase_all">All places</string>
+    <string name="filter_open_now">Open now</string>
+    <string name="status_open">Open</string>
+    <string name="status_closed">Closed</string>
+    <string name="status_closing_soon">Closing soon</string>
+    <string name="status_open_air">Open air</string>
+    <string name="status_closes_at">Closes %s</string>
+    <string name="status_opens_at">Opens %s</string>
+    <string name="status_opens_tomorrow">Opens tomorrow %s</string>
 
     <!-- Detay -->
     <string name="back">Back</string>
@@ -70,14 +111,36 @@
     <string name="no_reviews">No reviews yet. Be the first to write one.</string>
     <string name="review_write">Write a review</string>
     <string name="review_edit">Edit your review</string>
-    <string name="review_hint">What was it like? (optional)</string>
+    <string name="review_hint">Tell others about it (optional)</string>
+    <string name="review_question">How was it?</string>
+    <string name="review_delete">Delete my review</string>
+    <string name="rate_star">%d out of 5 stars</string>
     <string name="review_tap_stars">Tap a star to rate</string>
     <string name="review_need_rating">Choose 1 to 5 stars to post your review</string>
     <string name="favorite_add">Save to favorites</string>
     <string name="favorite_remove">Remove from favorites</string>
     <string name="favorite_removed">Removed from favorites</string>
+    <string name="undo">Undo</string>
     <string name="you">You</string>
     <string name="photo">Photo</string>
+    <string name="photo_counter">%1$d / %2$d</string>
+    <string name="photo_credit">Photo: %1$s · %2$s</string>
+    <string name="added_by">Added by %s</string>
+    <string name="added_by_you">Added by you</string>
+    <string name="share_place">Share place</string>
+    <string name="share_place_footer">Found on Social City: %s</string>
+    <string name="no_app_found">No app on this phone can open this.</string>
+    <string name="event_ended_format">Ended · %s</string>
+    <string name="review_posted">Review posted</string>
+    <string name="review_updated">Review updated</string>
+    <string name="review_deleted">Review deleted</string>
+    <string name="review_delete_title">Delete your review?</string>
+    <string name="review_delete_message">Your rating and comment will be removed. This can\'t be undone.</string>
+    <string name="rating_1">Terrible</string>
+    <string name="rating_2">Poor</string>
+    <string name="rating_3">Okay</string>
+    <string name="rating_4">Good</string>
+    <string name="rating_5">Excellent</string>
 
     <plurals name="review_count">
         <item quantity="one">%d review</item>
@@ -108,33 +171,74 @@
     <string name="field_category">Category</string>
     <string name="field_description">Description</string>
     <string name="field_address">Address</string>
+    <string name="field_address_loading">Finding the address…</string>
+    <string name="field_address_not_found">No address found for this spot. You can type it in.</string>
     <string name="field_address_help">Filled in from the pin. You can edit it.</string>
     <string name="field_hours">Opening hours</string>
-    <string name="field_hours_placeholder">Daily 9:00 AM – 10:00 PM</string>
+    <string name="see_all">See all</string>
+    <string name="see_all_close">Show the full list</string>
+    <string name="hours_mode_unknown">I don\'t know</string>
+    <string name="hours_mode_custom">Pick hours</string>
+    <string name="hours_mode_all_day">Open 24/7</string>
+    <string name="hours_mode_open_air">Open air</string>
+    <string name="hours_mode_keep">Current info</string>
+    <string name="hours_help_unknown">You can add the hours later by editing the place.</string>
+    <string name="hours_help_custom">Turn off the days it\'s closed. Tap a time to change it.</string>
+    <string name="hours_help_all_day">It will always show as open.</string>
+    <string name="hours_help_open_air">For places without a door, like parks and squares.</string>
+    <string name="hours_help_keep">These hours stay as they are unless you pick another option.</string>
+    <string name="hours_opens">Opens</string>
+    <string name="hours_closes">Closes</string>
+    <string name="hours_pick_open">Opening time</string>
+    <string name="hours_pick_close">Closing time</string>
+    <string name="hours_next_day">Closes the next day</string>
+    <string name="hours_add_block">Add days with other hours</string>
+    <string name="hours_remove_block">Remove these hours</string>
+    <string name="hours_every_day">Daily</string>
+    <string name="hours_text_open_air">Open air, always accessible</string>
+    <string name="hours_text_all_day">Open 24 hours, every day</string>
+    <string name="hours_text_closed">Closed: %s</string>
+    <string name="err_hours_days">Pick at least one day for each set of hours</string>
+    <string name="err_hours_same">Opening and closing time can\'t be the same. If it never closes, pick “Open 24/7”.</string>
     <string name="field_phone">Phone (optional)</string>
     <string name="field_website">Website (optional)</string>
     <string name="add_photo">Choose photos</string>
     <string name="remove_photo">Remove photo</string>
     <string name="photo_count">%1$d of %2$d photos added</string>
     <string name="place_added">Place added</string>
+    <string name="err_not_owner">Only the person who added this place can change or delete it.</string>
     <string name="place_updated">Changes saved</string>
+    <string name="err_place_name">Enter a name</string>
+    <string name="err_place_category">Choose a category</string>
+    <string name="err_place_description">Write at least 10 characters</string>
+    <string name="err_place_location">Tap the map or use your location to pick a spot</string>
+    <string name="err_place_event_time">Choose when the event starts</string>
+    <string name="err_photo_limit">You can add up to %d photos</string>
 
     <!-- Profil -->
     <string name="username_format">\@%s</string>
     <string name="stat_favorites">Favorites</string>
     <string name="stat_added">Added</string>
     <string name="stat_reviews">Reviews</string>
-    <string name="dark_mode">Dark theme</string>
-    <string name="tab_favorites">Favorites</string>
     <string name="tab_mine">Added by you</string>
     <string name="offline_hint">Favorites are stored on this phone, so they open without internet.</string>
     <string name="empty_favorites">No favorites yet.\nTap the heart on any place to keep it here.</string>
-    <string name="empty_mine">You haven\'t added a place yet.\nUse Add place on the map to share one.</string>
+    <string name="empty_mine">You haven\'t added a place yet.\nTap + below to share one.</string>
     <string name="logout">Sign out</string>
     <string name="logout_confirm">You\'ll need your username and password to sign back in.</string>
 
+    <!-- Ayarlar -->
+    <string name="settings">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_tr" translatable="false">Türkçe</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="settings_language_note">Sample places and reviews switch to the chosen language too.</string>
+
     <!-- Ortak -->
-    <string name="save">Post review</string>
+    <string name="save">Post</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>

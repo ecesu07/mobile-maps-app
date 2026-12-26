@@ -31,7 +31,7 @@
         android:max="100"
         app:indicatorColor="@color/star"
         app:trackCornerRadius="4dp"
-        app:trackColor="@color/marvie_card_high"
+        app:trackColor="@color/ui_card_highest"
         app:trackStopIndicatorSize="0dp"
         app:trackThickness="6dp" />
 </LinearLayout>

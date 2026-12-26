@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Segment düğmesi: seçili olan, kızağın içinde nane yeşili yumuşak köşeli kutu -->
+<!-- Segment düğmesi: seçili olan, beyaz kızağın içinde turkuaz hap -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/mint" />
-            <corners android:radius="12dp" />
+            <solid android:color="@color/action" />
+            <corners android:radius="100dp" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/white_12" />
-            <corners android:radius="12dp" />
+            <solid android:color="@color/ripple" />
+            <corners android:radius="100dp" />
         </shape>
     </item>
     <item android:drawable="@android:color/transparent" />

@@ -3,7 +3,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient android:angle="135" android:startColor="@color/marvie_card_high" android:endColor="@color/marvie_card" />
+            <gradient android:angle="135" android:startColor="@color/ui_card_highest" android:endColor="@color/ui_card_high" />
         </shape>
     </item>
     <item android:drawable="@drawable/ic_place_photo" android:gravity="center" android:width="40dp" android:height="40dp" />

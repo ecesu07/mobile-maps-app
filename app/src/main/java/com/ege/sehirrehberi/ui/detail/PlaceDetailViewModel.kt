@@ -1,6 +1,8 @@
 package com.ege.sehirrehberi.ui.detail
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.LiveData
+import com.ege.sehirrehberi.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.createSavedStateHandle
@@ -28,7 +30,7 @@ class PlaceDetailViewModel(
 
     /** Tek seferlik olaylar (Snackbar mesajı, ekranı kapatma). Döndürmede tekrar gösterilmez. */
     sealed class Event {
-        data class Message(val text: String) : Event()
+        data class Message(@StringRes val messageRes: Int) : Event()
         data object Deleted : Event()
     }
 
@@ -50,23 +52,24 @@ class PlaceDetailViewModel(
 
     fun toggleFavorite() = viewModelScope.launch {
         val nowFavorite = repo.toggleFavorite(userId, placeId)
-        _events.send(Event.Message(if (nowFavorite) "Saved to favorites" else "Removed from favorites"))
+        _events.send(Event.Message(if (nowFavorite) R.string.favorite else R.string.favorite_removed))
     }
 
     fun saveReview(rating: Int, comment: String) = viewModelScope.launch {
+        val isUpdate = myReview.value != null
         repo.saveReview(placeId, userId, rating, comment)
-        _events.send(Event.Message("Review posted"))
+        _events.send(Event.Message(if (isUpdate) R.string.review_updated else R.string.review_posted))
     }
 
     fun deleteReview() = viewModelScope.launch {
         repo.deleteReview(placeId, userId)
-        _events.send(Event.Message("Review deleted"))
+        _events.send(Event.Message(R.string.review_deleted))
     }
 
     fun deletePlace() = viewModelScope.launch {
         val p = place.value?.place ?: return@launch
-        repo.deletePlace(p)
-        _events.send(Event.Deleted)
+        if (repo.deletePlace(p, userId)) _events.send(Event.Deleted)
+        else _events.send(Event.Message(R.string.err_not_owner)) // Veri katmanı reddetti: sahibi değil
     }
 
     companion object {

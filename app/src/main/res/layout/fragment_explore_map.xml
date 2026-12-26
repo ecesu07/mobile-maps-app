@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Keşfet - Harita ekranı (Marvie koyu tema).
+    Keşfet - Harita ekranı.
     ConstraintLayout: Butonlar alttaki özet karta bağlı; kart gizlenince butonlar otomatik aşağı iner.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:layout_height="match_parent">
 
-    <!-- Google Haritası (stili koddan: res/raw/map_style_dark.json) -->
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/map"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
+    <!--
+        Google Haritası buraya koddan takılır (RetainedMap; stili res/raw/map_style_*.json).
+        WheelZoomLayout: fare tekerleğiyle yakınlaştırma
+    -->
+    <com.ege.sehirrehberi.ui.common.WheelZoomLayout
+        android:id="@+id/map_wheel"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -36,15 +37,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            app:cardBackgroundColor="@color/marvie_card"
-            app:cardElevation="8dp"
-            app:shapeAppearance="@style/ShapeAppearance.Roam.Tile">
+            app:cardBackgroundColor="@color/ui_card"
+            app:cardElevation="4dp"
+            app:shapeAppearance="@style/ShapeAppearance.SocialCity.Button">
 
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/search_view"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:theme="@style/ThemeOverlay.Roam.Search"
+                android:layout_height="58dp"
+                android:paddingHorizontal="6dp"
+                android:theme="@style/ThemeOverlay.SocialCity.Search"
                 app:iconifiedByDefault="false"
                 app:queryBackground="@android:color/transparent"
                 app:queryHint="@string/search_hint"
@@ -69,6 +71,43 @@
                 app:singleLine="true"
                 app:singleSelection="true" />
         </HorizontalScrollView>
+
+        <!--
+            Mesafe butonu ("çevredeki mekanlar"): dokununca 500 m … 20 km / sınırsız seçenekleri açılır.
+            Sınır seçiliyse turkuaza boyanır; haritada kullanıcının etrafına o yarıçapta daire çizilir.
+        -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_open"
+                style="@style/Widget.SocialCity.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:checkable="true"
+                android:text="@string/filter_open_now"
+                app:chipIcon="@drawable/ic_schedule"
+                app:chipIconTint="@color/chip_text"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_radius"
+                style="@style/Widget.SocialCity.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="false"
+                app:chipIcon="@drawable/ic_near_me"
+                app:chipStrokeWidth="0dp"
+                app:closeIcon="@drawable/ic_expand_more"
+                app:closeIconVisible="true"
+                app:ensureMinTouchTargetSize="false"
+                tools:text="Mesafe · 1 km" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- İlk GPS konumu aranırken gösterilen küçük gösterge -->
@@ -92,7 +131,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:indeterminate="true"
-            app:indicatorColor="@color/mint"
+            app:indicatorColor="@color/accent"
             app:indicatorSize="14dp"
             app:trackThickness="2dp" />
 
@@ -102,37 +141,39 @@
             android:layout_marginStart="8dp"
             android:text="@string/location_waiting"
             android:textAppearance="?attr/textAppearanceLabelMedium"
-            android:textColor="@color/white" />
+            android:textColor="@color/ui_text" />
     </LinearLayout>
 
-    <!-- Konumuma git: koyu yumuşak kare buton -->
+    <!-- Konumumu paylaş: anlık GPS konumunu örtülü intent ile başka uygulamalara gönderir -->
+    <ImageButton
+        android:id="@+id/btn_share_location"
+        style="@style/SocialCity.IconButton"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:contentDescription="@string/share_my_location"
+        android:elevation="4dp"
+        android:src="@drawable/ic_share"
+        app:layout_constraintBottom_toTopOf="@id/btn_my_location"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/ui_text" />
+
+    <!-- Konumuma git: yuvarlak beyaz buton -->
     <ImageButton
         android:id="@+id/btn_my_location"
-        style="@style/Roam.IconButton"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        style="@style/SocialCity.IconButton"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         android:contentDescription="@string/my_location"
-        android:elevation="6dp"
+        android:elevation="4dp"
         android:src="@drawable/ic_my_location"
-        app:layout_constraintBottom_toTopOf="@id/fab_add"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:tint="@color/mint" />
-
-    <!-- Yeni mekan ekle: nane yeşili yumuşak kare buton -->
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fab_add"
-        android:layout_width="wrap_content"
-        android:layout_height="56dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="14dp"
-        android:text="@string/add_place_short"
-        android:textAppearance="?attr/textAppearanceLabelLarge"
-        app:icon="@drawable/ic_add"
         app:layout_constraintBottom_toTopOf="@id/summary_card"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_goneMarginBottom="16dp" />
+        app:layout_goneMarginBottom="@dimen/nav_clearance"
+        app:tint="@color/ui_text" />
 
     <!-- ALT KISIM: Seçilen pinin özet bilgi kartı -->
     <com.google.android.material.card.MaterialCardView
@@ -140,11 +181,11 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="@dimen/nav_clearance"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
-        app:cardElevation="10dp"
+        app:cardElevation="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -160,11 +201,11 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_card_photo"
-                android:layout_width="100dp"
-                android:layout_height="100dp"
+                android:layout_width="104dp"
+                android:layout_height="118dp"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Roam.Photo" />
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.SocialCity.Photo" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -175,7 +216,7 @@
 
                 <TextView
                     android:id="@+id/tv_card_category"
-                    style="@style/Roam.CategoryTag"
+                    style="@style/SocialCity.CategoryTag"
                     tools:text="Café" />
 
                 <TextView
@@ -186,7 +227,7 @@
                     android:ellipsize="end"
                     android:maxLines="2"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/white"
+                    android:textColor="@color/ui_text"
                     tools:text="Campus Coffee Stop" />
 
                 <LinearLayout
@@ -229,8 +270,20 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:textAppearance="?attr/textAppearanceLabelMedium"
-                    android:textColor="@color/mint"
+                    android:textColor="@color/accent"
                     tools:text="350 m away" />
+
+                <!-- Mekanı ekleyen kullanıcı -->
+                <TextView
+                    android:id="@+id/tv_card_owner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="Added by Ayşe Yılmaz" />
             </LinearLayout>
 
             <LinearLayout
@@ -249,7 +302,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_close"
-                    app:tint="@color/marvie_text_soft" />
+                    app:tint="@color/ui_text_soft" />
 
                 <ImageView
                     android:id="@+id/iv_card_favorite"
@@ -265,15 +318,15 @@
                     android:layout_height="0dp"
                     android:layout_weight="1" />
 
-                <!-- Marvie liste satırlarındaki yuvarlak "git" butonu -->
+                <!-- Yuvarlak "git" butonu -->
                 <ImageView
                     android:layout_width="34dp"
                     android:layout_height="34dp"
-                    android:background="@drawable/bg_circle_mint"
+                    android:background="@drawable/bg_circle_action"
                     android:contentDescription="@null"
                     android:padding="7dp"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/white" />
+                    app:tint="@color/on_action" />
             </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

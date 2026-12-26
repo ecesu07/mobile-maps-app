@@ -36,12 +36,13 @@ interface UserDao {
     suspend fun count(): Int
 }
 
-/** Ortalama puan, yorum sayısı ve favori bilgisini hesaplayan ortak SQL parçası. */
+/** Ortalama puan, yorum sayısı, favori bilgisi ve mekanı ekleyenin adını hesaplayan ortak SQL parçası. */
 private const val PLACE_WITH_STATS = """
     SELECT p.*,
            IFNULL((SELECT AVG(r.rating) FROM reviews r WHERE r.placeId = p.id), 0) AS avgRating,
            (SELECT COUNT(*) FROM reviews r WHERE r.placeId = p.id) AS reviewCount,
-           EXISTS(SELECT 1 FROM favorites f WHERE f.placeId = p.id AND f.userId = :userId) AS isFavorite
+           EXISTS(SELECT 1 FROM favorites f WHERE f.placeId = p.id AND f.userId = :userId) AS isFavorite,
+           (SELECT u.displayName FROM users u WHERE u.id = p.ownerId) AS ownerName
     FROM places p
 """
 
@@ -74,6 +75,19 @@ interface PlaceDao {
     @Query("$PLACE_WITH_STATS WHERE p.id IN (SELECT placeId FROM favorites WHERE userId = :userId) ORDER BY p.name COLLATE NOCASE")
     fun observeFavorites(userId: Long): Flow<List<PlaceWithStats>>
 
+    /*
+     * Dil değişince hazır mekan metinlerini çevirir (bkz. SeedData.localize).
+     * Sadece metin hâlâ hazır verinin diğer dildeki hâliyse değişir; kullanıcı düzenlediyse dokunulmaz.
+     */
+    @Query("UPDATE places SET name = :to WHERE name = :from")
+    suspend fun translateName(from: String, to: String)
+
+    @Query("UPDATE places SET description = :to WHERE description = :from")
+    suspend fun translateDescription(from: String, to: String)
+
+    @Query("UPDATE places SET openingHours = :to WHERE openingHours = :from")
+    suspend fun translateHours(from: String, to: String)
+
     /** Kullanıcının kendi eklediği mekanlar. */
     @Query("$PLACE_WITH_STATS WHERE p.ownerId = :userId ORDER BY p.createdAt DESC")
     fun observeOwned(userId: Long): Flow<List<PlaceWithStats>>
@@ -101,6 +115,10 @@ interface ReviewDao {
     @Query("DELETE FROM reviews WHERE placeId = :placeId AND userId = :userId")
     suspend fun deleteUserReview(placeId: Long, userId: Long)
 
+    /** Dil değişince hazır yorum metinlerini çevirir (bkz. SeedData.localize). */
+    @Query("UPDATE reviews SET comment = :to WHERE comment = :from")
+    suspend fun translateComment(from: String, to: String)
+
     @Query("SELECT COUNT(*) FROM reviews WHERE userId = :userId")
     fun observeCountByUser(userId: Long): Flow<Int>
 }
@@ -118,4 +136,7 @@ interface FavoriteDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE userId = :userId AND placeId = :placeId)")
     suspend fun isFavorite(userId: Long, placeId: Long): Boolean
+
+    @Query("SELECT COUNT(*) FROM favorites WHERE userId = :userId")
+    fun observeCount(userId: Long): Flow<Int>
 }

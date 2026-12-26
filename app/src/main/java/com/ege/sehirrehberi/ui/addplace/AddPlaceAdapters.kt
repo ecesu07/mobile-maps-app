@@ -24,7 +24,7 @@ class PhotoThumbAdapter(private val onRemove: (String) -> Unit) :
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val path = getItem(position)
-        holder.b.ivThumb.loadPhoto(path)
+        holder.b.ivThumb.loadPhoto(path, small = true)
         holder.b.btnRemove.setOnClickListener { onRemove(path) }
     }
 }

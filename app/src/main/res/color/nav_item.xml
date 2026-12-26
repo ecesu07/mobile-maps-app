@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Alt menü simgesi: seçiliyken nane yeşili dairenin içinde beyaz, değilken gri -->
+<!-- Alt menü simgesi: seçiliyken koyu (ve dolu), değilken gri (ve çizgi) -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true" android:color="@color/white" />
-    <item android:color="@color/marvie_text_soft" />
+    <item android:state_checked="true" android:color="@color/ui_text" />
+    <item android:color="@color/ui_text_faint" />
 </selector>

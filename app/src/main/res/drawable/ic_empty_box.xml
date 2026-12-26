@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Boş liste görseli: Marvie tarzı koyu kutu, eğik sarı kare ve nane yeşili daire içinde pin -->
+<!-- Boş liste görseli: yumuşak köşeli kutu (renkleri temaya göre değişir), eğik sarı kare ve turkuaz daire içinde pin -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp"
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
     <path
-        android:fillColor="#30444E"
+        android:fillColor="@color/empty_box_bg"
         android:pathData="M24,0H72A24,24 0,0 1,96 24V72A24,24 0,0 1,72 96H24A24,24 0,0 1,0 72V24A24,24 0,0 1,24 0Z" />
     <group android:pivotX="72" android:pivotY="22" android:rotation="15">
         <path
-            android:fillColor="#FFC542"
+            android:fillColor="#FFB020"
             android:pathData="M66,14H78A4,4 0,0 1,82 18V26A4,4 0,0 1,78 30H66A4,4 0,0 1,62 26V18A4,4 0,0 1,66 14Z" />
     </group>
     <path
-        android:fillColor="#3ED598"
+        android:fillColor="#0FA3BA"
         android:pathData="M48,30m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M48,20.5c-3.9,0 -7,3.1 -7,7c0,5.2 7,12.9 7,12.9s7,-7.7 7,-12.9c0,-3.9 -3.1,-7 -7,-7zM48,30c-1.4,0 -2.5,-1.1 -2.5,-2.5s1.1,-2.5 2.5,-2.5 2.5,1.1 2.5,2.5 -1.1,2.5 -2.5,2.5z" />
     <path
-        android:fillColor="#3A5260"
+        android:fillColor="@color/empty_box_line"
         android:pathData="M22,62H74A4,4 0,0 1,78 66A4,4 0,0 1,74 70H22A4,4 0,0 1,18 66A4,4 0,0 1,22 62Z" />
     <path
-        android:fillColor="#3A5260"
+        android:fillColor="@color/empty_box_line"
         android:pathData="M30,76H66A4,4 0,0 1,70 80A4,4 0,0 1,66 84H30A4,4 0,0 1,26 80A4,4 0,0 1,30 76Z" />
 </vector>

@@ -2,12 +2,12 @@ package com.ege.sehirrehberi.ui.auth
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.ege.sehirrehberi.MainActivity
 import com.ege.sehirrehberi.R
-import com.ege.sehirrehberi.data.local.SeedData
 import com.ege.sehirrehberi.databinding.FragmentAuthBinding
 import com.ege.sehirrehberi.ui.auth.AuthViewModel.Field
 import com.ege.sehirrehberi.ui.auth.AuthViewModel.Mode
@@ -41,15 +41,27 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
             (id == EditorInfo.IME_ACTION_DONE && viewModel.mode.value == Mode.LOGIN).also { if (it) submit() }
         }
 
-        // Hoca kontrolü hızlı yapsın diye: demo hesap bilgilerini tek dokunuşla doldur
-        binding.btnDemo.setOnClickListener {
-            binding.toggleMode.check(R.id.btn_mode_login)
-            binding.etUsername.setText("demo")
-            binding.etPassword.setText(SeedData.DEMO_PASSWORD)
-        }
+        // Ekran ilk açıldığında (döndürmede değil) kapak yazıları ve form sayfası kayarak gelir
+        if (savedInstanceState == null) playEntranceAnimation(view)
 
         viewModel.mode.observe(viewLifecycleOwner) { mode -> renderMode(mode) }
         viewModel.state.observe(viewLifecycleOwner) { state -> renderState(state) }
+    }
+
+    /** Kapak içeriği aşağıdan hafifçe yükselerek, form sayfası daha geniş bir kaymayla belirir. */
+    private fun playEntranceAnimation(root: View) {
+        val d = resources.displayMetrics.density
+        val ease = DecelerateInterpolator(2f)
+        root.findViewById<View>(R.id.auth_header_content)?.apply {
+            alpha = 0f
+            translationY = 24 * d
+            animate().alpha(1f).translationY(0f).setDuration(500).setInterpolator(ease).start()
+        }
+        root.findViewById<View>(R.id.auth_sheet)?.apply {
+            alpha = 0f
+            translationY = 64 * d
+            animate().alpha(1f).translationY(0f).setStartDelay(120).setDuration(550).setInterpolator(ease).start()
+        }
     }
 
     private fun submit() {
@@ -72,7 +84,6 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
 
         binding.tilName.visibleIf(register)
         binding.tilConfirm.visibleIf(register)
-        binding.btnDemo.visibleIf(!register)
         binding.btnSubmit.setText(if (register) R.string.auth_submit_register else R.string.auth_login)
         binding.etPassword.imeOptions = if (register) EditorInfo.IME_ACTION_NEXT else EditorInfo.IME_ACTION_DONE
     }
@@ -93,8 +104,8 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
                     Field.CONFIRM -> binding.tilConfirm
                     null -> null
                 }
-                if (target != null) target.error = state.message
-                else Snackbar.make(requireView(), state.message, Snackbar.LENGTH_LONG).show()
+                if (target != null) target.error = getString(state.messageRes)
+                else Snackbar.make(requireView(), state.messageRes, Snackbar.LENGTH_LONG).show()
             }
             State.Success -> (requireActivity() as MainActivity).resetNavigation() // Haritaya geç
             else -> Unit

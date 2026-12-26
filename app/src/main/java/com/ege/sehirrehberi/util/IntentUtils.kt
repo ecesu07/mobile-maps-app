@@ -6,12 +6,14 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.CalendarContract
 import android.widget.Toast
+import com.ege.sehirrehberi.R
 import com.ege.sehirrehberi.data.model.Place
+import java.util.Locale
 
 /**
  * ÖRTÜLÜ (IMPLICIT) INTENT'LER
  * ----------------------------
- * Hocanın istediği "örtülü intent ile harici uygulamalarla veri paylaşımı" bu dosyada.
+ * Gereksinim 11: "Örtülü intent ile harici uygulamalarla veri paylaşımı" bu dosyada.
  *
  * Açık (explicit) intent hangi sınıfın açılacağını belirtir. Örtülü intent ise sadece
  * EYLEMİ (ACTION_VIEW, ACTION_SEND...) ve VERİYİ belirtir; Android bu işi yapabilen
@@ -35,11 +37,16 @@ object IntentUtils {
     /** "Paylaş": WhatsApp, Gmail, SMS vb. ile mekan bilgisini metin olarak gönderir. */
     fun sharePlace(context: Context, place: Place) {
         val text = buildString {
-            appendLine("${place.name} (${place.category.label})")
+            appendLine("${place.name} (${context.getString(place.category.labelRes)})")
             appendLine(place.address)
             place.eventTime?.let { appendLine(it.formatEventDate()) }
             appendLine()
-            append("Found on Roam: https://www.google.com/maps/search/?api=1&query=${place.latitude},${place.longitude}")
+            append(
+                context.getString(
+                    R.string.share_place_footer,
+                    "https://www.google.com/maps/search/?api=1&query=${place.latitude},${place.longitude}"
+                )
+            )
         }
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
@@ -47,7 +54,25 @@ object IntentUtils {
             putExtra(Intent.EXTRA_TEXT, text)
         }
         // createChooser: kullanıcıya hangi uygulamayla paylaşacağını seçtirir
-        safeStart(context, Intent.createChooser(send, "Share place"))
+        safeStart(context, Intent.createChooser(send, context.getString(R.string.share_place)))
+    }
+
+    /**
+     * "Konumumu paylaş": Kullanıcının anlık GPS konumunu Google Maps linki olarak
+     * WhatsApp, SMS, e-posta vb. ile gönderir.
+     */
+    fun shareMyLocation(context: Context, latitude: Double, longitude: Double) {
+        val coords = String.format(Locale.US, "%.6f,%.6f", latitude, longitude)
+        val text = context.getString(
+            R.string.share_my_location_text,
+            "https://www.google.com/maps/search/?api=1&query=$coords"
+        )
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_my_location))
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        safeStart(context, Intent.createChooser(send, context.getString(R.string.share_my_location)))
     }
 
     /** "Ara": Telefon uygulamasını numara yazılı şekilde açar (izin gerektirmez). */
@@ -78,7 +103,7 @@ object IntentUtils {
         try {
             context.startActivity(intent)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(context, "No app on this phone can open this.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show()
         }
     }
 }

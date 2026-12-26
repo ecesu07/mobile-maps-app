@@ -26,13 +26,20 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // Kütüphanelerin yalnızca kullandığımız dillerdeki metinleri pakete girsin
+        resourceConfigurations += listOf("tr", "en")
+
         // AndroidManifest.xml içindeki ${MAPS_API_KEY} yer tutucusunu doldurur.
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8: kullanılmayan kodu ve kaynakları atar, kalanını hızlandırır (daha küçük ve hızlı uygulama)
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // Ayrı bir imza anahtarı gerekmeden telefonda denenebilsin; mağazaya yüklenecekse kendi anahtarınızı verin
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -56,6 +63,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.recyclerview) // ConcatAdapter için 1.2+ gerekir (Material 1.1 getiriyor)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.core.splashscreen)

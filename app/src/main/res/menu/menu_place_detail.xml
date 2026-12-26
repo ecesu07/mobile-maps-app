@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Detay ekranı üst menüsü: Sadece mekanı ekleyen kullanıcıya görünür (Marvie kare butonlar) -->
+<!-- Detay ekranı üst menüsü: Sadece mekanı ekleyen kullanıcıya görünür (yuvarlak butonlar) -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item

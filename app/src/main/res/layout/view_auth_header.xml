@@ -1,45 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Giriş ekranının üst kısmı: Marvie mercan kapak, beyaz logo kutusu, büyük başlık -->
+<!--
+    Giriş ekranının kapağı: şehir illüstrasyonu (art_city_hero), altta büyük uygulama adı,
+    kısa slogan ve cam özellik rozetleri.
+    Dikeyde formun üstünde, yatayda solda durur (fragment_auth.xml).
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/auth_header"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/art_marvie_hero">
+    android:layout_height="match_parent">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/art_city_hero"
+        app:shapeAppearance="@style/ShapeAppearance.SocialCity.Cover" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_auth_scrim"
+        app:shapeAppearance="@style/ShapeAppearance.SocialCity.Cover" />
 
     <LinearLayout
+        android:id="@+id/auth_header_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:orientation="vertical"
-        android:paddingHorizontal="28dp"
-        android:paddingBottom="@dimen/auth_header_text_bottom">
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="26dp">
 
-        <!-- Logo: beyaz yumuşak kare içinde mercan pin -->
-        <ImageView
-            android:layout_width="56dp"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:background="@drawable/bg_logo_box"
-            android:contentDescription="@null"
-            android:padding="14dp"
-            android:src="@drawable/ic_place"
-            app:tint="@color/coral" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:maxLines="1"
             android:text="@string/app_name"
-            android:textAppearance="@style/TextAppearance.Roam.Display"
+            android:textAppearance="?attr/textAppearanceDisplaySmall"
             android:textColor="@color/white"
-            android:textSize="44sp" />
+            app:autoSizeMaxTextSize="46sp"
+            app:autoSizeMinTextSize="24sp"
+            app:autoSizeTextType="uniform" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:maxWidth="300dp"
+            android:layout_marginTop="4dp"
             android:text="@string/auth_tagline"
             android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:textColor="#E6FFFFFF" />
+            android:textColor="@color/white"
+            android:textSize="17sp" />
+
+        <!-- Özellik rozetleri (satıra sığmazsa yana kaydırılır) -->
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SocialCity.GlassPill"
+                    android:text="@string/auth_feature_nearby" />
+
+                <TextView
+                    style="@style/SocialCity.GlassPill"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/auth_feature_reviews" />
+
+                <TextView
+                    style="@style/SocialCity.GlassPill"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/auth_feature_events" />
+            </LinearLayout>
+        </HorizontalScrollView>
     </LinearLayout>
 </FrameLayout>
