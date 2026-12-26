@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Puan dağılımındaki tek satır: "5 ★ ▓▓▓▓░░" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="2dp">
+
+    <TextView
+        android:id="@+id/tv_star"
+        android:layout_width="14dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceLabelSmall" />
+
+    <ImageView
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_star"
+        app:tint="@color/star" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:max="100"
+        app:indicatorColor="@color/star"
+        app:trackCornerRadius="4dp"
+        app:trackColor="@color/marvie_card_high"
+        app:trackStopIndicatorSize="0dp"
+        app:trackThickness="6dp" />
+</LinearLayout>

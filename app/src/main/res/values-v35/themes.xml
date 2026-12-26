@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Android 15 (API 35) uygulamaları varsayılan olarak kenardan kenara (edge-to-edge) çizer.
+        Bu projede klasik görünümü koruyoruz; böylece içerik durum çubuğunun altında kalmaz.
+    -->
+    <style name="Theme.SehirRehberi" parent="Base.Theme.SehirRehberi">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+    <style name="Theme.SehirRehberi.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.SehirRehberi</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

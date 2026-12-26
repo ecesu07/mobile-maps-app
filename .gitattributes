@@ -1,0 +1,9 @@
+# Satır sonları: gradlew Linux/macOS'ta çalışabilsin diye LF kalmalı
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+
+*.jar binary
+*.jpg binary
+*.png binary
+*.ttf binary

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fotoğraf yüklenirken / fotoğraf yokken gösterilen zemin -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="135" android:startColor="@color/marvie_card_high" android:endColor="@color/marvie_card" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_place_photo" android:gravity="center" android:width="40dp" android:height="40dp" />
+</layer-list>

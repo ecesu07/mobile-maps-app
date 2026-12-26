@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arayüz metinleri (İngilizce). Cümle düzeninde, sade ve eylem odaklı yazıldı. -->
+<resources>
+    <string name="app_name">Roam</string>
+
+    <!-- Alt menü -->
+    <string name="tab_explore">Explore</string>
+    <string name="tab_list">Nearby</string>
+    <string name="tab_profile">Saved</string>
+
+    <!-- Giriş / Kayıt -->
+    <string name="auth_tagline">Places and events around you, picked by people who live here.</string>
+    <string name="auth_title_login">Welcome back</string>
+    <string name="auth_subtitle_login">Sign in to see what\'s near you and keep your favorite spots.</string>
+    <string name="auth_title_register">Join Roam</string>
+    <string name="auth_subtitle_register">Create an account to add places and write reviews.</string>
+    <string name="auth_login">Sign in</string>
+    <string name="auth_register">Create account</string>
+    <string name="auth_submit_register">Create account</string>
+    <string name="auth_name">Full name</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm">Repeat password</string>
+    <string name="auth_demo">Use the demo account</string>
+
+    <!-- Harita -->
+    <string name="search_hint">Search places, events or streets</string>
+    <string name="search_no_result">Nothing matches your search. Try another word or category.</string>
+    <string name="filter_all">All</string>
+    <string name="my_location">Go to my location</string>
+    <string name="add_place_short">Add place</string>
+    <string name="location_denied">Without location access the map starts at Ege University. Allow it in Settings to see what\'s near you.</string>
+    <string name="location_service_off">Your phone\'s location is off, so we can\'t show what\'s near you.</string>
+    <string name="turn_on">Turn on</string>
+    <string name="location_waiting">Finding your location…</string>
+    <string name="distance_away">%s away</string>
+    <string name="close">Close</string>
+    <string name="favorite">Saved to favorites</string>
+    <string name="more">More options</string>
+
+    <!-- Liste -->
+    <string name="title_nearby">Nearby</string>
+    <string name="radius_title">Distance</string>
+    <string name="radius_value">Within %d km</string>
+    <string name="radius_all">Any distance</string>
+    <string name="sort_distance">Closest</string>
+    <string name="sort_rating">Top rated</string>
+    <string name="sort_name">A–Z</string>
+    <string name="list_empty">No places this close.\nDrag the distance slider to look further.</string>
+    <string name="list_no_location">We don\'t know where you are yet. Turn on location to see distances.</string>
+
+    <!-- Detay -->
+    <string name="back">Back</string>
+    <string name="get_directions">Get directions</string>
+    <string name="call">Call</string>
+    <string name="share">Share</string>
+    <string name="website">Website</string>
+    <string name="fact_rating">rating</string>
+    <string name="fact_distance">from you</string>
+    <string name="section_about">About this place</string>
+    <string name="section_hours">Hours and contact</string>
+    <string name="section_reviews">Reviews</string>
+    <string name="hours">Opening hours</string>
+    <string name="phone">Phone</string>
+    <string name="not_specified">Not listed</string>
+    <string name="event_date">Event date and time</string>
+    <string name="event_time">Start time</string>
+    <string name="event_starts">Starts</string>
+    <string name="add_to_calendar">Add to calendar</string>
+    <string name="no_reviews">No reviews yet. Be the first to write one.</string>
+    <string name="review_write">Write a review</string>
+    <string name="review_edit">Edit your review</string>
+    <string name="review_hint">What was it like? (optional)</string>
+    <string name="review_tap_stars">Tap a star to rate</string>
+    <string name="review_need_rating">Choose 1 to 5 stars to post your review</string>
+    <string name="favorite_add">Save to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="favorite_removed">Removed from favorites</string>
+    <string name="you">You</string>
+    <string name="photo">Photo</string>
+
+    <plurals name="review_count">
+        <item quantity="one">%d review</item>
+        <item quantity="other">%d reviews</item>
+    </plurals>
+    <plurals name="review_word">
+        <item quantity="one">review</item>
+        <item quantity="other">reviews</item>
+    </plurals>
+    <plurals name="place_count">
+        <item quantity="one">%d place</item>
+        <item quantity="other">%d places</item>
+    </plurals>
+
+    <!-- Ekle / Düzenle -->
+    <string name="new_place">New place</string>
+    <string name="add_place">Add place</string>
+    <string name="edit_place">Edit place</string>
+    <string name="save_changes">Save changes</string>
+    <string name="map_pick_hint">Tap the map to drop a pin</string>
+    <string name="step_location">Pick the spot</string>
+    <string name="step_details">Describe it</string>
+    <string name="step_photos">Add photos</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="selected_coords">Pin dropped at %s. Drag it to adjust.</string>
+    <string name="no_location_selected">Tap the map, or use your current location.</string>
+    <string name="field_name">Name</string>
+    <string name="field_category">Category</string>
+    <string name="field_description">Description</string>
+    <string name="field_address">Address</string>
+    <string name="field_address_help">Filled in from the pin. You can edit it.</string>
+    <string name="field_hours">Opening hours</string>
+    <string name="field_hours_placeholder">Daily 9:00 AM – 10:00 PM</string>
+    <string name="field_phone">Phone (optional)</string>
+    <string name="field_website">Website (optional)</string>
+    <string name="add_photo">Choose photos</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="photo_count">%1$d of %2$d photos added</string>
+    <string name="place_added">Place added</string>
+    <string name="place_updated">Changes saved</string>
+
+    <!-- Profil -->
+    <string name="username_format">\@%s</string>
+    <string name="stat_favorites">Favorites</string>
+    <string name="stat_added">Added</string>
+    <string name="stat_reviews">Reviews</string>
+    <string name="dark_mode">Dark theme</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_mine">Added by you</string>
+    <string name="offline_hint">Favorites are stored on this phone, so they open without internet.</string>
+    <string name="empty_favorites">No favorites yet.\nTap the heart on any place to keep it here.</string>
+    <string name="empty_mine">You haven\'t added a place yet.\nUse Add place on the map to share one.</string>
+    <string name="logout">Sign out</string>
+    <string name="logout_confirm">You\'ll need your username and password to sign back in.</string>
+
+    <!-- Ortak -->
+    <string name="save">Post review</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="delete_place_title">Delete this place?</string>
+    <string name="delete_place_message">The place and all its reviews will be removed for everyone. This can\'t be undone.</string>
+    <string name="delete_place_named">\"%s\" and all its reviews will be removed for everyone. This can\'t be undone.</string>
+</resources>

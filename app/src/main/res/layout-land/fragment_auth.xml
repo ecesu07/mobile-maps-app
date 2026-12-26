@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giriş / Kayıt ekranı (YATAY): illüstrasyon solda, form sağda. Aynı id'ler kullanıldığı için kod değişmez. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <include
+        layout="@layout/view_auth_header"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.1"
+        android:fillViewport="true">
+
+        <include
+            android:id="@+id/form"
+            layout="@layout/view_auth_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </ScrollView>
+</LinearLayout>

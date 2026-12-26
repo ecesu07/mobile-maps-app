@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Harita karolarını ve Google servislerini kullanmak için internet izni -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- GPS ile hassas konum ve ağ tabanlı yaklaşık konum izinleri (çalışma anında da istenir) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:name=".SehirRehberiApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SehirRehberi">
+
+        <!-- Google Maps API anahtarı: değer build.gradle.kts içinden local.properties'ten gelir -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <!--
+            Tek Activity mimarisi: Tüm ekranlar Fragment olarak bu Activity içinde gösterilir.
+            NOT: configChanges KULLANILMADI. Ekran döndürmede Activity yeniden oluşur,
+            veriler ViewModel sayesinde korunur (hocanın istediği döndürme gereksinimi).
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SehirRehberi.Starting"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,175 @@
+[
+ {
+  "elementType": "geometry",
+  "stylers": [
+   {
+    "color": "#EEF2F5"
+   }
+  ]
+ },
+ {
+  "elementType": "labels.icon",
+  "stylers": [
+   {
+    "visibility": "off"
+   }
+  ]
+ },
+ {
+  "elementType": "labels.text.fill",
+  "stylers": [
+   {
+    "color": "#4B6273"
+   }
+  ]
+ },
+ {
+  "elementType": "labels.text.stroke",
+  "stylers": [
+   {
+    "color": "#FFFFFF"
+   }
+  ]
+ },
+ {
+  "featureType": "administrative",
+  "elementType": "geometry.stroke",
+  "stylers": [
+   {
+    "color": "#D3DDE4"
+   }
+  ]
+ },
+ {
+  "featureType": "landscape.man_made",
+  "elementType": "geometry",
+  "stylers": [
+   {
+    "color": "#E6ECF0"
+   }
+  ]
+ },
+ {
+  "featureType": "poi",
+  "stylers": [
+   {
+    "visibility": "off"
+   }
+  ]
+ },
+ {
+  "featureType": "poi.park",
+  "stylers": [
+   {
+    "visibility": "on"
+   }
+  ]
+ },
+ {
+  "featureType": "poi.park",
+  "elementType": "geometry",
+  "stylers": [
+   {
+    "color": "#BDEBD6"
+   }
+  ]
+ },
+ {
+  "featureType": "poi.park",
+  "elementType": "labels",
+  "stylers": [
+   {
+    "visibility": "off"
+   }
+  ]
+ },
+ {
+  "featureType": "road",
+  "elementType": "geometry.fill",
+  "stylers": [
+   {
+    "color": "#F9FBFC"
+   }
+  ]
+ },
+ {
+  "featureType": "road",
+  "elementType": "geometry.stroke",
+  "stylers": [
+   {
+    "color": "#D3DDE4"
+   }
+  ]
+ },
+ {
+  "featureType": "road.arterial",
+  "elementType": "geometry.fill",
+  "stylers": [
+   {
+    "color": "#FFFFFF"
+   }
+  ]
+ },
+ {
+  "featureType": "road.highway",
+  "elementType": "geometry.fill",
+  "stylers": [
+   {
+    "color": "#FFFFFF"
+   }
+  ]
+ },
+ {
+  "featureType": "road.highway",
+  "elementType": "geometry.stroke",
+  "stylers": [
+   {
+    "color": "#D3DDE4"
+   }
+  ]
+ },
+ {
+  "featureType": "transit.line",
+  "elementType": "geometry",
+  "stylers": [
+   {
+    "color": "#A9BFCE"
+   }
+  ]
+ },
+ {
+  "featureType": "transit.station",
+  "stylers": [
+   {
+    "visibility": "simplified"
+   }
+  ]
+ },
+ {
+  "featureType": "water",
+  "elementType": "geometry",
+  "stylers": [
+   {
+    "color": "#A9D8DE"
+   }
+  ]
+ },
+ {
+  "featureType": "water",
+  "elementType": "labels.text.fill",
+  "stylers": [
+   {
+    "color": "#4F7F88"
+   }
+  ]
+ },
+ {
+  "featureType": "water",
+  "elementType": "labels.text.stroke",
+  "stylers": [
+   {
+    "visibility": "off"
+   }
+  ]
+ }
+]

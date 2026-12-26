@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NAVİGASYON GRAFİĞİ: Uygulamadaki tüm ekranlar ve aralarındaki geçişler.
+    startDestination MainActivity içinde oturum durumuna göre değiştirilir.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/authFragment">
+
+    <!--
+        Giriş ve çıkışta ekran geçişi yerine MainActivity.resetNavigation() ile
+        grafik yeni başlangıç ekranıyla yeniden kurulur; böylece geri tuşu
+        giriş ekranına (veya çıkıştan sonra haritaya) dönmez.
+    -->
+
+    <!-- 1. Giriş / Kayıt -->
+    <fragment
+        android:id="@+id/authFragment"
+        android:name="com.ege.sehirrehberi.ui.auth.AuthFragment"
+        android:label="Giriş"
+        tools:layout="@layout/fragment_auth" />
+
+    <!-- 2. Keşfet - Harita (ana ekran) -->
+    <fragment
+        android:id="@+id/exploreMapFragment"
+        android:name="com.ege.sehirrehberi.ui.explore.ExploreMapFragment"
+        android:label="Keşfet"
+        tools:layout="@layout/fragment_explore_map">
+        <action
+            android:id="@+id/action_explore_to_detail"
+            app:destination="@id/placeDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_explore_to_add"
+            app:destination="@id/addPlaceFragment"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_down" />
+    </fragment>
+
+    <!-- Ek ekran: Yakınımdakiler listesi -->
+    <fragment
+        android:id="@+id/nearbyListFragment"
+        android:name="com.ege.sehirrehberi.ui.list.NearbyListFragment"
+        android:label="Yakınımdakiler"
+        tools:layout="@layout/fragment_nearby_list">
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/placeDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- 3. Mekan / Etkinlik Detayı -->
+    <fragment
+        android:id="@+id/placeDetailFragment"
+        android:name="com.ege.sehirrehberi.ui.detail.PlaceDetailFragment"
+        android:label="Detay"
+        tools:layout="@layout/fragment_place_detail">
+        <argument
+            android:name="placeId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detail_to_edit"
+            app:destination="@id/addPlaceFragment"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_down" />
+    </fragment>
+
+    <!-- 4. Yeni Mekan Ekleme / Düzenleme -->
+    <fragment
+        android:id="@+id/addPlaceFragment"
+        android:name="com.ege.sehirrehberi.ui.addplace.AddPlaceFragment"
+        android:label="Mekan Ekle"
+        tools:layout="@layout/fragment_add_place">
+        <!-- -1: yeni kayıt, diğer değerler: düzenlenecek mekanın id'si -->
+        <argument
+            android:name="placeId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+        <!-- Haritaya uzun basılarak gelindiyse seçilen nokta -->
+        <argument
+            android:name="lat"
+            android:defaultValue="0"
+            app:argType="float" />
+        <argument
+            android:name="lng"
+            android:defaultValue="0"
+            app:argType="float" />
+        <action
+            android:id="@+id/action_add_to_detail"
+            app:destination="@id/placeDetailFragment"
+            app:popUpTo="@id/addPlaceFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 5. Kaydedilenler ve Profil -->
+    <fragment
+        android:id="@+id/savedPlacesFragment"
+        android:name="com.ege.sehirrehberi.ui.saved.SavedPlacesFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_saved_places">
+        <action
+            android:id="@+id/action_saved_to_detail"
+            app:destination="@id/placeDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_saved_to_edit"
+            app:destination="@id/addPlaceFragment"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_down" />
+    </fragment>
+</navigation>

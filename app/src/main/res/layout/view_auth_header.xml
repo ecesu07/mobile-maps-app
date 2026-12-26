@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giriş ekranının üst kısmı: Marvie mercan kapak, beyaz logo kutusu, büyük başlık -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/art_marvie_hero">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp"
+        android:paddingBottom="@dimen/auth_header_text_bottom">
+
+        <!-- Logo: beyaz yumuşak kare içinde mercan pin -->
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_logo_box"
+            android:contentDescription="@null"
+            android:padding="14dp"
+            android:src="@drawable/ic_place"
+            app:tint="@color/coral" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/app_name"
+            android:textAppearance="@style/TextAppearance.Roam.Display"
+            android:textColor="@color/white"
+            android:textSize="44sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxWidth="300dp"
+            android:text="@string/auth_tagline"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="#E6FFFFFF" />
+    </LinearLayout>
+</FrameLayout>

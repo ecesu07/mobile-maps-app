@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MARVIE iOS UI KIT (DARK THEME) RENK PALETİ
+    Değerler kitin önizlemesinden piksel ölçümüyle alındı:
+      zemin #22343C · kart #30444E · nane #3ED598 · mercan #FF565E · sarı #FFC542
+    Uygulama yalnızca bu koyu temayı kullanır (values/themes.xml).
+-->
+<resources>
+    <!-- Zeminler: koyudan açığa -->
+    <color name="marvie_bg_deep">#1A2930</color>
+    <color name="marvie_bg">#22343C</color>
+    <color name="marvie_card">#30444E</color>
+    <color name="marvie_card_high">#3A5260</color>
+    <color name="marvie_card_highest">#475F6C</color>
+    <color name="marvie_line">#3D525C</color>
+
+    <!-- Metin -->
+    <color name="marvie_text">#FFFFFF</color>
+    <color name="marvie_text_soft">#96A7AF</color>
+    <color name="marvie_text_faint">#6C818A</color>
+
+    <!-- Vurgu renkleri -->
+    <color name="mint">#3ED598</color>
+    <color name="mint_dark">#286053</color>
+    <color name="coral">#FF565E</color>
+    <color name="coral_dark">#5A2E37</color>
+    <color name="yellow">#FFC542</color>
+    <color name="yellow_dark">#5A4B2A</color>
+    <color name="orange">#FF974A</color>
+    <color name="blue">#3B7BFF</color>
+    <color name="purple">#755FE2</color>
+
+    <color name="star">#FFC542</color>
+    <color name="favorite">#FF565E</color>
+    <color name="error">#FF6B72</color>
+    <color name="splash_bg">#22343C</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_12">#1FFFFFFF</color>
+
+    <!-- Kategori renkleri: Category.kt ile aynı -->
+    <color name="cat_cafe">#FF974A</color>
+    <color name="cat_workspace">#3B7BFF</color>
+    <color name="cat_restaurant">#FF565E</color>
+    <color name="cat_park">#3ED598</color>
+    <color name="cat_concert">#755FE2</color>
+    <color name="cat_exhibition">#FFC542</color>
+
+    <array name="avatar_colors">
+        <item>#3ED598</item>
+        <item>#FF565E</item>
+        <item>#FFC542</item>
+        <item>#3B7BFF</item>
+        <item>#755FE2</item>
+        <item>#FF974A</item>
+    </array>
+</resources>

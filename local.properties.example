@@ -1,0 +1,3 @@
+# Bu dosyayı kopyalamanıza gerek yok; Android Studio zaten local.properties oluşturur.
+# Oluşan local.properties dosyasının EN ALTINA aşağıdaki satırı kendi anahtarınızla ekleyin:
+MAPS_API_KEY=AIzaSy_BURAYA_KENDI_ANAHTARINIZI_YAZIN

@@ -1,0 +1,28 @@
+# Gizli / bilgisayara özel (Maps API anahtarı burada!)
+local.properties
+
+# İmza anahtarları
+*.jks
+*.keystore
+keystore.properties
+
+# Gradle / Kotlin / derleme çıktıları
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+*.log
+
+# Android Studio
+.idea/
+*.iml
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

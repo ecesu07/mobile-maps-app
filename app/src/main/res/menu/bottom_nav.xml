@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Öğe id'leri nav_graph'taki hedef id'leriyle aynı olmalı (setupWithNavController için) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/exploreMapFragment"
+        android:icon="@drawable/ic_explore"
+        android:title="@string/tab_explore" />
+    <item
+        android:id="@+id/nearbyListFragment"
+        android:icon="@drawable/ic_near_me"
+        android:title="@string/tab_list" />
+    <item
+        android:id="@+id/savedPlacesFragment"
+        android:icon="@drawable/ic_bookmark"
+        android:title="@string/tab_profile" />
+</menu>
