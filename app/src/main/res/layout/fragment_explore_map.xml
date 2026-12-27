@@ -28,35 +28,45 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="14dp"
+        android:paddingTop="@dimen/map_top_padding"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.card.MaterialCardView
+        <!-- Yatay modda filter_row da bu satıra taşınır (ExploreMapFragment.setupCompactLayout) -->
+        <LinearLayout
+            android:id="@+id/search_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            app:cardBackgroundColor="@color/ui_card"
-            app:cardElevation="4dp"
-            app:shapeAppearance="@style/ShapeAppearance.SocialCity.Button">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <androidx.appcompat.widget.SearchView
-                android:id="@+id/search_view"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:paddingHorizontal="6dp"
-                android:theme="@style/ThemeOverlay.SocialCity.Search"
-                app:iconifiedByDefault="false"
-                app:queryBackground="@android:color/transparent"
-                app:queryHint="@string/search_hint"
-                app:searchIcon="@drawable/ic_search" />
-        </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/ui_card"
+                app:cardElevation="4dp"
+                app:shapeAppearance="@style/ShapeAppearance.SocialCity.Button">
+
+                <androidx.appcompat.widget.SearchView
+                    android:id="@+id/search_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/map_search_height"
+                    android:paddingHorizontal="6dp"
+                    android:theme="@style/ThemeOverlay.SocialCity.Search"
+                    app:iconifiedByDefault="false"
+                    app:queryBackground="@android:color/transparent"
+                    app:queryHint="@string/search_hint"
+                    app:searchIcon="@drawable/ic_search" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/map_row_gap"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
             android:scrollbars="none">
@@ -77,6 +87,7 @@
             Sınır seçiliyse turkuaza boyanır; haritada kullanıcının etrafına o yarıçapta daire çizilir.
         -->
         <LinearLayout
+            android:id="@+id/filter_row"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -93,6 +104,7 @@
                 android:text="@string/filter_open_now"
                 app:chipIcon="@drawable/ic_schedule"
                 app:chipIconTint="@color/chip_text"
+                app:chipMinHeight="@dimen/map_chip_height"
                 app:ensureMinTouchTargetSize="false" />
 
             <com.google.android.material.chip.Chip
@@ -102,6 +114,7 @@
                 android:layout_height="wrap_content"
                 android:checkable="false"
                 app:chipIcon="@drawable/ic_near_me"
+                app:chipMinHeight="@dimen/map_chip_height"
                 app:chipStrokeWidth="0dp"
                 app:closeIcon="@drawable/ic_expand_more"
                 app:closeIconVisible="true"
@@ -148,10 +161,10 @@
     <ImageButton
         android:id="@+id/btn_share_location"
         style="@style/SocialCity.IconButton"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="@dimen/map_button_size"
+        android:layout_height="@dimen/map_button_size"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="@dimen/map_button_gap"
         android:contentDescription="@string/share_my_location"
         android:elevation="4dp"
         android:src="@drawable/ic_share"
@@ -163,10 +176,10 @@
     <ImageButton
         android:id="@+id/btn_my_location"
         style="@style/SocialCity.IconButton"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="@dimen/map_button_size"
+        android:layout_height="@dimen/map_button_size"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="@dimen/map_button_gap"
         android:contentDescription="@string/my_location"
         android:elevation="4dp"
         android:src="@drawable/ic_my_location"
@@ -189,7 +202,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_max="560dp"
+        app:layout_constraintWidth_max="@dimen/map_card_max_width"
         tools:visibility="visible">
 
         <LinearLayout

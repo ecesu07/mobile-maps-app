@@ -276,10 +276,12 @@
     <style name="Widget.SocialCity.BottomNav" parent="Widget.Material3.BottomNavigationView">
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:background">@android:color/transparent</item>
-        <item name="android:minHeight">72dp</item>
+        <item name="android:minHeight">@dimen/nav_min_height</item>
         <item name="itemBackground">@android:color/transparent</item>
         <item name="itemIconTint">@color/nav_item</item>
-        <item name="itemIconSize">27dp</item>
+        <item name="itemIconSize">@dimen/nav_icon_size</item>
+        <item name="itemPaddingTop">@dimen/nav_item_padding</item>
+        <item name="itemPaddingBottom">@dimen/nav_item_padding</item>
         <item name="itemRippleColor">@android:color/transparent</item>
         <item name="itemActiveIndicatorStyle">@style/SocialCity.NavIndicator</item>
         <item name="labelVisibilityMode">unlabeled</item>
@@ -288,8 +290,8 @@
 
     <!-- Seçili sekmenin arkasındaki açık renkli hap -->
     <style name="SocialCity.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:width">54dp</item>
-        <item name="android:height">46dp</item>
+        <item name="android:width">@dimen/nav_indicator_width</item>
+        <item name="android:height">@dimen/nav_indicator_height</item>
         <item name="android:color">@color/nav_indicator</item>
         <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Button</item>
     </style>

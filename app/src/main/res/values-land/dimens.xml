@@ -6,7 +6,27 @@
     <dimen name="hero_height">270dp</dimen>
     <dimen name="profile_cover_height">90dp</dimen>
     <dimen name="profile_cover_total">158dp</dimen>
-    <dimen name="nav_side_margin">160dp</dimen>
+    <!-- Alt menü: ortada dar ve alçak bir hap -->
+    <dimen name="nav_side_margin">14dp</dimen>
+    <dimen name="nav_width">360dp</dimen>
+    <dimen name="nav_height">52dp</dimen>
+    <dimen name="nav_min_height">52dp</dimen>
+    <dimen name="nav_bottom_margin">8dp</dimen>
+    <dimen name="nav_clearance">68dp</dimen>
+    <dimen name="nav_icon_size">23dp</dimen>
+    <dimen name="nav_indicator_width">46dp</dimen>
+    <dimen name="nav_indicator_height">36dp</dimen>
+    <dimen name="nav_add_size">42dp</dimen>
+    <dimen name="nav_item_padding">8dp</dimen>
+    <!-- Harita: arama ve filtreler tek satırda, butonlar sağ alt köşede -->
+    <bool name="map_compact">true</bool>
+    <dimen name="map_button_size">44dp</dimen>
+    <dimen name="map_button_gap">8dp</dimen>
+    <dimen name="map_search_height">44dp</dimen>
+    <dimen name="map_chip_height">34dp</dimen>
+    <dimen name="map_top_padding">8dp</dimen>
+    <dimen name="map_row_gap">6dp</dimen>
+    <dimen name="map_card_max_width">460dp</dimen>
     <!-- Kaydedilenler kartındaki fotoğraf -->
     <dimen name="saved_photo_height">180dp</dimen>
 </resources>

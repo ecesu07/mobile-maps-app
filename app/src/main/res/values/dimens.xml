@@ -17,4 +17,23 @@
     <dimen name="poster_row_height">204dp</dimen>
     <!-- Kaydedilenler kartındaki fotoğraf -->
     <dimen name="saved_photo_height">216dp</dimen>
+    <!-- Alt menü ölçüleri (yatayda küçülür: values-land). -1 = match_parent, -2 = wrap_content -->
+    <item name="nav_width" type="dimen" format="integer">-1</item>
+    <item name="nav_height" type="dimen" format="integer">-2</item>
+    <dimen name="nav_min_height">72dp</dimen>
+    <dimen name="nav_bottom_margin">14dp</dimen>
+    <dimen name="nav_icon_size">27dp</dimen>
+    <dimen name="nav_indicator_width">54dp</dimen>
+    <dimen name="nav_indicator_height">46dp</dimen>
+    <dimen name="nav_add_size">56dp</dimen>
+    <dimen name="nav_item_padding">12dp</dimen>
+    <!-- Harita ekranındaki butonlar -->
+    <bool name="map_compact">false</bool>
+    <dimen name="map_button_size">52dp</dimen>
+    <dimen name="map_button_gap">12dp</dimen>
+    <dimen name="map_search_height">58dp</dimen>
+    <dimen name="map_chip_height">42dp</dimen>
+    <dimen name="map_top_padding">14dp</dimen>
+    <dimen name="map_row_gap">10dp</dimen>
+    <dimen name="map_card_max_width">560dp</dimen>
 </resources>

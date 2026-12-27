@@ -77,9 +77,11 @@ class MainActivity : AppCompatActivity() {
         }
         splash.setOnExitAnimationListener { provider ->
             val ease = AccelerateInterpolator()
-            provider.iconView.animate()
-                .scaleX(1.6f).scaleY(1.6f).alpha(0f)
-                .setDuration(EXIT_MS).setInterpolator(ease).start()
+            // Sistem açılış ekranını simgesiz gösterebilir (ör. uygulama simgesinden açılmadığında);
+            // o zaman iconView NullPointerException atar, yalnızca zemin şeffaflaşır
+            runCatching { provider.iconView }.getOrNull()?.animate()
+                ?.scaleX(1.6f)?.scaleY(1.6f)?.alpha(0f)
+                ?.setDuration(EXIT_MS)?.setInterpolator(ease)?.start()
             provider.view.animate()
                 .alpha(0f)
                 .setDuration(EXIT_MS).setInterpolator(ease)

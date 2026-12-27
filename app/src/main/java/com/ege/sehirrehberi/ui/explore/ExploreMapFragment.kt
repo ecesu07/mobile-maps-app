@@ -7,13 +7,16 @@ import android.content.res.ColorStateList
 import android.location.Location
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.SearchView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -130,6 +133,7 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         // Kategori adlarını ekranın dilinde ViewModel'e ver (arama bunları da tarar)
         viewModel.setCategoryLabels(Category.entries.associateWith { getString(it.labelRes) })
 
+        setupCompactLayout()
         setupChips()
         setupRadiusChip()
         setupOpenNowChip()
@@ -171,7 +175,8 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
         }
         viewModel.settingsAsked = true
         app.locationTracker.checkLocationSettings(
-            onReady = { app.locationTracker.restart() },
+            // Yanıt ekran kapandıktan sonra gelebilir; o zaman activity yoktur, dokunma
+            onReady = { if (_binding != null) app.locationTracker.restart() },
             onNeedsResolution = { e ->
                 if (_binding != null) {
                     locationSettingsLauncher.launch(IntentSenderRequest.Builder(e.resolution).build())
@@ -464,6 +469,26 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
 
     // ------------------------------------------------------------------ Üst kısım: Çipler ve arama
 
+    /**
+     * Yatay modda yükseklik az: "Açık" ve "Mesafe" çipleri aramanın yanına taşınır, konum butonları
+     * özet kartın üstüne değil sağ alt köşeye (dar alt menünün ve kartın yanına) yerleşir.
+     */
+    private fun setupCompactLayout() {
+        if (!resources.getBoolean(R.bool.map_compact)) return
+        val b = binding
+        b.topBar.removeView(b.filterRow)
+        b.searchRow.addView(b.filterRow)
+        b.filterRow.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            marginStart = 0
+            topMargin = 0
+            marginEnd = (16 * resources.displayMetrics.density).toInt()
+        }
+        b.btnMyLocation.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomToTop = ConstraintLayout.LayoutParams.UNSET
+            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+        }
+    }
+
     private fun setupChips() {
         val group = binding.chipGroup
         // "All" + her kategori için bir çip. Sabit id'ler döndürmede seçimin korunmasını kolaylaştırır.
@@ -472,6 +497,7 @@ class ExploreMapFragment : Fragment(R.layout.fragment_explore_map) {
             val chip = layoutInflater.inflate(R.layout.item_filter_chip, group, false) as Chip
             chip.id = CHIP_ID_BASE + index
             chip.bindFilter(category)
+            chip.chipMinHeight = resources.getDimension(R.dimen.map_chip_height)
             chip.tag = category
             group.addView(chip)
         }
