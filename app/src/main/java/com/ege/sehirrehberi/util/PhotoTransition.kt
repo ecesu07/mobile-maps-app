@@ -17,7 +17,7 @@ import com.google.android.material.transition.MaterialContainerTransform
 import java.util.concurrent.TimeUnit
 
 /*
- * FOTOĞRAF GEÇİŞİ: Listede dokunulan kartın fotoğrafı büyüyerek detay ekranındaki fotoğraf kartına dönüşür,
+ * FOTOĞRAF GEÇİŞİ: Listede dokunulan kartın fotoğrafı büyüyerek detay ekranındaki fotoğrafa dönüşür,
  * geri dönünce listedeki yerine küçülür ("shared element transition").
  *
  * Eşleşme, iki ekrandaki View'a verilen aynı transitionName ile kurulur.
@@ -58,8 +58,7 @@ fun Fragment.onListReady(list: View) {
 /** Detay ekranı: onCreate'te çağrılır; fotoğraf geçişiyle açılmadıysa hiçbir şey yapmaz. */
 fun Fragment.setupPhotoTransition() {
     if (arguments?.getString(ARG_TRANSITION) == null) return
-    val corner = 34 * resources.displayMetrics.density // ShapeAppearance.SocialCity.PhotoCard
-    val card = ShapeAppearanceModel.builder().setAllCornerSizes(corner).build()
+    val card = ShapeAppearanceModel() // Detaydaki fotoğraf ekranı kaplar: köşesiz
     sharedElementEnterTransition = photoTransform().apply { endShapeAppearanceModel = card }
     sharedElementReturnTransition = photoTransform().apply { startShapeAppearanceModel = card }
     enterTransition = Fade().setDuration(DURATION_MS)

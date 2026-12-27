@@ -25,9 +25,6 @@
     <string name="auth_username">Username</string>
     <string name="auth_password">Password</string>
     <string name="auth_confirm">Repeat password</string>
-    <string name="auth_feature_nearby">Places near you</string>
-    <string name="auth_feature_reviews">Reviews &amp; ratings</string>
-    <string name="auth_feature_events">Events</string>
 
     <!-- Harita -->
     <string name="search_hint">Search places, events or streets</string>
@@ -245,4 +242,9 @@
     <string name="delete_place_title">Delete this place?</string>
     <string name="delete_place_message">The place and all its reviews will be removed for everyone. This can\'t be undone.</string>
     <string name="delete_place_named">\"%s\" and all its reviews will be removed for everyone. This can\'t be undone.</string>
+    <string name="hero_open">View</string>
+    <string name="showcase_categories">Categories</string>
+    <string name="showcase_top_ten">Top 10 in İzmir</string>
+    <string name="auth_logo">SOCIAL\nCITY</string>
+    <string name="auth_meta">★ Reviews  •  Places  •  Events</string>
 </resources>

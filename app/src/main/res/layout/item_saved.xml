@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    RecyclerView satırı: "gönderi" görünümünde mekan kartı (zemini saydam, ekran gradyanı görünür).
-      Üst satır : yuvarlak kategori simgesi + ad + adres | mesafe hapı | kalp (dokununca kayıttan çıkar)
-      Orta      : büyük, köşeleri yuvarlak fotoğraf (kategori etiketi ve etkinlik tarihi üzerinde)
-      Alt satır : puan ve yorum sayısı hapları
+    KAYDEDİLENLER KARTI (SavedAdapter): tek sütunda büyük fotoğraflı kart.
+      Üst satır : kategori simgesi + ad + adres | mesafe hapı | kalp (dokununca kayıttan çıkar)
+      Orta      : büyük fotoğraf (kategori etiketi ve etkinlik tarihi üzerinde)
+      Alt satır : puan, yorum sayısı ve açık/kapalı hapları
 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -93,7 +93,7 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/list_photo_height"
+            android:layout_height="@dimen/saved_photo_height"
             android:layout_marginTop="10dp">
 
             <com.google.android.material.imageview.ShapeableImageView
@@ -181,6 +181,15 @@
                     android:textColor="@color/ui_text"
                     tools:text="8 reviews" />
             </LinearLayout>
+
+            <!-- Açık / Kapalı; saati bilinmiyorsa gizli -->
+            <TextView
+                android:id="@+id/tv_status"
+                style="@style/SocialCity.CountPill"
+                android:layout_marginStart="8dp"
+                android:paddingEnd="12dp"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                tools:text="Açık" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,87 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Giriş ekranının kapağı: şehir illüstrasyonu (art_city_hero), altta büyük uygulama adı,
-    kısa slogan ve cam özellik rozetleri.
-    Dikeyde formun üstünde, yatayda solda durur (fragment_auth.xml).
+    Giriş ekranının kapağı: İzmir fotoğrafları yavaşça değişir (AuthFragment) ve zemine erir;
+    ortada film afişi gibi büyük uygulama adı, altında kısa bilgi satırı ve slogan.
+    İnternet yoksa şehir illüstrasyonu (art_city_hero) görünür. Yatayda formun solunda durur.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/auth_header"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:src="@drawable/art_city_hero"
-        app:shapeAppearance="@style/ShapeAppearance.SocialCity.Cover" />
+        android:src="@drawable/art_city_hero" />
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <!-- İki katman: biri görünürken diğeri yüklenir -->
+    <ImageView
+        android:id="@+id/iv_cover_back"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@null"
-        android:scaleType="fitXY"
-        android:src="@drawable/bg_auth_scrim"
-        app:shapeAppearance="@style/ShapeAppearance.SocialCity.Cover" />
+        android:scaleType="centerCrop" />
+
+    <ImageView
+        android:id="@+id/iv_cover_front"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hero_fade" />
+
+    <!-- Fotoğrafçı ve lisans -->
+    <TextView
+        android:id="@+id/tv_cover_credit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_photo_credit"
+        android:maxLines="1"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="5dp"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/white"
+        android:textSize="11sp"
+        android:visibility="gone"
+        tools:text="Foto: Carlos Delgado · CC BY-SA 3.0" />
 
     <LinearLayout
         android:id="@+id/auth_header_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingHorizontal="24dp"
-        android:paddingBottom="26dp">
+        android:paddingBottom="8dp">
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:text="@string/app_name"
-            android:textAppearance="?attr/textAppearanceDisplaySmall"
-            android:textColor="@color/white"
-            app:autoSizeMaxTextSize="46sp"
-            app:autoSizeMinTextSize="24sp"
-            app:autoSizeTextType="uniform" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/auth_tagline"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:textColor="@color/white"
-            android:textSize="17sp" />
-
-        <!-- Özellik rozetleri (satıra sığmazsa yana kaydırılır) -->
-        <HorizontalScrollView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:scrollbars="none">
+            android:contentDescription="@string/app_name"
+            android:gravity="center"
+            android:lineSpacingMultiplier="0.84"
+            android:text="@string/auth_logo"
+            android:textAppearance="@style/TextAppearance.SocialCity.Hero"
+            android:textColor="@color/ui_text"
+            android:textSize="68dp" />
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tv_cover_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/auth_meta"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="@color/ui_text" />
 
-                <TextView
-                    style="@style/SocialCity.GlassPill"
-                    android:text="@string/auth_feature_nearby" />
-
-                <TextView
-                    style="@style/SocialCity.GlassPill"
-                    android:layout_marginStart="6dp"
-                    android:text="@string/auth_feature_reviews" />
-
-                <TextView
-                    style="@style/SocialCity.GlassPill"
-                    android:layout_marginStart="6dp"
-                    android:text="@string/auth_feature_events" />
-            </LinearLayout>
-        </HorizontalScrollView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/auth_tagline"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="@color/ui_text" />
     </LinearLayout>
 </FrameLayout>

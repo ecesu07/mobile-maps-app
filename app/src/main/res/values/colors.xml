@@ -15,6 +15,13 @@
     <color name="ui_blob_pink">#99F7B4E1</color>
     <color name="ui_blob_pink_clear">#00F7B4E1</color>
 
+    <!-- Fotoğrafların ekran zeminine erimesi için aynı renklerin saydam hâli (bg_hero_fade) -->
+    <color name="ui_bg_top_clear">#00B4EEF6</color>
+    <color name="ui_bg_clear">#00F4FBFD</color>
+
+    <!-- Alt menüde seçili sekmenin arkasındaki hap -->
+    <color name="nav_indicator">#E3F3F6</color>
+
     <!-- Yüzeyler -->
     <color name="ui_card">#FFFFFF</color>
     <color name="ui_card_high">#EEF4F6</color>

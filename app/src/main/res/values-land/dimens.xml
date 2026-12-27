@@ -3,8 +3,10 @@
 <resources>
     <dimen name="detail_header_height">236dp</dimen>
     <dimen name="add_map_height">150dp</dimen>
-    <dimen name="list_photo_height">180dp</dimen>
+    <dimen name="hero_height">270dp</dimen>
     <dimen name="profile_cover_height">90dp</dimen>
     <dimen name="profile_cover_total">158dp</dimen>
     <dimen name="nav_side_margin">160dp</dimen>
+    <!-- Kaydedilenler kartındaki fotoğraf -->
+    <dimen name="saved_photo_height">180dp</dimen>
 </resources>

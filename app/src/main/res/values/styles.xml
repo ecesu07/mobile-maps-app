@@ -11,6 +11,15 @@
         <item name="lineHeight">38sp</item>
     </style>
 
+    <!-- Fotoğrafın üstündeki büyük ad: film afişi gibi en kalın kesim -->
+    <style name="TextAppearance.SocialCity.Hero" parent="TextAppearance.SocialCity.Display">
+        <item name="fontFamily">@font/figtree_extrabold</item>
+        <item name="android:fontFamily">@font/figtree_extrabold</item>
+        <item name="android:textSize">38sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="lineHeight">41sp</item>
+    </style>
+
     <style name="TextAppearance.SocialCity.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="fontFamily">@font/figtree_semibold</item>
         <item name="android:fontFamily">@font/figtree_semibold</item>
@@ -100,7 +109,7 @@
 
     <!-- =================== ŞEKİLLER ===================
          Butonlar, çipler ve simge butonları tam yuvarlak (hap / daire).
-         Metin alanı 26dp · bilgi kutusu 24dp · fotoğraf 24dp · kart 30dp · kapak alt köşeleri 36dp. -->
+         Metin alanı 26dp · bilgi kutusu 24dp · fotoğraf 24dp · kart 30dp · afiş 16dp. -->
     <style name="ShapeAppearance.SocialCity.Sign" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
@@ -126,6 +135,12 @@
         <item name="cornerSize">30dp</item>
     </style>
 
+    <!-- Dikey afiş kart -->
+    <style name="ShapeAppearance.SocialCity.Poster" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
     <style name="ShapeAppearance.SocialCity.Photo" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
@@ -135,14 +150,6 @@
     <style name="ShapeAppearance.SocialCity.PhotoCard" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">34dp</item>
-    </style>
-
-    <!-- Ekranın üstüne yapışık kapak ve fotoğraflar: yalnızca alt köşeler yuvarlak -->
-    <style name="ShapeAppearance.SocialCity.Cover" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">0dp</item>
-        <item name="cornerSizeBottomLeft">36dp</item>
-        <item name="cornerSizeBottomRight">36dp</item>
     </style>
 
     <style name="ShapeAppearance.SocialCity.Snackbar" parent="">
@@ -274,9 +281,17 @@
         <item name="itemIconTint">@color/nav_item</item>
         <item name="itemIconSize">27dp</item>
         <item name="itemRippleColor">@android:color/transparent</item>
-        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="itemActiveIndicatorStyle">@style/SocialCity.NavIndicator</item>
         <item name="labelVisibilityMode">unlabeled</item>
         <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Seçili sekmenin arkasındaki açık renkli hap -->
+    <style name="SocialCity.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">54dp</item>
+        <item name="android:height">46dp</item>
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SocialCity.Button</item>
     </style>
 
     <style name="Widget.SocialCity.Toolbar" parent="Widget.Material3.Toolbar">
@@ -383,6 +398,17 @@
     </style>
 
     <!-- =================== TEKRAR EDEN DÜZENLER =================== -->
+
+    <!-- Kart altındaki küçük beyaz haplar (puan, yorum sayısı, favori) -->
+    <style name="SocialCity.CountPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">38dp</item>
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+    </style>
 
     <!-- Kategori etiketi (renk ve simge koddan: bindCategoryTag) -->
     <style name="SocialCity.CategoryTag" parent="">
@@ -530,17 +556,6 @@
         <item name="android:textColor">@color/ui_text_soft</item>
     </style>
 
-    <!-- Kart altındaki küçük beyaz haplar (puan, yorum sayısı, favori) -->
-    <style name="SocialCity.CountPill" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">38dp</item>
-        <item name="android:background">@drawable/bg_pill</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:orientation">horizontal</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">14dp</item>
-    </style>
-
     <!-- Mekan ekleme adım başlığı: turkuaz daire içinde numara + başlık -->
     <style name="SocialCity.StepNumber" parent="">
         <item name="android:layout_width">32dp</item>
@@ -571,22 +586,6 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">12dp</item>
-    </style>
-
-    <!-- Giriş kapağındaki cam efektli özellik rozeti -->
-    <style name="SocialCity.GlassPill" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/bg_glass_pill</item>
-        <item name="android:drawablePadding">6dp</item>
-        <item name="drawableTint">@color/white</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:paddingStart">10dp</item>
-        <item name="android:paddingEnd">12dp</item>
-        <item name="android:paddingTop">6dp</item>
-        <item name="android:paddingBottom">6dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
-        <item name="android:textColor">@color/white</item>
     </style>
 
     <!-- Yorum panelindeki büyük yıldız (rengi koddan) -->

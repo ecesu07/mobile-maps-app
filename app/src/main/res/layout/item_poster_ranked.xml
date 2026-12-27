@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "En beğenilen 10" kartı: afişin arkasından çıkan büyük kontur rakam -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <com.ege.sehirrehberi.ui.common.OutlineNumberView
+        android:id="@+id/number"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/poster_row_height" />
+
+    <include
+        android:id="@+id/poster"
+        layout="@layout/item_poster"
+        android:layout_width="@dimen/poster_row_width"
+        android:layout_height="wrap_content" />
+</FrameLayout>

@@ -171,8 +171,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingBottom="@dimen/nav_clearance"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_place_row" />
+            tools:listitem="@layout/item_poster" />
 
         <TextView
             android:id="@+id/tv_empty"

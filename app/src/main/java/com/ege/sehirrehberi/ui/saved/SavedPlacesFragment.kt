@@ -6,7 +6,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.ege.sehirrehberi.R
 import com.ege.sehirrehberi.databinding.FragmentSavedPlacesBinding
-import com.ege.sehirrehberi.ui.common.PlaceAdapter
 import com.ege.sehirrehberi.ui.common.PlaceItem
 import com.ege.sehirrehberi.util.onListReady
 import com.ege.sehirrehberi.util.openPlaceDetail
@@ -31,7 +30,7 @@ class SavedPlacesFragment : Fragment(R.layout.fragment_saved_places) {
         _binding = FragmentSavedPlacesBinding.bind(view)
 
         waitForListOnReturn()
-        val adapter = PlaceAdapter(
+        val adapter = SavedAdapter(
             onClick = { item, photo -> openPlaceDetail(R.id.action_saved_to_detail, item.id, photo) },
             onUnfavorite = { item -> unfavorite(item) }
         )

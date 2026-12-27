@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Galeri sayfası: köşeleri yuvarlak fotoğraf kartı + künye (ViewPager2 öğeleri match_parent olmak zorundadır) -->
+<!-- Galeri sayfası: ekranı kaplayan fotoğraf + künye (ViewPager2 öğeleri match_parent olmak zorundadır) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <ImageView
         android:id="@+id/iv_photo"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@string/photo"
-        android:scaleType="centerCrop"
-        app:shapeAppearance="@style/ShapeAppearance.SocialCity.PhotoCard" />
+        android:scaleType="centerCrop" />
 
     <!-- Fotoğrafı çeken kişi ve lisans; dokununca Wikimedia Commons sayfası açılır -->
     <TextView
