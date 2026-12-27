@@ -68,16 +68,17 @@ Turkuazdan beyaza açılan gradyan zemin üzerinde beyaz haplar, büyük yuvarla
 | Zemin | `#B4EEF6` → `#F4FBFD` gradyan + turkuaz ışık lekeleri | `drawable/bg_screen.xml` |
 | Başlık yazı tipi | **Figtree** semibold (SIL OFL) | `font/figtree_semibold.ttf` |
 | Metin yazı tipi | **Figtree** regular / medium (SIL OFL) | `font/figtree_*.ttf` |
-| Ana buton, seçili öğe | Siyah `#121314` (koyu temada beyaz) | `@color/ink`, `@color/on_ink` |
+| Kapak yazısı (vitrin, detay, giriş) | **Figtree** extrabold (SIL OFL) | `font/figtree_extrabold.ttf` |
+| Ana buton, seçili öğe | Açık temada pembe–turkuaz geçiş ve turkuaz, koyu temada beyaz | `@drawable/bg_button_gradient`, `@color/action` |
 | Vurgu | Turkuaz `#0B7F93` (koyu temada `#6FE3F0`) | `@color/accent` |
 | Kategoriler | Kahve, mürdüm, turuncu, mavi, mercan, yeşil, mor, hardal | `Category.kt` ve `colors.xml` (`cat_*`) |
 
-- **Tema:** İlk açılışta açık tema gelir; Ayarlar'dan koyu temaya geçilebilir.
-- **Şekiller:** Butonlar, çipler ve arama kutusu tam hap; kartlar 30dp, fotoğraflar 24dp; kapakların alt köşeleri 36dp.
+- **Tema:** Uygulama koyu, sinema havasında temayla açılır; Ayarlar'dan açık temaya geçilebilir.
+- **Şekiller:** Butonlar, çipler ve arama kutusu tam hap; afişler 16dp, kartlar 30dp.
 - **Alt menü:** İçeriğin üzerinde yüzen cam hap; yalnızca simgeler, seçili olan dolu ve koyu. Ortadaki geçişli "+" butonu her sekmeden mekan ekleme ekranını açar. Listeler `@dimen/nav_clearance` kadar alt boşluk bırakır.
-- **Mekan kartı:** Üstte kategori simgesi, ad ve mesafe; ortada büyük fotoğraf; altta puan, yorum ve favori hapları (`item_place.xml`).
-- **Detay ve profil:** Kenarlardan boşluklu, yuvarlak köşeli fotoğraf kartı (üstünde cam butonlar ve "1 / 3" sayacı), ortalanmış başlık, cam şerit içinde üç istatistik ve yan yana cam butonlar.
-- **Giriş ekranı:** Vektör şehir illüstrasyonu (`art_city_hero.xml`), ortalanmış başlık ve beyaz hap alanlar.
+- **Mekan kartı:** Film afişi gibi dikey (2:3) fotoğraf, sağ üstte kalp, altında ad ve "★ 4,8 • 350 m • Açık" satırı (`item_poster.xml`, `PosterAdapter`). Mekanlar ve Profil aynı kartı kullanır; Kaydedilenler tek sütunda büyük yatay fotoğraflı kartlarla gösterilir (`item_saved.xml`, `SavedAdapter`).
+- **Detay ve profil:** Detayda ekranı kaplayan fotoğraf zemine erir (`bg_hero_fade`), ortada büyük başlık; altında cam şerit içinde üç istatistik ve yan yana cam butonlar.
+- **Giriş ekranı:** Yavaşça değişen İzmir fotoğrafları üzerinde film afişi gibi büyük "SOCIAL CITY" yazısı (`CoverSlideshow`), form ve açılış animasyonu. İnternet yoksa şehir illüstrasyonu görünür.
 - **Harita:** `res/raw/map_style_light.json` / `map_style_dark.json`; pinler beyaz halkalı daire (`MarkerIconFactory`).
 
 ## 4. Gereksinim Kontrol Listesi
@@ -102,7 +103,7 @@ Turkuazdan beyaza açılan gradyan zemin üzerinde beyaz haplar, büyük yuvarla
 
 ### Ek Özellikler
 - **Mekanlar listesi:** Tüm mekanlar size olan mesafeleriyle listelenir; arama, kategori çipleri ve en yakın, en yüksek puan veya A–Z (Türkçe alfabe) sıralaması vardır. Seçim değişince liste en baştan gösterilir.
-- **Vitrin:** Mekanlar listesinin üstünde yana kayan "Yaklaşan etkinlikler" ve "Sana en yakın" kartları (`ShowcaseAdapter`, `ConcatAdapter`). "Tümünü gör" o bölümü listede açar; geri tuşu veya çipteki çarpı kapatır.
+- **Vitrin:** Mekanlar ekranının üstünde kendi kendine değişen tam genişlikte fotoğraflar (`HeroAdapter`, ViewPager2); altında kategoriler, rakamlı "İzmir'in en beğenilen 10'u", yaklaşan etkinlikler ve en yakınlar (`ShowcaseAdapter`, `ConcatAdapter`). "Tümünü gör" o bölümü listede açar; geri tuşu veya çipteki çarpı kapatır.
 - **Şu an açık:** Saatleri bilinen mekanlarda "Açık · Kapanış 19:00" / "Kapalı · Yarın 09:00" yazar; haritada ve listede filtresi vardır. Saatler Türkiye saatine göre `OpeningHours` ile hesaplanır, resmî tatiller hesaba katılmaz. Saati bilinmeyen mekanda durum gösterilmez.
 - **Saat seçimi:** Mekan eklerken çalışma saati yazılmaz, seçilir: Bilmiyorum, Saat seç (gün + açılış/kapanış), 7/24 açık, Açık alan. Hafta sonu gibi farklı saatli günler ayrı eklenir (`HoursForm`, `MaterialTimePicker`).
 - **Pin kümeleme:** Uzaklaşınca yakın pinler sayılı bir dairede toplanır, yakınlaşınca dağılır; aynı noktadaki konserler liste olarak açılır (`MapClusters.kt`).
@@ -115,7 +116,7 @@ Turkuazdan beyaza açılan gradyan zemin üzerinde beyaz haplar, büyük yuvarla
 - **Haritada mekan adları:** Yakınlaşınca (zoom ≥ 15) her pinin altında mekanın adı yazar; uzaktayken kalabalık olmasın diye gizlenir.
 - **Ekleyen kullanıcı:** Detay ekranında ve haritadaki özet kartta mekanı kimin eklediği gösterilir ("Ayşe Yılmaz ekledi" / "Sen ekledin").
 - **Animasyonlu açılış ekranı:** Android 12+ SplashScreen API; turkuaz daire içinde düşüp yerine oturan pin, çıkışta büyüyerek kaybolma. İlk açılışta hazır veriler yüklenene kadar bekler. Uygulama simgesi de aynı tasarımda (Android 13 tematik simge desteğiyle).
-- **Giriş ekranı:** Şehir illüstrasyonlu kapakta büyük "Social City" adı ve slogan, özellik rozetleri, form ve açılış animasyonu.
+- **Giriş ekranı:** Yavaşça değişen İzmir fotoğrafları üzerinde film afişi gibi büyük "SOCIAL CITY" yazısı (`CoverSlideshow`), form ve açılış animasyonu. İnternet yoksa şehir illüstrasyonu görünür.
 - **Fare tekerleğiyle yakınlaştırma:** Emülatörde veya fare bağlı cihazda tekerlek, imlecin olduğu noktaya doğru yakınlaştırır/uzaklaştırır (`WheelZoomLayout`; Keşfet ve Mekan Ekle haritaları).
 - **Haritaya uzun basma:** Uzun basılan noktaya doğrudan mekan ekleme ekranı açılır.
 - **Otomatik adres bulma:** Seçilen koordinattan açık adres bulunur (Geocoder); pin her taşındığında adres yenilenir.

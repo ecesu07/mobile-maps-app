@@ -22,9 +22,6 @@
     <string name="auth_username">Kullanıcı adı</string>
     <string name="auth_password">Şifre</string>
     <string name="auth_confirm">Şifre tekrar</string>
-    <string name="auth_feature_nearby">Yakındaki mekanlar</string>
-    <string name="auth_feature_reviews">Yorumlar ve puanlar</string>
-    <string name="auth_feature_events">Etkinlikler</string>
 
     <!-- Harita -->
     <string name="search_hint">Mekan, etkinlik veya sokak ara</string>
@@ -240,4 +237,9 @@
     <string name="delete_place_title">Bu mekan silinsin mi?</string>
     <string name="delete_place_message">Mekan ve tüm yorumları herkes için kaldırılacak. Bu işlem geri alınamaz.</string>
     <string name="delete_place_named">\"%s\" ve tüm yorumları herkes için kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="hero_open">İncele</string>
+    <string name="showcase_categories">Kategoriler</string>
+    <string name="showcase_top_ten">İzmir\'in en beğenilen 10\'u</string>
+    <string name="auth_logo">SOCIAL\nCITY</string>
+    <string name="auth_meta">★ Yorumlar  •  Mekanlar  •  Etkinlikler</string>
 </resources>

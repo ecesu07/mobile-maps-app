@@ -44,9 +44,9 @@ class SessionManager(context: Context) {
         get() = prefs.getString(KEY_SEED_LANGUAGE, null)
         set(value) = prefs.edit { putString(KEY_SEED_LANGUAGE, value) }
 
-    /** Seçili tema: true = koyu, false = açık (varsayılan: açık). */
+    /** Seçili tema: true = koyu, false = açık (varsayılan: koyu, fotoğraflar öne çıkar). */
     var isDarkTheme: Boolean
-        get() = prefs.getBoolean(KEY_DARK_THEME, false)
+        get() = prefs.getBoolean(KEY_DARK_THEME, true)
         set(value) {
             prefs.edit { putBoolean(KEY_DARK_THEME, value) }
             applyTheme()
@@ -72,7 +72,7 @@ class SessionManager(context: Context) {
 
     private companion object {
         const val KEY_USER_ID = "user_id"
-        const val KEY_DARK_THEME = "dark_theme"
+        const val KEY_DARK_THEME = "dark_theme_2" // Yeni tasarıma geçişte herkes koyu temayla başlar
         const val KEY_RADIUS_KM = "radius_km"
         const val KEY_SEED_LANGUAGE = "seed_language"
     }

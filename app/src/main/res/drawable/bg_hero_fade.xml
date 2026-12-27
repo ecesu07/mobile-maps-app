@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tam ekran fotoğrafların üstten ve alttan ekran zeminine erimesi (vitrin, detay, giriş). Alt geçiş iki kat: başlığın arkası okunaklı olsun -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:centerColor="@color/ui_bg_top_clear" android:centerY="0.2" android:endColor="@color/ui_bg_top_clear" android:startColor="@color/ui_bg_top" android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:centerColor="@color/ui_bg_clear" android:centerY="0.28" android:endColor="@color/ui_bg" android:startColor="@color/ui_bg_clear" android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:centerColor="@color/ui_bg_clear" android:centerY="0.4" android:endColor="@color/ui_bg" android:startColor="@color/ui_bg_clear" android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

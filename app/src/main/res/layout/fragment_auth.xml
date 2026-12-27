@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Giriş / Kayıt ekranı (dikey):
-    Üstte alt köşeleri yuvarlak kapak görseli, altında ortalanmış başlık ve form.
+    Üstte zemine eriyen kapak fotoğrafı, altında ortalanmış başlık ve form.
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_screen"
+    android:background="@color/ui_bg"
     android:fillViewport="true">
 
     <LinearLayout

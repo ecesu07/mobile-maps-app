@@ -6,6 +6,9 @@ import android.view.animation.DecelerateInterpolator
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.ege.sehirrehberi.MainActivity
 import com.ege.sehirrehberi.R
 import com.ege.sehirrehberi.databinding.FragmentAuthBinding
@@ -14,6 +17,7 @@ import com.ege.sehirrehberi.ui.auth.AuthViewModel.Mode
 import com.ege.sehirrehberi.ui.auth.AuthViewModel.State
 import com.ege.sehirrehberi.util.visibleIf
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 /**
  * EKRAN 1: GİRİŞ / KAYIT (AuthScreen)
@@ -43,6 +47,11 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
 
         // Ekran ilk açıldığında (döndürmede değil) kapak yazıları ve form sayfası kayarak gelir
         if (savedInstanceState == null) playEntranceAnimation(view)
+
+        // Kapaktaki İzmir fotoğrafları (ekran görünürken değişir)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { CoverSlideshow(view).run() }
+        }
 
         viewModel.mode.observe(viewLifecycleOwner) { mode -> renderMode(mode) }
         viewModel.state.observe(viewLifecycleOwner) { state -> renderState(state) }

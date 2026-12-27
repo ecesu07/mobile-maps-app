@@ -1,13 +1,14 @@
-package com.ege.sehirrehberi.ui.common
+package com.ege.sehirrehberi.ui.saved
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.ege.sehirrehberi.R
-import com.ege.sehirrehberi.databinding.ItemPlaceBinding
+import com.ege.sehirrehberi.databinding.ItemSavedBinding
+import com.ege.sehirrehberi.ui.common.PlaceItem
+import com.ege.sehirrehberi.ui.common.PosterAdapter
 import com.ege.sehirrehberi.util.bindCategoryIcon
 import com.ege.sehirrehberi.util.bindCategoryTag
 import com.ege.sehirrehberi.util.formatDistance
@@ -16,24 +17,23 @@ import com.ege.sehirrehberi.util.formatRating
 import com.ege.sehirrehberi.util.isPastEvent
 import com.ege.sehirrehberi.util.loadPhoto
 import com.ege.sehirrehberi.util.pop
+import com.ege.sehirrehberi.util.shortLabel
+import com.ege.sehirrehberi.util.statusColor
 import com.ege.sehirrehberi.util.visibleIf
 
 /**
- * RECYCLERVIEW ADAPTER'I (Gereksinim 10: RecyclerView)
- *
- * Büyük fotoğraflı kart: Kaydedilenler ekranında kullanılır (satır görünümü: PlaceRowAdapter).
- * ListAdapter + DiffUtil: Liste değiştiğinde sadece değişen satırları günceller,
- * böylece animasyonlu ve verimli çalışır.
+ * Kaydedilenler ekranının büyük fotoğraflı kartları: tek sütun, alt alta.
+ * (Diğer ekranlardaki afiş kartlar: PosterAdapter)
  *
  * @param onClick  Karta dokunulunca (detaya git); ikinci değer kartın fotoğrafıdır
  * @param onUnfavorite Sağ üstteki kalbe dokunulunca (kayıttan çıkar)
  */
-class PlaceAdapter(
+class SavedAdapter(
     private val onClick: (PlaceItem, View) -> Unit,
     private val onUnfavorite: (PlaceItem) -> Unit
-) : ListAdapter<PlaceItem, PlaceAdapter.VH>(Diff) {
+) : ListAdapter<PlaceItem, SavedAdapter.VH>(PosterAdapter.Diff) {
 
-    inner class VH(val b: ItemPlaceBinding) : RecyclerView.ViewHolder(b.root) {
+    inner class VH(val b: ItemSavedBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: PlaceItem) {
             val p = item.data
             val place = p.place
@@ -59,6 +59,12 @@ class PlaceAdapter(
             b.tvDistance.visibleIf(item.distanceMeters != null)
             item.distanceMeters?.let { b.tvDistance.text = it.formatDistance() }
 
+            b.tvStatus.visibleIf(item.status != null)
+            item.status?.let {
+                b.tvStatus.text = it.shortLabel(b.root.context)
+                b.tvStatus.setTextColor(it.statusColor(b.root.context))
+            }
+
             b.root.setOnClickListener { onClick(item, b.ivPhoto) }
             b.btnFavorite.setOnClickListener { v ->
                 v.pop()
@@ -68,12 +74,7 @@ class PlaceAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        VH(ItemPlaceBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        VH(ItemSavedBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
     override fun onBindViewHolder(holder: VH, position: Int) = holder.bind(getItem(position))
-
-    private object Diff : DiffUtil.ItemCallback<PlaceItem>() {
-        override fun areItemsTheSame(a: PlaceItem, b: PlaceItem) = a.id == b.id
-        override fun areContentsTheSame(a: PlaceItem, b: PlaceItem) = a == b
-    }
 }

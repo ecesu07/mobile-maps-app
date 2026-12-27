@@ -11,7 +11,8 @@ import com.ege.sehirrehberi.MainActivity
 import com.ege.sehirrehberi.R
 import com.ege.sehirrehberi.databinding.FragmentProfileBinding
 import com.ege.sehirrehberi.ui.common.PlaceItem
-import com.ege.sehirrehberi.ui.common.PlaceRowAdapter
+import com.ege.sehirrehberi.ui.common.PosterAdapter
+import com.ege.sehirrehberi.ui.common.setupPosterGrid
 import com.ege.sehirrehberi.util.onListReady
 import com.ege.sehirrehberi.util.openPlaceDetail
 import com.ege.sehirrehberi.util.visibleIf
@@ -37,11 +38,12 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         _binding = FragmentProfileBinding.bind(view)
 
         waitForListOnReturn()
-        val adapter = PlaceRowAdapter(
-            onClick = { item, photo -> openPlaceDetail(R.id.action_profile_to_detail, item.id, photo) },
-            onMenu = { v, item -> showOwnerMenu(v, item) }
+        val adapter = PosterAdapter(
+            corner = PosterAdapter.Corner.Menu { v, item -> showOwnerMenu(v, item) },
+            onClick = { item, photo -> openPlaceDetail(R.id.action_profile_to_detail, item.id, photo) }
         )
         binding.recycler.setHasFixedSize(true)
+        binding.recycler.setupPosterGrid()
         binding.recycler.adapter = adapter
         setupActions()
 
